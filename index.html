@@ -29,7 +29,7 @@
   --font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
   --ink:#141414;--ink-soft:#4A4540;--muted:#857C74;--faint:#A99E94;
   --primary:#141414;--on-primary:#FFFFFF;
-  --accent:#2F6F6A;--accent-soft:rgba(47,111,106,.14);--accent-light:#8DC0B1;--on-accent:#FFFFFF;--accent-deep:#2F6F6A;--accent-deeper:#1F4E4A;
+  --accent:#2F6F6A;--accent-soft:rgba(47,111,106,.14);--accent-light:#8DC0B1;--on-accent:#FFFFFF;--accent-deep:#2F6F6A;--accent-deeper:#1F4E4A;--accent-mid:#6FA79E;
   --highlight:#FFDE59;--on-highlight:#1F2A37;
   --shell:rgba(248,244,238,.42);--shell-border:rgba(255,255,255,.55);
   --shell-shadow:0 30px 80px rgba(40,28,18,.25),inset 0 1px 0 rgba(255,255,255,.6);
@@ -50,7 +50,7 @@
 :root[data-theme="dark"]{
   --ink:#F4EFEA;--ink-soft:#BDB3A9;--muted:#A99E94;--faint:#7E756D;
   --primary:#F4EFEA;--on-primary:#141414;
-  --accent:#4E9C95;--accent-soft:rgba(110,180,170,.16);--accent-light:#8DC0B1;--accent-deep:#2B5F5B;--accent-deeper:#1B3B38;
+  --accent:#4E9C95;--accent-soft:rgba(110,180,170,.16);--accent-light:#8DC0B1;--accent-deep:#2B5F5B;--accent-deeper:#1B3B38;--accent-mid:#41807A;
   --shell:rgba(26,22,19,.55);--shell-border:rgba(255,255,255,.08);
   --shell-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
   --card:rgba(255,255,255,.05);--line:rgba(255,255,255,.08);
@@ -96,7 +96,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 :root[data-theme="dark"] .theme-btn .moon{display:block}
 .user-pill{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--ctl);border:1px solid var(--line);border-width:1px;max-width:260px}
 .avatar{width:30px;height:30px;border-radius:999px;background:var(--avatar);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none;color:var(--ink)}
-.avatar.lg{width:58px;height:58px;font-size:20px;background:var(--highlight);color:var(--on-highlight)}
+.avatar.lg{width:58px;height:58px;font-size:20px;background:var(--accent);color:#fff}
 .user-pill .em{font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gl-body{flex:1;display:flex;min-height:0}
 .gl-rail{width:56px;margin:18px 0 18px 18px;border-radius:999px;background:var(--ctl);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:6px;align-self:flex-start}
@@ -114,7 +114,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .page-head h1{margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .page-head .sub{color:var(--muted);margin-top:6px;font-weight:600}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--ctl);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
-.chip.hl{background:var(--highlight);color:var(--on-highlight);border-color:transparent}
+.chip.hl{color:var(--ink)}
+.chip.hl::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--accent);flex:none}
+.chip.hl svg.i{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--card-shadow);padding:18px}
 .card h3{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;justify-content:space-between}
 .grid{display:grid;gap:14px}
@@ -135,9 +137,9 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .stat .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .stat .num{font-size:28px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
 .stat .hint{font-size:12px;color:var(--muted);margin-top:2px}
-.stat.hl{background:var(--highlight);border-color:transparent}
-.stat.hl .lbl,.stat.hl .hint,.stat.hl .num{color:var(--on-highlight)}
-.stat.hl .lbl,.stat.hl .hint{opacity:.75}
+.stat.hl{background:linear-gradient(135deg,var(--accent-deep) 0%,var(--accent-mid) 100%);border-color:transparent;box-shadow:0 10px 26px rgba(31,78,74,.22)}
+.stat.hl .lbl,.stat.hl .hint,.stat.hl .num{color:#fff}
+.stat.hl .lbl,.stat.hl .hint{opacity:.85}
 
 /* clock card */
 .clock-card{padding:22px;background:linear-gradient(140deg,var(--accent-deep) 0%,var(--accent-deeper) 100%);color:var(--on-accent);border:0}
@@ -169,7 +171,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .btn:active{transform:scale(.97)}
 .btn.primary{background:var(--primary);color:var(--on-primary)}
 .btn.accent{background:var(--accent);color:var(--on-accent)}
-.btn.hl{background:var(--highlight);color:var(--on-highlight)}
+.btn.hl{background:var(--accent);color:#fff}
 .btn.sec{background:var(--ctl);border-color:var(--line);color:var(--ink)}
 .btn.sec:hover{background:var(--ctl-hover)}
 .btn.ghost{background:transparent;color:var(--ink-soft)}
@@ -225,7 +227,8 @@ textarea.inp{min-height:84px;resize:vertical}
 .badge.bad{background:var(--danger-soft);color:var(--danger)}
 .badge.info{background:var(--info-soft);color:var(--info)}
 .badge.mut{background:var(--track);color:var(--muted)}
-.badge.hl{background:var(--highlight);color:var(--on-highlight)}
+.badge.hl{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="dark"] .badge.hl{color:var(--accent-light)}
 .count{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--danger);color:#fff;font-size:11px;font-weight:800;display:inline-grid;place-items:center}
 .empty{text-align:center;padding:34px 10px;color:var(--muted)}
 .empty svg.i{width:34px;height:34px;opacity:.5;margin-bottom:8px}
@@ -967,7 +970,7 @@ function renderHome() {
     '<div class="clock-actions"><button class="btn on-accent" id="btn-in"' + (canIn ? '' : ' disabled') + '>' + ic('clock') + esc(t('clock_in')) + '</button><button class="btn on-accent-ghost" id="btn-out"' + (canOut ? '' : ' disabled') + '>' + ic('logout') + esc(t('clock_out')) + '</button></div>' +
     '<div class="policy"><span>' + ic('camera') + esc(pol.selfie === 'REQUIRED' ? t('pol_selfie_req') : t('pol_selfie_opt')) + '</span><span>' + ic('pin') + esc(locLabel) + '</span></div></section>';
   const stats = '<div class="grid g3 stats">' +
-    '<div class="card stat hl"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + '</div></div>' +
+    '<div class="card stat"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + '</div></div>' +
     '<div class="card stat"><div class="lbl">' + esc(t('stat_leave_left')) + '</div><div class="num">' + (annual ? num(annual.remaining) : '—') + '</div><div class="hint">' + esc(annual ? leaveName(annual.code) : t('no_quota')) + '</div></div>' +
     '<button class="card stat" data-go="inbox" style="text-align:left;cursor:pointer;color:inherit"><div class="lbl">' + esc(t('stat_pending')) + '</div><div class="num">' + num(b.pendingMine) + '</div><div class="hint">' + esc(t('nav_inbox')) + '</div></button></div>';
   const qa = '<section class="card"><h3>' + esc(t('quick_actions')) + '</h3><div class="qa">' +
@@ -1329,7 +1332,7 @@ function renderAccount() {
   $('#page').innerHTML = pageHead(t('account_title'), '') +
     '<div class="grid g2" style="align-items:start"><section class="card"><div class="row" style="gap:14px"><span class="avatar lg">' + esc(initials(me.name)) + '</span><div style="min-width:0"><div class="b" style="font-size:18px">' + esc(me.name) + '</div><div class="muted b small">' + esc([me.position, me.department].filter(Boolean).join(' · ')) + '</div></div></div>' +
     '<dl class="kv mt16"><dt>' + esc(t('employee_id')) + '</dt><dd>' + esc(me.id) + '</dd><dt>' + esc(t('email')) + '</dt><dd>' + esc(me.email) + '</dd><dt>' + esc(t('join_date')) + '</dt><dd>' + esc(fDate(me.joinDate)) + '</dd><dt>' + esc(t('role')) + '</dt><dd>' + esc(t('role_' + me.role)) + '</dd></dl></section>' +
-    '<div class="stack">' + (me.role === 'ADMIN' ? '<button class="card item" data-go="admin" style="padding:16px"><span class="ic" style="background:var(--highlight);color:var(--on-highlight)">' + ic('shield') + '</span><span class="tx"><span class="t1">' + esc(t('admin_panel')) + '</span><span class="t2">' + esc(t('admin_panel_sub')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' : '') +
+    '<div class="stack">' + (me.role === 'ADMIN' ? '<button class="card item" data-go="admin" style="padding:16px"><span class="ic" style="background:var(--accent);color:#fff">' + ic('shield') + '</span><span class="tx"><span class="t1">' + esc(t('admin_panel')) + '</span><span class="t2">' + esc(t('admin_panel_sub')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' : '') +
     '<section class="card" style="padding:6px 16px"><div class="list">' +
     '<button class="item" id="ac-pin"><span class="ic">' + ic('key') + '</span><span class="tx"><span class="t1">' + esc(t('change_pin')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' +
     '<div class="item" style="cursor:default"><span class="ic">' + ic('globe') + '</span><span class="tx"><span class="t1">' + esc(t('language')) + '</span></span><div class="seg"><button data-lang="en" class="' + (S.lang === 'en' ? 'on' : '') + '">EN</button><button data-lang="id" class="' + (S.lang === 'id' ? 'on' : '') + '">ID</button></div></div>' +
@@ -1418,7 +1421,7 @@ async function adminEmps(q) {
 }
 function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(label) + '</option>'; }
 function showTempPin(name, pin) {
-  openModal({ title: t('temp_pin_title'), body: '<p>' + esc(t('temp_pin_msg', name)) + '</p><div style="font-size:38px;font-weight:800;letter-spacing:.3em;text-align:center;padding:18px;border-radius:18px;background:var(--highlight);color:var(--on-highlight)">' + esc(pin) + '</div>', foot: '<button class="btn primary" data-close>' + esc(t('close')) + '</button>' });
+  openModal({ title: t('temp_pin_title'), body: '<p>' + esc(t('temp_pin_msg', name)) + '</p><div style="font-size:38px;font-weight:800;letter-spacing:.3em;text-align:center;padding:18px;border-radius:18px;background:var(--accent-soft);color:var(--ink)">' + esc(pin) + '</div>', foot: '<button class="btn primary" data-close>' + esc(t('close')) + '</button>' });
 }
 function openEmpForm(e) {
   const isNew = !e; e = e || { status: 'ACTIVE', role: 'EMPLOYEE', patternId: (S.data.patterns[0] || {})['Pattern ID'] || '' };
