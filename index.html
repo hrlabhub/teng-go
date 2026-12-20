@@ -518,7 +518,8 @@ const I18N = {
     clock_in:'Clock In', clock_out:'Clock Out', clocked_in_at:'Masuk', clocked_out_at:'Pulang', not_yet:'Belum',
     on_leave_today:'Anda tercatat cuti hari ini.', off_can_clock:'Hari libur. Tetap bisa clock in bila bekerja.', open_shift:'Shift kemarin ({a}) belum clock out.',
     pol_selfie_req:'Selfie wajib', pol_selfie_opt:'Selfie opsional', pol_loc_flex:'Lokasi bebas', pol_loc_reg:'Lokasi terdaftar',
-    stat_present:'Hadir bulan ini', stat_leave_left:'Sisa cuti tahunan', stat_pending:'Pengajuan diproses', days:'hari', of_workdays:'dari {a} hari kerja', no_quota:'Tidak ada kuota',
+    open_shift2:'Anda masih tercatat bekerja sejak {a} pukul {b}. Clock Out akan dicatat ke tanggal itu.', multi_hint:'Boleh absen berkali-kali. Yang dipakai: masuk paling awal & pulang paling akhir.', set_cutoff:'Periode cut-off', cut_eom:'Akhir bulan (tgl 1 – akhir bulan)', cut_n:'Tanggal {a} (periode tgl {b} – {a})', wz_cut_help:'Dipakai untuk rekap absensi & ekspor payroll.', per_this:'Periode ini', per_last:'Periode lalu', per_hint:'Cut-off: {a}', set_overnight:'Batas clock out lewat hari (jam)', set_overnight_hint:'Dihitung dari clock in pertama. Contoh 24: masuk Senin 09.00 masih bisa clock out sampai Selasa 09.00 (lembur / shift malam).', wz_notify_help:'Atasan & HR menerima email berisi tombol langsung ke pengajuan.', takeover_hint:'Masih menunggu {a}. Sebagai Admin HR, Anda bisa mengambil alih. Keputusan Anda langsung final dan sisa langkah approval dilewati.', approve_takeover:'Setujui (ambil alih)', takeover_tag:'ambil alih HR', tab_all_pending:'Semua pending', all_pending_hint:'Semua pengajuan yang belum selesai di perusahaan. Admin HR bisa menyetujui atau menolak langsung (ambil alih), satu per satu atau sekaligus.', approve_selected:'Setujui terpilih', n_selected:'{a} dipilih', bulk_ok:'{a} pengajuan diproses', err_DUPLICATE:'Absen baru saja tercatat. Tunggu 1 menit sebelum absen lagi.',
+    stat_present:'Hadir periode ini', stat_leave_left:'Sisa cuti tahunan', stat_pending:'Pengajuan diproses', days:'hari', of_workdays:'dari {a} hari kerja', no_quota:'Tidak ada kuota',
     quick_actions:'Pengajuan cepat', type_TIME_OFF:'Time Off', type_ATTENDANCE:'Koreksi Absen', type_SHIFT:'Tukar Shift', type_OVERTIME:'Lembur',
     type_desc_TIME_OFF:'Cuti, izin, sakit, dinas', type_desc_ATTENDANCE:'Lupa clock in / clock out', type_desc_SHIFT:'Ganti jadwal shift', type_desc_OVERTIME:'Ajukan jam lembur',
     need_approval_n:'{a} pengajuan menunggu persetujuan Anda', review_now:'Tinjau', recent_requests:'Pengajuan terakhir', see_all:'Lihat semua', no_requests:'Belum ada pengajuan',
@@ -602,7 +603,8 @@ const I18N = {
     clock_in:'Clock In', clock_out:'Clock Out', clocked_in_at:'In', clocked_out_at:'Out', not_yet:'Not yet',
     on_leave_today:'You are on leave today.', off_can_clock:'Day off. You can still clock in if working.', open_shift:"Yesterday's shift ({a}) has not clocked out.",
     pol_selfie_req:'Selfie required', pol_selfie_opt:'Selfie optional', pol_loc_flex:'Any location', pol_loc_reg:'Registered location',
-    stat_present:'Present this month', stat_leave_left:'Annual leave left', stat_pending:'Requests in progress', days:'days', of_workdays:'of {a} workdays', no_quota:'No quota',
+    open_shift2:'You are still clocked in since {a} at {b}. Clock Out will be recorded for that date.', multi_hint:'You can clock in/out multiple times. Used: earliest in & latest out.', set_cutoff:'Cut-off period', cut_eom:'End of month (1st – last day)', cut_n:'Day {a} (period day {b} – {a})', wz_cut_help:'Used for attendance recaps & payroll export.', per_this:'This period', per_last:'Last period', per_hint:'Cut-off: {a}', set_overnight:'Next-day clock out limit (hours)', set_overnight_hint:'Counted from the first clock in. E.g. 24: in Monday 09:00 can clock out until Tuesday 09:00 (overtime / night shift).', wz_notify_help:'Managers & HR get an email with a button straight to the request.', takeover_hint:'Still waiting for {a}. As HR Admin you can take over. Your decision is final and the remaining steps are skipped.', approve_takeover:'Approve (take over)', takeover_tag:'HR takeover', tab_all_pending:'All pending', all_pending_hint:'All unfinished requests in the company. HR Admins can approve or reject directly (take over), one by one or in bulk.', approve_selected:'Approve selected', n_selected:'{a} selected', bulk_ok:'{a} requests processed', err_DUPLICATE:'Attendance was just recorded. Wait 1 minute before tapping again.',
+    stat_present:'Present this period', stat_leave_left:'Annual leave left', stat_pending:'Requests in progress', days:'days', of_workdays:'of {a} workdays', no_quota:'No quota',
     quick_actions:'Quick requests', type_TIME_OFF:'Time Off', type_ATTENDANCE:'Attendance Fix', type_SHIFT:'Shift Change', type_OVERTIME:'Overtime',
     type_desc_TIME_OFF:'Leave, permission, sick, trip', type_desc_ATTENDANCE:'Forgot to clock in / out', type_desc_SHIFT:'Change your shift', type_desc_OVERTIME:'Request overtime hours',
     need_approval_n:'{a} requests waiting for your approval', review_now:'Review', recent_requests:'Recent requests', see_all:'See all', no_requests:'No requests yet',
@@ -670,7 +672,8 @@ S.lang = LS.get('hrla_lang') || 'id';
 
 function t(k, a, b, c) {
   let s = (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
-  return String(s).replace('{a}', a === undefined ? '' : a).replace('{b}', b === undefined ? '' : b).replace('{c}', c === undefined ? '' : c);
+  const f = v => v === undefined ? '' : String(v);
+  return String(s).split('{a}').join(f(a)).split('{b}').join(f(b)).split('{c}').join(f(c));
 }
 const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
 const $ = (s, el) => (el || document).querySelector(s);
@@ -685,6 +688,15 @@ function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padSta
 function addD(s, n) { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); }
 function fDate(s, withDay) { if (!s) return '—'; const d = pd(s); return (withDay ? DAY[S.lang][d.getDay()] + ', ' : '') + d.getDate() + ' ' + MON[S.lang][d.getMonth()] + ' ' + d.getFullYear(); }
 function fRange(a, b) { if (!b || a === b) return fDate(a); const x = pd(a), y = pd(b); if (x.getFullYear() === y.getFullYear()) return x.getDate() + ' ' + MON[S.lang][x.getMonth()] + ' – ' + fDate(b); return fDate(a) + ' – ' + fDate(b); }
+function periodRange(key) {
+  const c = (S.boot && S.boot.period && S.boot.period.cutoff) || 0;
+  const y = +key.slice(0, 4), mo = +key.slice(5, 7);
+  if (!c) return { start: key + '-01', end: key + '-' + String(new Date(y, mo, 0).getDate()).padStart(2, '0') };
+  const py = mo === 1 ? y - 1 : y, pm = mo === 1 ? 12 : mo - 1;
+  return { start: addD(py + '-' + String(pm).padStart(2, '0') + '-' + String(c).padStart(2, '0'), 1), end: key + '-' + String(c).padStart(2, '0') };
+}
+function cutLabel() { const c = (S.boot && S.boot.period && S.boot.period.cutoff) || 0; return c ? t('cut_n', c, c + 1) : t('cut_eom'); }
+function periodLabel(key) { const c = (S.boot && S.boot.period && S.boot.period.cutoff) || 0; if (!c) return fMonth(key); const r = periodRange(key); return fRange(r.start, r.end); }
 function fMonth(m) { const d = pd(m + '-01'); return MONL[S.lang][d.getMonth()] + ' ' + d.getFullYear(); }
 function num(n) { return Number(n || 0).toLocaleString(S.lang === 'id' ? 'id-ID' : 'en-US', { maximumFractionDigits: 1 }); }
 function dLbl(n) { return num(n) + ' ' + (S.lang === 'en' && Number(n) === 1 ? 'day' : t('days')); }
@@ -926,6 +938,15 @@ function showApp() {
   renderNav(); render();
   if (S.boot.me.mustChange) openChangePin(true);
   else if (S.boot.me.role === 'ADMIN' && S.boot.setupDone === false) openWizard();
+  openDeepLink();
+}
+/** Link dari email: ...?req=ID membuka detail pengajuan. */
+function openDeepLink() {
+  const go2 = id => { if (id && !S._deep) { S._deep = id; setTimeout(() => openRequestDetail(id), 300); } };
+  try {
+    if (USE_GAS && google.script.url) google.script.url.getLocation(l => go2(l && l.parameter && l.parameter.req));
+    else go2(new URLSearchParams(location.search).get('req'));
+  } catch (e) { }
 }
 function forceLogout() { S.token = null; S.boot = null; LS.del('hrla_token'); modalStack.slice().forEach(m => m.close()); showLogin(); }
 $('#login-form').addEventListener('submit', async e => {
@@ -958,9 +979,10 @@ function renderHome() {
   const locLabel = pol.location === 'FLEXIBLE' ? t('pol_loc_flex') : t('pol_loc_reg') + (pol.locations.length === 1 ? ': ' + pol.locations[0].name : '');
   let note = '';
   if (td.leave) note = t('on_leave_today');
-  else if (td.open && !td.in) note = t('open_shift', td.open.time);
+  else if (td.open && !td.in) note = t('open_shift2', fDate(td.open.date, true), td.open.time);
   else if (sh.off && !td.in) note = t('off_can_clock');
-  const canIn = !td.in && !(td.open && !td.in), canOut = (!!td.in && !td.out) || (!!td.open && !td.in);
+  const canIn = true, canOut = !!td.in || !!td.open;
+  if (!note && td.in) note = t('multi_hint');
   const clock = '<section class="card clock-card" aria-label="' + esc(t('today_schedule')) + '">' +
     '<div class="row between"><span class="small b">' + esc(fDate(td.date, true)) + '</span><span class="small">' + esc(b.company || '') + '</span></div>' +
     '<div class="clock-time" id="live-time">--:--</div>' +
@@ -970,7 +992,7 @@ function renderHome() {
     '<div class="clock-actions"><button class="btn on-accent" id="btn-in"' + (canIn ? '' : ' disabled') + '>' + ic('clock') + esc(t('clock_in')) + '</button><button class="btn on-accent-ghost" id="btn-out"' + (canOut ? '' : ' disabled') + '>' + ic('logout') + esc(t('clock_out')) + '</button></div>' +
     '<div class="policy"><span>' + ic('camera') + esc(pol.selfie === 'REQUIRED' ? t('pol_selfie_req') : t('pol_selfie_opt')) + '</span><span>' + ic('pin') + esc(locLabel) + '</span></div></section>';
   const stats = '<div class="grid g3 stats">' +
-    '<div class="card stat"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + '</div></div>' +
+    '<div class="card stat"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + (b.period ? ' · ' + esc(fRange(b.period.start, b.period.end)) : '') + '</div></div>' +
     '<div class="card stat"><div class="lbl">' + esc(t('stat_leave_left')) + '</div><div class="num">' + (annual ? num(annual.remaining) : '—') + '</div><div class="hint">' + esc(annual ? leaveName(annual.code) : t('no_quota')) + '</div></div>' +
     '<button class="card stat" data-go="inbox" style="text-align:left;cursor:pointer;color:inherit"><div class="lbl">' + esc(t('stat_pending')) + '</div><div class="num">' + num(b.pendingMine) + '</div><div class="hint">' + esc(t('nav_inbox')) + '</div></button></div>';
   const qa = '<section class="card"><h3>' + esc(t('quick_actions')) + '</h3><div class="qa">' +
@@ -1215,15 +1237,16 @@ async function openRequestDetail(id) {
   if (q.type === 'SHIFT') { if (q.currentShift) rows.push([t('current_shift'), q.currentShift.name || q.currentShift.code || '—']); rows.push([t('new_shift'), shiftName(q.subType)]); }
   if (q.reason) rows.push([t('reason'), q.reason]);
   rows.push([t('submitted'), q.createdAt]);
-  const hist = q.history.map(h => '<li><span class="dot ' + (h.action === 'APPROVE' ? 'ok' : h.action === 'REJECT' || h.action === 'CANCEL' ? 'bad' : 'ok') + '"></span><div class="t1">' + esc(h.name) + ' · ' + esc(t('act_' + h.action)) + '</div><div class="t2">' + esc(h.at) + (h.note ? ' · “' + esc(h.note) + '”' : '') + '</div></li>').join('');
+  const hist = q.history.map(h => '<li><span class="dot ' + (h.action === 'APPROVE' ? 'ok' : h.action === 'REJECT' || h.action === 'CANCEL' ? 'bad' : 'ok') + '"></span><div class="t1">' + esc(h.name) + ' · ' + esc(t('act_' + h.action)) + (h.takeover ? ' (' + esc(t('takeover_tag')) + ')' : '') + '</div><div class="t2">' + esc(h.at) + (h.note ? ' · “' + esc(h.note) + '”' : '') + '</div></li>').join('');
   const upcoming = q.status === 'PENDING' ? q.approvers.slice(q.step).map((a, i) => '<li><span class="dot' + (i === 0 ? ' now' : '') + '"></span><div class="t1">' + esc(stepName(a)) + '</div><div class="t2">' + (a.step === 'HR' ? '' : esc(t('step_' + a.step)) + (i === 0 ? ' · ' : '')) + (i === 0 ? esc(t('st_PENDING')) : '') + '</div></li>').join('') : '';
   const body = '<div class="row between mt8" style="margin-bottom:14px"><div class="row"><span class="ic" style="width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)">' + ic(TYPE_IC[q.type]) + '</span><div><div class="b">' + esc(reqTitle(q)) + '</div><div class="small muted">' + esc(q.id) + '</div></div></div>' + badge(q.status) + '</div>' +
     '<dl class="kv">' + rows.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' +
     (q.balance ? '<div class="notice mt12">' + ic('info') + '<div>' + esc(t('balance_info', leaveName(q.balance.code), num(q.balance.remaining))) + '</div></div>' : '') +
     (q.hasAttachment ? '<button class="btn sec sm mt12" id="rd-att">' + ic('file') + esc(t('view_attachment')) + '</button>' : '') +
     '<h3 class="mt16" style="font-size:14px;margin-bottom:10px">' + esc(t('approval_flow')) + '</h3><ul class="timeline">' + hist + upcoming + '</ul>' +
-    (q.canAct ? '<div class="field mt12"><label for="rd-note">' + esc(t('note')) + '</label><textarea class="inp" id="rd-note" maxlength="300" placeholder="' + esc(t('note_reject_ph')) + '"></textarea></div>' : '');
-  const foot = q.canAct ? '<button class="btn danger" id="rd-rej">' + ic('x') + esc(t('reject')) + '</button><button class="btn primary" id="rd-ok">' + ic('check') + esc(t('approve')) + '</button>'
+    (q.canTakeover ? '<div class="notice warn mt12">' + ic('shield') + '<div>' + esc(t('takeover_hint', q.currentStep ? stepName(q.currentStep) : '')) + '</div></div>' : '') +
+    (q.canAct || q.canTakeover ? '<div class="field mt12"><label for="rd-note">' + esc(t('note')) + '</label><textarea class="inp" id="rd-note" maxlength="300" placeholder="' + esc(t('note_reject_ph')) + '"></textarea></div>' : '');
+  const foot = q.canAct || q.canTakeover ? '<button class="btn danger" id="rd-rej">' + ic('x') + esc(t('reject')) + '</button><button class="btn primary" id="rd-ok">' + ic('check') + esc(t(q.canAct ? 'approve' : 'approve_takeover')) + '</button>'
     : q.canCancel ? '<button class="btn danger" id="rd-cancel">' + esc(t('cancel_req')) + '</button>' : '';
   m.close();
   const m2 = openModal({ title: t('detail'), body, foot });
@@ -1262,7 +1285,9 @@ function showFile(f) {
 async function renderInbox() {
   const b = S.boot;
   const tabs = [['notif', t('tab_notif')]];
-  if (b.me.isApprover) tabs.push(['approval', t('tab_approval'), b.approvalCount], ['done', t('tab_done')]);
+  if (b.me.isApprover) tabs.push(['approval', t('tab_approval'), b.approvalCount]);
+  if (b.me.role === 'ADMIN') tabs.push(['all', t('tab_all_pending')]);
+  if (b.me.isApprover) tabs.push(['done', t('tab_done')]);
   if (!tabs.find(x => x[0] === S.inboxTab)) S.inboxTab = 'notif';
   $('#page').innerHTML = pageHead(t('inbox_title'), t('inbox_sub')) +
     '<div class="tabs" role="tablist">' + tabs.map(x => '<button role="tab" data-tab="' + x[0] + '" class="' + (S.inboxTab === x[0] ? 'on' : '') + '">' + esc(x[1]) + (x[2] ? ' <span class="count">' + x[2] + '</span>' : '') + '</button>').join('') + '</div>' +
@@ -1281,6 +1306,8 @@ async function renderInbox() {
         box.innerHTML = (types.length > 1 ? '<div class="tabs"><button data-f="" class="' + (!S.inboxFilter ? 'on' : '') + '">' + esc(t('all')) + '</button>' + types.map(k => '<button data-f="' + k + '" class="' + (S.inboxFilter === k ? 'on' : '') + '">' + esc(t('type_' + k)) + ' <span class="count">' + r.counts[k] + '</span></button>').join('') + '</div>' : '') +
           (filtered.length ? '<div class="list">' + filtered.map(q => reqItem(q, true)).join('') + '</div>' : emptyBox('check', t('nothing_pending'), t('nothing_pending_sub')));
         $$('[data-f]', box).forEach(x => x.onclick = () => { S.inboxFilter = x.dataset.f; renderInbox(); });
+      } else if (S.inboxTab === 'all') {
+        renderAllPending(box, r.all || []);
       } else {
         box.innerHTML = r.done.length ? '<div class="list">' + r.done.map(q => reqItem(q, true)).join('') + '</div>' : emptyBox('inbox', t('no_data'));
       }
@@ -1288,15 +1315,42 @@ async function renderInbox() {
   } catch (e) { box.innerHTML = emptyBox('info', errMsg(e)); }
 }
 
+function renderAllPending(box, list) {
+  if (!list.length) { box.innerHTML = emptyBox('check', t('nothing_pending'), t('nothing_pending_sub')); return; }
+  box.innerHTML = '<div class="notice" style="margin-bottom:12px">' + ic('shield') + '<div>' + esc(t('all_pending_hint')) + '</div></div>' +
+    '<div class="row between wrap" style="margin-bottom:8px"><label class="row small b" style="gap:8px"><input type="checkbox" id="ap-all">' + esc(t('select_all')) + '</label><div class="row wrap"><span class="help" id="ap-n"></span><button class="btn danger sm" id="ap-rej" disabled>' + ic('x') + esc(t('reject')) + '</button><button class="btn primary sm" id="ap-ok" disabled>' + ic('check') + esc(t('approve_selected')) + '</button></div></div>' +
+    '<div class="list">' + list.map(q => '<div class="row" style="gap:6px"><input type="checkbox" data-pick-req="' + esc(q.id) + '" aria-label="' + esc(q.name) + '" style="width:20px;height:20px;accent-color:var(--accent);flex:none">' + reqItem(q, true).replace('</span></span>' + badge(q.status), '<span class="t2">' + esc(t('waiting_for', stepName(q.currentStep))) + '</span></span></span>' + badge(q.status)) + '</div>').join('') + '</div>';
+  const picks = () => $$('[data-pick-req]:checked', box).map(c => c.dataset.pickReq);
+  const upd = () => { const n = picks().length; $('#ap-n', box).textContent = n ? t('n_selected', n) : ''; $('#ap-ok', box).disabled = !n; $('#ap-rej', box).disabled = !n; };
+  $$('[data-pick-req]', box).forEach(c => c.onchange = upd);
+  $('#ap-all', box).onchange = e => { $$('[data-pick-req]', box).forEach(c => c.checked = e.target.checked); upd(); };
+  const bulk = async (action, btn) => {
+    let note = '';
+    if (action === 'REJECT') { note = await promptNote(); if (!note) return; }
+    busy(btn, true);
+    try { const r = await call('adminBulkAct', { ids: picks(), action, note }); toast(t('bulk_ok', r.done), 'ok'); await loadBoot(); renderNav(); renderInbox(); }
+    catch (e) { busy(btn, false); toast(errMsg(e), 'bad'); }
+  };
+  $('#ap-ok', box).onclick = e => bulk('APPROVE', e.currentTarget);
+  $('#ap-rej', box).onclick = e => bulk('REJECT', e.currentTarget);
+}
+function promptNote() {
+  return new Promise(res => {
+    const m = openModal({ title: t('reject'), body: '<div class="field"><label for="pn-note">' + esc(t('note')) + ' <span class="req">*</span></label><textarea class="inp" id="pn-note" maxlength="300" placeholder="' + esc(t('note_reject_ph')) + '"></textarea></div>', foot: '<button class="btn ghost" data-close>' + esc(t('cancel')) + '</button><button class="btn danger" id="pn-go">' + esc(t('reject')) + '</button>', onClose: () => res('') });
+    $('#pn-go', m.el).onclick = () => { const v = $('#pn-note', m.el).value.trim(); if (!v) return toast(t('err_NOTE_REQUIRED'), 'bad'); m.opts.onClose = null; m.close(); res(v); };
+  });
+}
+
 /* ======================= HISTORY ======================= */
 async function renderHistory() {
-  if (!S.histMonth) S.histMonth = today().slice(0, 7);
+  const curKey = (S.boot.period && S.boot.period.key) || today().slice(0, 7);
+  if (!S.histMonth) S.histMonth = curKey;
   const tabs = '<div class="tabs" role="tablist"><button data-ht="att" class="' + (S.histTab === 'att' ? 'on' : '') + '">' + esc(t('tab_att')) + '</button><button data-ht="bal" class="' + (S.histTab === 'bal' ? 'on' : '') + '">' + esc(t('tab_balance')) + '</button></div>';
-  const monthNav = S.histTab === 'att' ? '<div class="row"><button class="icon-btn" id="hm-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(fMonth(S.histMonth)) + '</span><button class="icon-btn" id="hm-next" aria-label="next"' + (S.histMonth >= today().slice(0, 7) ? ' disabled style="opacity:.4"' : '') + '>' + ic('right') + '</button></div>' : '';
+  const monthNav = S.histTab === 'att' ? '<div class="row"><button class="icon-btn" id="hm-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(periodLabel(S.histMonth)) + '</span><button class="icon-btn" id="hm-next" aria-label="next"' + (S.histMonth >= curKey ? ' disabled style="opacity:.4"' : '') + '>' + ic('right') + '</button></div>' : '';
   $('#page').innerHTML = pageHead(t('history_title'), t('history_sub'), monthNav) + tabs + '<div id="hist-body"><section class="card">' + skel(5) + '</section></div>';
   $$('[data-ht]').forEach(x => x.onclick = () => { S.histTab = x.dataset.ht; renderHistory(); });
   const shiftM = n => { const d = pd(S.histMonth + '-01'); d.setMonth(d.getMonth() + n); S.histMonth = ymd(d).slice(0, 7); renderHistory(); };
-  if ($('#hm-prev')) { $('#hm-prev').onclick = () => shiftM(-1); $('#hm-next').onclick = () => { if (S.histMonth < today().slice(0, 7)) shiftM(1); }; }
+  if ($('#hm-prev')) { $('#hm-prev').onclick = () => shiftM(-1); $('#hm-next').onclick = () => { if (S.histMonth < curKey) shiftM(1); }; }
   const box = $('#hist-body');
   try {
     if (S.histTab === 'att') {
@@ -1310,7 +1364,7 @@ async function renderHistory() {
         '<div class="card stat"><div class="lbl">' + esc(t('sum_absent')) + '</div><div class="num">' + c.ABSENT + '</div></div></div>' +
         '<section class="card">' + (rows.length ? '<table class="t resp"><thead><tr><th>' + esc(t('date')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('status')) + '</th></tr></thead><tbody>' +
           rows.map(x => '<tr><td class="main" data-label="' + esc(t('date')) + '">' + esc(fDate(x.date, true)) + '</td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + (x.shiftStart ? ' <span class="sub2">' + esc(x.shiftStart + '–' + x.shiftEnd) + '</span>' : '') + '</td>' +
-            '<td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + (x.inSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td>' +
+            '<td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + (x.inSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + (x.outSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td>' +
             '<td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave)) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table>' : emptyBox('cal', t('no_data'))) + '</section>';
     } else {
       const r = await call('myBalances', {});
@@ -1382,7 +1436,7 @@ async function adminToday() {
     AB().innerHTML = '<div class="row between wrap" style="margin-bottom:14px"><input class="inp" type="date" id="at-date" value="' + r.date + '" style="width:auto"><button class="btn sec sm" id="at-ref">' + ic('refresh') + esc(t('retry')) + '</button></div>' +
       '<div class="grid g4 stats" style="margin-bottom:14px">' + [['present', s.present, 'hl'], ['not_clocked', s.notYet], ['on_leave', s.leave], ['off', s.off]].map(x => '<div class="card stat ' + (x[2] || '') + '"><div class="lbl">' + esc(t(x[0])) + '</div><div class="num">' + x[1] + '</div><div class="hint">' + esc(t('total')) + ' ' + s.total + '</div></div>').join('') + '</div>' +
       '<section class="card"><table class="t resp"><thead><tr><th>' + esc(t('name')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('location')) + '</th><th>' + esc(t('status')) + '</th><th></th></tr></thead><tbody>' +
-      r.rows.map(x => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(x.name) + '<div class="sub2">' + esc(x.department || '') + '</div></td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + '</td><td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + '</td>' +
+      r.rows.map(x => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(x.name) + '<div class="sub2">' + esc(x.department || '') + '</div></td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + '</td><td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + '</td>' +
         '<td data-label="' + esc(t('location')) + '"><span class="sub2">' + esc(x.inLoc || '—') + '</span></td><td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave)) + '</span>' : '') + '</td>' +
         '<td class="act">' + (x.inPhoto ? '<button class="btn sm sec" data-photo="' + esc(x.inPhoto) + '" aria-label="' + esc(t('photo')) + '">' + ic('camera') + esc(t('photo')) + '</button>' : '') + '</td></tr>').join('') + '</tbody></table></section>';
     $('#at-date').onchange = e => { S.data.todayDate = e.target.value; adminToday(); };
@@ -1503,10 +1557,13 @@ async function adminSched() {
 
 function adminExport() {
   const td = today();
-  const st = S.data.expStart || td.slice(0, 7) + '-01', en = S.data.expEnd || td;
+  const cur = (S.boot.period && S.boot.period.key) || td.slice(0, 7), pr = periodRange(cur);
+  const st = S.data.expStart || pr.start, en = S.data.expEnd || pr.end;
   AB().innerHTML = '<section class="card"><h3>' + esc(t('export_title')) + '</h3><p class="muted" style="margin-top:-6px">' + esc(t('export_sub')) + '</p>' +
     '<div class="frow" style="max-width:520px"><div class="field"><label for="ex-s">' + esc(t('start_date')) + '</label><input class="inp" type="date" id="ex-s" value="' + st + '"></div><div class="field"><label for="ex-e">' + esc(t('end_date')) + '</label><input class="inp" type="date" id="ex-e" value="' + en + '"></div></div>' +
+    '<div class="row wrap" style="margin:-4px 0 14px"><button class="btn sec sm" data-per="0">' + esc(t('per_this')) + '</button><button class="btn sec sm" data-per="-1">' + esc(t('per_last')) + '</button><span class="help">' + esc(t('per_hint', cutLabel())) + '</span></div>' +
     '<label class="ck" style="border-radius:14px;margin-bottom:14px"><input type="checkbox" id="ex-hrd">' + esc(t('to_hrd')) + '</label><div><button class="btn primary" id="ex-go">' + ic('download') + esc(t('generate')) + '</button></div></section><div id="ex-res"></div>';
+  $$('[data-per]').forEach(b => b.onclick = () => { const d = pd(cur + '-01'); d.setMonth(d.getMonth() + Number(b.dataset.per)); const r = periodRange(ymd(d).slice(0, 7)); $('#ex-s').value = r.start; $('#ex-e').value = r.end; });
   $('#ex-go').onclick = async ev => {
     const btn = ev.currentTarget; busy(btn, true);
     S.data.expStart = $('#ex-s').value; S.data.expEnd = $('#ex-e').value;
@@ -1592,7 +1649,10 @@ async function adminSettings() {
       sel('st-tz', 'timezone', [['Asia/Jakarta', 'WIB · Asia/Jakarta'], ['Asia/Makassar', 'WITA · Asia/Makassar'], ['Asia/Jayapura', 'WIT · Asia/Jayapura']], 'set_tz') +
       sel('st-sf', 'selfie_mode', [['REQUIRED', t('selfie_REQUIRED')], ['OPTIONAL', t('selfie_OPTIONAL')]], 'set_selfie') +
       sel('st-ss', 'selfie_source', [['LIVE_FIRST', t('src_LIVE_FIRST')], ['LIVE_ONLY', t('src_LIVE_ONLY')]], 'set_selfie_source') + '<p class="help" style="margin-top:-6px">' + esc(t('set_selfie_source_hint')) + '</p>' +
-      sel('st-lm', 'location_mode', [['REGISTERED', t('loc_REGISTERED')], ['FLEXIBLE', t('loc_FLEXIBLE')]], 'set_location') + '<p class="help" style="margin-top:-6px">' + esc(t('set_location_hint')) + '</p>' + tog('notify_email', 'set_notify') +
+      sel('st-lm', 'location_mode', [['REGISTERED', t('loc_REGISTERED')], ['FLEXIBLE', t('loc_FLEXIBLE')]], 'set_location') + '<p class="help" style="margin-top:-6px">' + esc(t('set_location_hint')) + '</p>' +
+      sel('st-cut', 'cutoff_day', [['0', t('cut_eom')]].concat(Array.from({ length: 28 }, (_, i) => [String(i + 1), t('cut_n', i + 1, i + 2)])), 'set_cutoff') +
+      '<div class="field"><label for="st-on">' + esc(t('set_overnight')) + '</label><input class="inp" type="number" min="12" max="36" id="st-on" data-k="overnight_hours" value="' + esc(s.overnight_hours || 24) + '"><span class="help">' + esc(t('set_overnight_hint')) + '</span></div>' +
+      tog('notify_email', 'set_notify') +
       '<div class="field mt8"><label for="st-au">' + esc(t('set_app_url')) + '</label><input class="inp" id="st-au" data-k="app_url" value="' + esc(s.app_url || '') + '" placeholder="https://namaakun.github.io/teng-go/"><span class="help">' + esc(t('set_app_url_hint')) + '</span></div></section>' +
       '<section class="card"><h3>' + esc(t('set_leave')) + '</h3>' + sel('st-ac', 'accrual_mode', [['PRORATE', t('accrual_PRORATE')], ['FIXED', t('accrual_FIXED')]], 'set_accrual') +
       '<div class="field"><label for="st-el">' + esc(t('set_elig')) + '</label><input class="inp" type="number" min="0" max="24" id="st-el" data-k="eligibility_months" value="' + esc(s.eligibility_months || 0) + '"></div></section></div><div class="stack">' +
@@ -1631,10 +1691,10 @@ async function adminSettings() {
 /* ======================= SETUP WIZARD ======================= */
 const WZ_FIELDS = [['id', 'wf_id'], ['name', 'wf_name', 1], ['corpEmail', 'wf_corpEmail'], ['email', 'wf_email'], ['personalEmail', 'wf_personalEmail'], ['position', 'wf_position'], ['department', 'wf_department'], ['branch', 'wf_branch'], ['joinDate', 'wf_joinDate'], ['manager', 'wf_manager'], ['status', 'wf_status'], ['resignDate', 'wf_resignDate'], ['phone', 'wf_phone'], ['dob', 'wf_dob']];
 async function openWizard() {
-  const W = { step: 1, url: '', tab: '', orgTab: '', ins: null, map: null, hr: [], hrQ: '', flow: 'MANAGER,HR', selfie: 'REQUIRED', source: 'LIVE_FIRST', locMode: 'REGISTERED', loc: { name: '', lat: '', lng: '', radius: 100 }, pin: 'PHONE', tz: 'Asia/Jakarta', skipDb: false, result: null, busy: false };
+  const W = { cutoff: '0', notify: true, step: 1, url: '', tab: '', orgTab: '', ins: null, map: null, hr: [], hrQ: '', flow: 'MANAGER,HR', selfie: 'REQUIRED', source: 'LIVE_FIRST', locMode: 'REGISTERED', loc: { name: '', lat: '', lng: '', radius: 100 }, pin: 'PHONE', tz: 'Asia/Jakarta', skipDb: false, result: null, busy: false };
   try {
     const st = await call('adminSettings');
-    Object.assign(W, { url: st.hrd_sheet_url || '', tab: st.hrd_tab || '', orgTab: st.hrd_org_tab || '', flow: st.flow_TIME_OFF || 'MANAGER,HR', selfie: st.selfie_mode || 'REQUIRED', source: st.selfie_source || 'LIVE_FIRST', locMode: st.location_mode || 'REGISTERED', pin: st.initial_pin || 'PHONE', tz: st.timezone || 'Asia/Jakarta' });
+    Object.assign(W, { url: st.hrd_sheet_url || '', tab: st.hrd_tab || '', orgTab: st.hrd_org_tab || '', flow: st.flow_TIME_OFF || 'MANAGER,HR', selfie: st.selfie_mode || 'REQUIRED', source: st.selfie_source || 'LIVE_FIRST', locMode: st.location_mode || 'REGISTERED', pin: st.initial_pin || 'PHONE', tz: st.timezone || 'Asia/Jakarta', cutoff: String(st.cutoff_day || '0'), notify: !/^false$/i.test(st.notify_email || 'TRUE') });
     W.hr = String(st.hr_approvers || '').split(/[,;\s]+/).filter(Boolean);
     try { W.map = st.hrd_map ? JSON.parse(st.hrd_map) : null; } catch (e) { W.map = null; }
   } catch (e) { }
@@ -1681,6 +1741,7 @@ async function openWizard() {
         (mg.amb.length ? '<ul class="amb-list">' + mg.amb.slice(0, 5).map(a => '<li>' + esc(a.name) + ' (' + esc(a.position) + ') → ' + esc(a.cands.join(' / ')) + '</li>').join('') + (mg.amb.length > 5 ? '<li>+' + (mg.amb.length - 5) + '</li>' : '') + '</ul><p class="help">' + esc(t('wz_amb_help')) + '</p>' : '') +
         (ins.tabs.length > 1 ? '<div class="field mt12" style="margin-bottom:0"><label for="wz-org">' + esc(t('wz_org_tab')) + '</label><select class="inp" id="wz-org">' + opt('', t('none'), W.orgTab) + ins.tabs.map(x => opt(x, x, W.orgTab)).join('') + '</select></div>' : '') + '</div>' +
         '<div class="field mt16"><span class="flabel">' + esc(t('wz_flow')) + '</span><div class="checks">' + [['MANAGER', 'wz_flow1'], ['MANAGER,HR', 'wz_flow2'], ['MANAGER,MANAGER_2,HR', 'wz_flow3']].map(f => '<label class="ck' + (W.flow === f[0] ? ' on' : '') + '"><input type="radio" name="wzflow" value="' + f[0] + '"' + (W.flow === f[0] ? ' checked' : '') + '>' + esc(t(f[1])) + '</label>').join('') + '</div><span class="help">' + esc(t('wz_flow_help')) + '</span></div>' +
+        '<div class="row between" style="margin-bottom:12px"><div><div class="b small">' + esc(t('set_notify')) + '</div><div class="help">' + esc(t('wz_notify_help')) + '</div></div><label class="toggle"><input type="checkbox" id="wz-notify"' + (W.notify ? ' checked' : '') + ' aria-label="' + esc(t('set_notify')) + '"><span></span></label></div>' +
         '<div class="field"><span class="flabel">' + esc(t('wz_hr')) + '</span><span class="help" style="margin-bottom:4px">' + esc(t('wz_hr_help')) + '</span><input class="inp" id="wz-hrq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(W.hrQ) + '" style="margin-bottom:6px"><div class="pick-list">' +
         ppl.map(p => '<label><input type="checkbox" data-hr="' + esc(p.email) + '"' + (W.hr.includes(p.email) ? ' checked' : '') + '>' + esc(p.name) + ' <span class="sub2 muted">' + esc(p.position) + '</span></label>').join('') + '</div><span class="help">' + esc(t('wz_hr_n', W.hr.length)) + '</span></div>';
       foot = back + '<button class="btn primary" id="wz-next">' + esc(t('wz_next')) + '</button>';
@@ -1691,13 +1752,14 @@ async function openWizard() {
         '<div class="card" style="padding:14px;margin-bottom:12px"><div class="b" style="margin-bottom:8px">' + esc(t('wz_loc')) + '</div><div class="frow"><div class="field"><label for="wz-ln">' + esc(t('f_Name')) + '</label><input class="inp" id="wz-ln" value="' + esc(W.loc.name) + '" placeholder="Head Office"></div><div class="field"><label for="wz-lr">' + esc(t('f_Radius_m')) + '</label><input class="inp" id="wz-lr" type="number" value="' + esc(W.loc.radius) + '"></div></div>' +
         '<div class="frow"><div class="field"><label for="wz-la">' + esc(t('f_Latitude')) + '</label><input class="inp" id="wz-la" value="' + esc(W.loc.lat) + '"></div><div class="field"><label for="wz-lo">' + esc(t('f_Longitude')) + '</label><input class="inp" id="wz-lo" value="' + esc(W.loc.lng) + '"></div></div>' +
         '<button class="btn sec sm" id="wz-geo">' + ic('pin') + esc(t('use_my_location')) + '</button><p class="help">' + esc(t('wz_loc_help')) + '</p></div>' +
+        sel('wz-cut', W.cutoff, [['0', t('cut_eom')]].concat(Array.from({ length: 28 }, (_, i) => [String(i + 1), t('cut_n', i + 1, i + 2)])), 'set_cutoff', t('wz_cut_help')) +
         (W.skipDb ? '' : sel('wz-pin', W.pin, [['PHONE', t('pin_PHONE')], ['DOB', t('pin_DOB')], ['RANDOM', t('pin_RANDOM')]], 'set_initial_pin', t('wz_pin_help')));
       foot = back + '<button class="btn primary" id="wz-next">' + esc(t('wz_next')) + '</button>';
     } else if (!W.result) {
       const ins = W.ins;
       const li = (k, v) => '<dt>' + esc(t(k)) + '</dt><dd>' + esc(v) + '</dd>';
       h += '<dl class="kv">' + (W.skipDb ? li('wz_s1', t('wz_manual')) : li('wz_s1', (ins ? ins.tab + ' · ' + t('wz_people', ins.active) : W.url)) + li('wz_s3', ins ? t('wz_mgr_auto', ins.managers.auto) + (ins.managers.amb.length ? ' · ' + t('wz_mgr_amb', ins.managers.amb.length) : '') : '—') + li('wz_hr', W.hr.length ? t('wz_hr_n', W.hr.length) : t('wz_hr_all'))) +
-        li('wz_flow', t({ 'MANAGER': 'wz_flow1', 'MANAGER,HR': 'wz_flow2', 'MANAGER,MANAGER_2,HR': 'wz_flow3' }[W.flow] || 'wz_flow2')) + li('set_selfie', t('selfie_' + W.selfie) + ' · ' + t('src_' + W.source)) + li('set_location', t('loc_' + W.locMode) + (W.loc.name ? ' · ' + W.loc.name : '')) + (W.skipDb ? '' : li('set_initial_pin', t('pin_' + W.pin))) + '</dl>' +
+        li('wz_flow', t({ 'MANAGER': 'wz_flow1', 'MANAGER,HR': 'wz_flow2', 'MANAGER,MANAGER_2,HR': 'wz_flow3' }[W.flow] || 'wz_flow2')) + li('set_selfie', t('selfie_' + W.selfie) + ' · ' + t('src_' + W.source)) + li('set_location', t('loc_' + W.locMode) + (W.loc.name ? ' · ' + W.loc.name : '')) + li('set_cutoff', W.cutoff === '0' ? t('cut_eom') : t('cut_n', W.cutoff, +W.cutoff + 1)) + li('set_notify', W.notify ? t('v_TRUE') : t('v_FALSE')) + (W.skipDb ? '' : li('set_initial_pin', t('pin_' + W.pin))) + '</dl>' +
         '<div class="notice mt16">' + ic('info') + '<div>' + esc(t('wz_finish_help')) + '</div></div>';
       foot = back + '<button class="btn primary" id="wz-finish">' + esc(t(W.skipDb ? 'save' : 'wz_finish')) + '</button>';
     } else {
@@ -1730,16 +1792,17 @@ async function openWizard() {
       $$('[name=wzflow]', el).forEach(r => r.onchange = () => { W.flow = r.value; draw(); });
       $$('[data-hr]', el).forEach(c => c.onchange = () => { W.hr = c.checked ? W.hr.concat(c.dataset.hr) : W.hr.filter(x => x !== c.dataset.hr); const n = c.closest('.field').querySelector('.help:last-child'); if (n) n.textContent = t('wz_hr_n', W.hr.length); });
       q('#wz-hrq').oninput = e => { W.hrQ = e.target.value; clearTimeout(W._t); W._t = setTimeout(() => { draw(); const i = $('#wz-hrq', el); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
+      q('#wz-notify').onchange = e => { W.notify = e.target.checked; };
       q('#wz-next').onclick = () => { W.step = 4; draw(); };
     } else if (W.step === 4) {
-      const save = () => { W.selfie = q('#wz-selfie').value; W.source = q('#wz-src').value; W.locMode = q('#wz-lm').value; W.tz = q('#wz-tz').value; W.loc = { name: q('#wz-ln').value.trim(), radius: q('#wz-lr').value, lat: q('#wz-la').value.trim(), lng: q('#wz-lo').value.trim() }; if (q('#wz-pin')) W.pin = q('#wz-pin').value; };
+      const save = () => { W.selfie = q('#wz-selfie').value; W.source = q('#wz-src').value; W.locMode = q('#wz-lm').value; W.tz = q('#wz-tz').value; W.loc = { name: q('#wz-ln').value.trim(), radius: q('#wz-lr').value, lat: q('#wz-la').value.trim(), lng: q('#wz-lo').value.trim() }; if (q('#wz-pin')) W.pin = q('#wz-pin').value; W.cutoff = q('#wz-cut').value; };
       q('#wz-geo').onclick = async e => { const b = e.currentTarget; busy(b, true); try { const g = await getGeo(); q('#wz-la').value = g.lat.toFixed(6); q('#wz-lo').value = g.lng.toFixed(6); toast(t('got_location'), 'ok'); } catch (er) { toast(t('loc_error'), 'bad'); } busy(b, false); };
       q('#wz-next').onclick = () => { save(); if (W.locMode === 'REGISTERED' && !(W.loc.name && W.loc.lat && W.loc.lng)) return toast(t('wz_loc_req'), 'bad'); W.step = 5; draw(); };
     } else if (q('#wz-finish')) {
       q('#wz-finish').onclick = async e => {
         const b = e.currentTarget; busy(b, true);
         const flowAll = W.flow;
-        const settings = { selfie_mode: W.selfie, selfie_source: W.source, location_mode: W.locMode, timezone: W.tz, flow_TIME_OFF: flowAll, flow_OVERTIME: flowAll, flow_ATTENDANCE: 'MANAGER', flow_SHIFT: 'MANAGER', hr_approvers: W.hr.join(',') };
+        const settings = { selfie_mode: W.selfie, selfie_source: W.source, location_mode: W.locMode, timezone: W.tz, flow_TIME_OFF: flowAll, flow_OVERTIME: flowAll, flow_ATTENDANCE: 'MANAGER', flow_SHIFT: 'MANAGER', hr_approvers: W.hr.join(','), cutoff_day: W.cutoff, notify_email: W.notify ? 'TRUE' : 'FALSE' };
         if (!W.skipDb) Object.assign(settings, { hrd_sheet_url: W.url, hrd_tab: W.tab, hrd_org_tab: W.orgTab, hrd_map: W.map, initial_pin: W.pin });
         try { W.result = await call('adminWizardFinish', { settings, location: W.loc.name && W.loc.lat ? W.loc : null }); S.data.emps = null; await loadBoot(); renderNav(); draw(); }
         catch (er) { busy(b, false); toast(errMsg(er), 'bad'); }
