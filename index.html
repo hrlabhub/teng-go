@@ -239,6 +239,10 @@ textarea.inp{min-height:84px;resize:vertical}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{border:1px solid var(--line);background:var(--ctl);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;color:var(--ink-soft);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:36px}
 .tabs button.on{background:var(--primary);color:var(--on-primary);border-color:transparent}
+
+.pol-sum{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--ink)}
+.pol-sum ul,.bal-notes{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
+.bal-notes{margin-top:12px;color:var(--ink-soft)}
 .bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:13px}
@@ -308,6 +312,17 @@ table.t .sub2{font-size:12px;color:var(--muted);font-weight:600}
 .wz-sub{color:var(--muted);font-size:13px;margin:-8px 0 12px}
 .map-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:8px}
 .map-row label{font-size:13px;font-weight:700}
+.th-sort{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;font-weight:800;display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.th-sort span{opacity:.45;font-size:10px}
+.th-sort.on{color:var(--ink)}
+.th-sort.on span{opacity:1;color:var(--accent)}
+.mob-only{display:none!important}
+.log-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--divider);align-items:flex-start}
+.log-item:last-child{border-bottom:0}
+.log-item .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--track);flex:none}
+.log-item.used .ic{background:var(--accent-soft);color:var(--accent)}
+.tap-btn{border:0;background:var(--track);color:var(--ink-soft);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;margin-left:4px}
+.tap-btn:hover{background:var(--accent-soft);color:var(--accent)}
 .statbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--track);margin:8px 0}
 .statbar i{display:block;height:100%}
 .amb-list{font-size:12px;color:var(--ink-soft);margin:6px 0 0;padding-left:18px}
@@ -378,7 +393,8 @@ table.t .sub2{font-size:12px;color:var(--muted);font-weight:600}
   .stats .stat .hint{display:none}
   .g2,.g3{grid-template-columns:1fr}
   .frow{grid-template-columns:1fr}
-  .bal4{grid-template-columns:repeat(2,1fr)!important;row-gap:10px!important}
+  .mob-only{display:flex!important}
+  .bal4{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:10px!important}
   .clock-time{font-size:40px}
   .kv{grid-template-columns:110px 1fr}
   table.resp thead{display:none}
@@ -391,6 +407,7 @@ table.t .sub2{font-size:12px;color:var(--muted);font-weight:600}
   table.resp td.main{order:-1;text-align:left;font-size:15px;margin-bottom:4px}
   table.resp td.main::before{display:none}
   table.resp td.act{text-align:right;margin-top:4px}
+  table.resp td:empty{display:none}
   table.resp td.act::before{display:none}
   .modal-back{align-items:flex-end;padding:0}
   .modal,.modal.wide{width:100%;max-height:92vh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
@@ -518,6 +535,7 @@ const I18N = {
     clock_in:'Clock In', clock_out:'Clock Out', clocked_in_at:'Masuk', clocked_out_at:'Pulang', not_yet:'Belum',
     on_leave_today:'Anda tercatat cuti hari ini.', off_can_clock:'Hari libur. Tetap bisa clock in bila bekerja.', open_shift:'Shift kemarin ({a}) belum clock out.',
     pol_selfie_req:'Selfie wajib', pol_selfie_opt:'Selfie opsional', pol_loc_flex:'Lokasi bebas', pol_loc_reg:'Lokasi terdaftar',
+    sort_by:'Urutkan', taps:'Tap', taps_n:'{a}x', view_log:'Lihat log absen', day_log:'Log absensi harian', log_rule:'Semua tap tercatat. Rekap memakai masuk paling awal & pulang paling akhir (koreksi yang disetujui selalu dipakai).', used:'Dipakai', not_used:'Tidak dipakai', set_email:'Email notifikasi', mail_from:'Dikirim dari', mail_from_hint:'Alamat pengirim = akun Google yang men-deploy web app (Execute as: Me). Untuk memakai email HR perusahaan, deploy dari akun tersebut.', mail_name:'Nama pengirim', mail_reply:'Balasan ke (reply-to)', mail_quota:'Sisa kuota email hari ini: {a}',
     open_shift2:'Anda masih tercatat bekerja sejak {a} pukul {b}. Clock Out akan dicatat ke tanggal itu.', multi_hint:'Boleh absen berkali-kali. Yang dipakai: masuk paling awal & pulang paling akhir.', set_cutoff:'Periode cut-off', cut_eom:'Akhir bulan (tgl 1 – akhir bulan)', cut_n:'Tanggal {a} (periode tgl {b} – {a})', wz_cut_help:'Dipakai untuk rekap absensi & ekspor payroll.', per_this:'Periode ini', per_last:'Periode lalu', per_hint:'Cut-off: {a}', set_overnight:'Batas clock out lewat hari (jam)', set_overnight_hint:'Dihitung dari clock in pertama. Contoh 24: masuk Senin 09.00 masih bisa clock out sampai Selasa 09.00 (lembur / shift malam).', wz_notify_help:'Atasan & HR menerima email berisi tombol langsung ke pengajuan.', takeover_hint:'Masih menunggu {a}. Sebagai Admin HR, Anda bisa mengambil alih. Keputusan Anda langsung final dan sisa langkah approval dilewati.', approve_takeover:'Setujui (ambil alih)', takeover_tag:'ambil alih HR', tab_all_pending:'Semua pending', all_pending_hint:'Semua pengajuan yang belum selesai di perusahaan. Admin HR bisa menyetujui atau menolak langsung (ambil alih), satu per satu atau sekaligus.', approve_selected:'Setujui terpilih', n_selected:'{a} dipilih', bulk_ok:'{a} pengajuan diproses', err_DUPLICATE:'Absen baru saja tercatat. Tunggu 1 menit sebelum absen lagi.',
     stat_present:'Hadir periode ini', stat_leave_left:'Sisa cuti tahunan', stat_pending:'Pengajuan diproses', days:'hari', of_workdays:'dari {a} hari kerja', no_quota:'Tidak ada kuota',
     quick_actions:'Pengajuan cepat', type_TIME_OFF:'Time Off', type_ATTENDANCE:'Koreksi Absen', type_SHIFT:'Tukar Shift', type_OVERTIME:'Lembur',
@@ -533,7 +551,7 @@ const I18N = {
     camera_hint:'Kamera depan akan terbuka. Foto harus diambil saat ini juga, lalu diberi watermark jam & lokasi.', wm_no_loc:'Lokasi tidak tersedia', take_photo:'Ambil foto', retake_btn:'Foto ulang', opening_camera:'Membuka kamera…', live_hint:'Posisikan wajah di dalam garis, lalu tekan tombol putih.', wm_hint:'Jam server, nama, dan lokasi otomatis ditempel di foto.', live_blocked:'Kamera tidak bisa dibuka', live_strict_hint:'Perusahaan mewajibkan selfie dengan kamera langsung. Jika tetap gagal, ajukan Koreksi Absen.', cam_denied:'Izin kamera ditolak. Buka pengaturan browser, izinkan kamera untuk situs ini, lalu coba lagi.', cam_none:'Kamera depan tidak ditemukan di perangkat ini.', cam_unsupported:'Browser ini tidak mendukung kamera langsung. Buka lewat Chrome atau Safari terbaru.', set_selfie_source:'Sumber selfie', src_LIVE_FIRST:'Fleksibel: kamera langsung, cadangan kamera HP', src_LIVE_ONLY:'Ketat: hanya kamera langsung', set_selfie_source_hint:'Ketat: tanpa galeri sama sekali. Jika kamera langsung tidak jalan di HP karyawan, ia tidak bisa absen dan harus mengajukan Koreksi Absen.', err_SELFIE_LIVE_REQUIRED:'Selfie harus diambil dengan kamera langsung di aplikasi.',
     // request forms
     req_new:'Ajukan apa?', leave_type:'Jenis time off', choose:'Pilih…', start_date:'Tanggal mulai', end_date:'Tanggal selesai', date:'Tanggal', reason:'Alasan', reason_ph:'Tulis alasan singkat',
-    attachment:'Lampiran', attachment_req:'Lampiran (wajib)', attach_pick:'Pilih file atau foto', attach_hint:'JPG, PNG, atau PDF. Maks 5 MB.', balance_left:'Sisa saldo: {a} hari',
+    attachment:'Lampiran', attachment_req:'Lampiran (wajib)', attach_pick:'Pilih file atau foto', attach_hint:'JPG, PNG, atau PDF. Maks 5 MB.', balance_left:'Sisa saldo: {a} hari.',
     days_auto:'Jumlah hari dihitung otomatis dari jadwal kerja Anda.', max_days_hint:'Maksimal {a} hari per pengajuan.', time_in:'Jam masuk', time_out:'Jam pulang', att_hint:'Isi salah satu atau keduanya.',
     new_shift:'Shift baru', current_shift:'Shift saat ini', ot_start:'Mulai lembur', ot_end:'Selesai lembur', duration:'Durasi', hours:'jam', req_sent:'Pengajuan terkirim',
     // inbox
@@ -546,7 +564,7 @@ const I18N = {
     history_title:'Riwayat', history_sub:'Absensi harian dan saldo cuti Anda.', tab_att:'Absensi', tab_balance:'Saldo cuti',
     s_PRESENT:'Hadir', s_LEAVE:'Cuti/Izin', s_OFF:'Libur', s_HOLIDAY:'Libur nasional', s_ABSENT:'Tanpa keterangan', s_NONE:'Tanpa jadwal', s_UPCOMING:'Hari ini', s_NOT_YET:'Belum absen',
     sum_present:'Hadir', sum_leave:'Cuti/Izin', sum_absent:'Tanpa ket.', no_data:'Tidak ada data', corrected:'Koreksi',
-    entitlement:'Kuota', adjustment:'Penyesuaian', used:'Terpakai', pending:'Diproses', remaining:'Sisa', usage_list:'Pemakaian tahun ini', no_balance_types:'Tidak ada jenis cuti dengan saldo.',
+    entitlement:'Kuota', adjustment:'Penyesuaian', used:'Terpakai', pending:'Diproses', remaining:'Sisa', usage_list:'Pemakaian periode ini', no_balance_types:'Tidak ada jenis cuti dengan saldo.',
     // account
     account_title:'Akun', employee_id:'ID Karyawan', position:'Jabatan', department:'Departemen', join_date:'Tanggal masuk', change_pin:'Ganti PIN', language:'Bahasa', dark_mode:'Mode gelap', logout:'Keluar', admin_panel:'Panel Admin', admin_panel_sub:'Kelola karyawan, jadwal, ekspor payroll',
     pin_old:'PIN lama', pin_new:'PIN baru (6 angka)', pin_new2:'Ulangi PIN baru', pin_mismatch:'PIN baru tidak sama.', pin_changed:'PIN berhasil diganti', must_change:'Demi keamanan, ganti PIN sementara Anda sebelum melanjutkan.', logged_out:'Anda sudah keluar',
@@ -558,14 +576,28 @@ const I18N = {
     temp_pin_title:'PIN sementara', temp_pin_msg:'Berikan PIN ini ke {a}. PIN wajib diganti saat login pertama. PIN tidak akan ditampilkan lagi.', confirm_reset:'Reset PIN {a}? PIN lama tidak berlaku lagi.', no_pin:'Belum ada PIN',
     adjust_balance:'Penyesuaian saldo cuti', adjust_hint:'Contoh: +3 untuk carry-over, -1 untuk koreksi.', year:'Tahun', add:'Tambah', adjusted:'Penyesuaian tersimpan',
     set_schedule:'Atur jadwal', employees:'Karyawan', select_all:'Pilih semua', follow_pattern:'Ikuti pola kerja (hapus jadwal khusus)', apply:'Terapkan', sched_ok:'{a} jadwal diperbarui', week_of:'Minggu mulai', sched_legend:'Kotak bergaris = jadwal khusus (bukan dari pola).',
-    export_title:'Ekspor untuk payroll', export_sub:'Membuat tab "Export Ringkasan" dan "Export Harian" di spreadsheet.', to_hrd:'Kirim juga ringkasan ke spreadsheet HR Dashboard (tab Attendance Summary)', generate:'Buat ekspor', open_sheet:'Buka di Sheets', download_csv:'Unduh CSV', export_ok:'Ekspor selesai: {a} baris harian', hrd_ok:'{a} baris dikirim ke HR Dashboard',
+    export_title:'Ekspor untuk payroll', export_sub:'Membuat tab "Export Ringkasan" dan "Export Harian" di spreadsheet.', generate:'Buat ekspor', open_sheet:'Buka di Sheets', download_csv:'Unduh CSV', export_ok:'Ekspor selesai: {a} baris harian',
     m_Shifts:'Shift', m_Patterns:'Pola kerja', m_LeaveTypes:'Jenis time off', m_Locations:'Lokasi', m_Holidays:'Hari libur', add_row:'Tambah', delete:'Hapus', confirm_delete:'Hapus data ini?', deleted:'Terhapus', use_my_location:'Pakai lokasi saya sekarang', got_location:'Koordinat terisi',
     f_Code:'Kode', f_Name:'Nama', f_Start:'Jam mulai', f_End:'Jam selesai', f_Is_Off:'Hari libur?', f_Active:'Aktif', f_Pattern_ID:'ID pola', f_Mon:'Senin', f_Tue:'Selasa', f_Wed:'Rabu', f_Thu:'Kamis', f_Fri:'Jumat', f_Sat:'Sabtu', f_Sun:'Minggu',
     f_Name_ID:'Nama (ID)', f_Name_EN:'Nama (EN)', f_Deduct_Balance:'Potong saldo?', f_Annual_Quota:'Kuota per tahun', f_Max_Days_Per_Request:'Maks hari per pengajuan', f_Count_Mode:'Cara hitung', f_Attachment_Required:'Wajib lampiran?',
     f_Location_ID:'ID lokasi', f_Latitude:'Latitude', f_Longitude:'Longitude', f_Radius_m:'Radius (meter)', f_Date:'Tanggal', v_TRUE:'Ya', v_FALSE:'Tidak', v_WORKDAY:'Hari kerja', v_CALENDAR:'Hari kalender',
     set_general:'Umum', set_company:'Nama perusahaan', set_tz:'Zona waktu', set_selfie:'Selfie saat absen', selfie_REQUIRED:'Wajib', selfie_OPTIONAL:'Opsional', set_location:'Default mode lokasi', set_location_hint:'Bisa diubah per karyawan di menu Karyawan.',
-    set_flows:'Alur persetujuan', set_flows_hint:'Urutan: Atasan langsung → Atasan tingkat 2 → HR. Jika atasan kosong, langkah itu dilewati.', set_leave:'Kebijakan cuti', set_accrual:'Kuota cuti tahunan', accrual_FIXED:'Tetap (penuh setiap tahun)', accrual_PRORATE:'Proporsional di tahun bergabung',
-    set_elig:'Minimal masa kerja (bulan)', set_notify:'Email notifikasi approval', set_hrd:'Koneksi HR Dashboard', set_hrd_url:'URL spreadsheet HR Dashboard', set_hrd_tab:'Nama tab data karyawan', set_hrd_auto:'Sinkron otomatis setiap hari (05.00)',
+    set_flows:'Alur persetujuan', set_flows_hint:'Urutan: Atasan langsung → Atasan tingkat 2 → HR. Jika atasan kosong, langkah itu dilewati.', set_leave:'Kebijakan cuti', set_accrual:'Kapan kuota diberikan', accrual_FIXED:'Penuh di awal periode', accrual_PRORATE:'Penuh, proporsional di periode pertama',
+    set_quota:'Total cuti tahunan (hari)', set_cycle:'Periode cuti', cycle_CALENDAR:'Kalender (1 Jan – 31 Des)', cycle_ANNIVERSARY:'Ulang tahun bergabung',
+    accrual_MONTHLY:'Bertambah tiap bulan', set_elig_hint:'0 = sejak tanggal bergabung.', set_carry:'Sisa cuti di akhir periode', carry_EXPIRE:'Hangus', carry_CARRY:'Dibawa ke periode berikutnya',
+    set_carry_max:'Maks. hari yang dibawa', set_carry_max_hint:'0 = semua sisa.', set_carry_months:'Sisa yang dibawa berlaku', carry_m_n:'{a} bulan pertama periode baru', carry_m_12:'Sampai akhir periode berikutnya',
+    set_half:'Cuti setengah hari', half_OFF:'Tidak diizinkan', half_ANNUAL:'Hanya Cuti Tahunan', half_ALL:'Semua cuti hari kerja', policy_sum:'Ringkasan aturan',
+    ps_CALENDAR:'{a} hari per tahun, diperbarui setiap 1 Januari.', ps_ANNIVERSARY:'{a} hari per tahun kerja, diperbarui setiap tanggal ulang tahun bergabung.',
+    ps_FIXED_0:'Karyawan baru langsung dapat kuota penuh sejak tanggal bergabung.', ps_FIXED_n:'Kuota penuh muncul setelah {a} bulan bekerja.',
+    ps_PRORATE_0:'Di periode pertama, karyawan baru dapat kuota proporsional sesuai sisa bulan.', ps_PRORATE_n:'Kuota muncul setelah {a} bulan bekerja, proporsional sesuai sisa bulan di periode itu.',
+    ps_MONTHLY_0:'Kuota bertambah {a} hari setiap awal bulan.', ps_MONTHLY_n:'Setelah {b} bulan bekerja, kuota bertambah {a} hari setiap awal bulan.',
+    ps_EXPIRE:'Sisa cuti hangus di akhir periode.', ps_CARRY:'Sisa cuti (maks. {a} hari) dibawa ke periode berikutnya dan berlaku {b} bulan pertama.', ps_CARRY_all:'Semua sisa cuti dibawa ke periode berikutnya dan berlaku {b} bulan pertama.', ps_CARRY_12:'Sisa cuti (maks. {a} hari) dibawa dan berlaku sampai akhir periode berikutnya.', ps_CARRY_12_all:'Semua sisa cuti dibawa dan berlaku sampai akhir periode berikutnya.',
+    ps_half_OFF:'Cuti setengah hari tidak diizinkan.', ps_half_ANNUAL:'Cuti Tahunan bisa diambil setengah hari (0,5).', ps_half_ALL:'Semua cuti hari kerja bisa diambil setengah hari (0,5).',
+    f_duration:'Durasi', dur_full:'Sehari penuh', half_AM:'Setengah hari (pagi)', half_PM:'Setengah hari (siang)', half_tag_AM:'½ pagi', half_tag_PM:'½ siang', half_hint:'Cuti setengah hari hanya untuk satu tanggal.',
+    err_HALF_NOT_ALLOWED:'Jenis cuti ini tidak bisa diambil setengah hari.', err_HALF_ONE_DAY:'Cuti setengah hari hanya untuk satu tanggal.',
+    carry_lbl:'Sisa lalu', carry_until:'Sisa periode lalu {a} hari, berlaku s/d {b}.', carry_gone:'{a} hari sisa periode lalu hangus pada {b}.', valid_until:'Berlaku s/d {a}',
+    next_renew:'Pembaruan {a}: {b} hari', next_first:'Kuota muncul {a}: {b} hari', next_month:'+{b} hari pada {a}', no_quota_yet:'Belum mendapat kuota', cur_period:'Periode berjalan',
+    set_elig:'Kuota pertama muncul setelah masa kerja (bulan)', set_notify:'Email notifikasi approval', set_hrd:'Koneksi HR Dashboard', set_hrd_url:'URL spreadsheet HR Dashboard', set_hrd_tab:'Nama tab data karyawan', set_hrd_auto:'Sinkron otomatis setiap hari (05.00)',
     sync_now:'Sinkron sekarang', last_sync:'Sinkron terakhir: {a}', sync_ok:'Sinkron selesai: {a} baru, {b} diperbarui, {c} dinonaktifkan', set_hrd_hint:'Mengambil nama, email, jabatan, departemen, tanggal masuk, dan atasan berdasarkan nama kolom. PIN & pola kerja tidak tertimpa.',
     links:'Tautan', open_spreadsheet:'Buka spreadsheet database', open_folder:'Buka folder selfie & lampiran', save:'Simpan', sheet_edit_hint:'Data master juga bisa diedit langsung di spreadsheet.',
     // errors
@@ -603,6 +635,7 @@ const I18N = {
     clock_in:'Clock In', clock_out:'Clock Out', clocked_in_at:'In', clocked_out_at:'Out', not_yet:'Not yet',
     on_leave_today:'You are on leave today.', off_can_clock:'Day off. You can still clock in if working.', open_shift:"Yesterday's shift ({a}) has not clocked out.",
     pol_selfie_req:'Selfie required', pol_selfie_opt:'Selfie optional', pol_loc_flex:'Any location', pol_loc_reg:'Registered location',
+    sort_by:'Sort', taps:'Taps', taps_n:'{a}x', view_log:'View attendance log', day_log:'Daily attendance log', log_rule:'Every tap is recorded. Recaps use the earliest in & latest out (approved corrections always win).', used:'Used', not_used:'Not used', set_email:'Notification email', mail_from:'Sent from', mail_from_hint:'Sender address = the Google account that deployed the web app (Execute as: Me). To use a company HR email, deploy from that account.', mail_name:'Sender name', mail_reply:'Reply-to', mail_quota:'Email quota left today: {a}',
     open_shift2:'You are still clocked in since {a} at {b}. Clock Out will be recorded for that date.', multi_hint:'You can clock in/out multiple times. Used: earliest in & latest out.', set_cutoff:'Cut-off period', cut_eom:'End of month (1st – last day)', cut_n:'Day {a} (period day {b} – {a})', wz_cut_help:'Used for attendance recaps & payroll export.', per_this:'This period', per_last:'Last period', per_hint:'Cut-off: {a}', set_overnight:'Next-day clock out limit (hours)', set_overnight_hint:'Counted from the first clock in. E.g. 24: in Monday 09:00 can clock out until Tuesday 09:00 (overtime / night shift).', wz_notify_help:'Managers & HR get an email with a button straight to the request.', takeover_hint:'Still waiting for {a}. As HR Admin you can take over. Your decision is final and the remaining steps are skipped.', approve_takeover:'Approve (take over)', takeover_tag:'HR takeover', tab_all_pending:'All pending', all_pending_hint:'All unfinished requests in the company. HR Admins can approve or reject directly (take over), one by one or in bulk.', approve_selected:'Approve selected', n_selected:'{a} selected', bulk_ok:'{a} requests processed', err_DUPLICATE:'Attendance was just recorded. Wait 1 minute before tapping again.',
     stat_present:'Present this period', stat_leave_left:'Annual leave left', stat_pending:'Requests in progress', days:'days', of_workdays:'of {a} workdays', no_quota:'No quota',
     quick_actions:'Quick requests', type_TIME_OFF:'Time Off', type_ATTENDANCE:'Attendance Fix', type_SHIFT:'Shift Change', type_OVERTIME:'Overtime',
@@ -616,7 +649,7 @@ const I18N = {
     clock_ok_in:'Clocked in at {a}', clock_ok_out:'Clocked out at {a}', processing:'Processing…',
     camera_hint:'The front camera will open. Take the photo now; it gets a time & location watermark.', wm_no_loc:'Location unavailable', take_photo:'Take photo', retake_btn:'Retake', opening_camera:'Opening camera…', live_hint:'Place your face inside the outline, then tap the white button.', wm_hint:'Server time, name, and location are stamped on the photo.', live_blocked:'Camera could not be opened', live_strict_hint:'Your company requires a live-camera selfie. If it keeps failing, submit an Attendance Fix.', cam_denied:'Camera permission was denied. Allow camera access for this site in browser settings, then retry.', cam_none:'No front camera found on this device.', cam_unsupported:'This browser does not support the live camera. Use the latest Chrome or Safari.', set_selfie_source:'Selfie source', src_LIVE_FIRST:'Flexible: live camera, phone camera as backup', src_LIVE_ONLY:'Strict: live camera only', set_selfie_source_hint:'Strict: no gallery at all. If the live camera does not work on an employee phone, they cannot clock in and must submit an Attendance Fix.', err_SELFIE_LIVE_REQUIRED:'The selfie must be taken with the in-app live camera.',
     req_new:'What do you want to request?', leave_type:'Time off type', choose:'Choose…', start_date:'Start date', end_date:'End date', date:'Date', reason:'Reason', reason_ph:'Write a short reason',
-    attachment:'Attachment', attachment_req:'Attachment (required)', attach_pick:'Choose a file or photo', attach_hint:'JPG, PNG, or PDF. Max 5 MB.', balance_left:'Balance left: {a} days',
+    attachment:'Attachment', attachment_req:'Attachment (required)', attach_pick:'Choose a file or photo', attach_hint:'JPG, PNG, or PDF. Max 5 MB.', balance_left:'Balance left: {a} days.',
     days_auto:'Days are counted automatically from your work schedule.', max_days_hint:'Max {a} days per request.', time_in:'Clock-in time', time_out:'Clock-out time', att_hint:'Fill in one or both.',
     new_shift:'New shift', current_shift:'Current shift', ot_start:'Overtime start', ot_end:'Overtime end', duration:'Duration', hours:'hours', req_sent:'Request submitted',
     inbox_title:'Inbox', inbox_sub:'Your request status and items to approve.', tab_notif:'My requests', tab_approval:'Needs approval', tab_done:'Processed by me',
@@ -627,7 +660,7 @@ const I18N = {
     history_title:'History', history_sub:'Your daily attendance and leave balance.', tab_att:'Attendance', tab_balance:'Leave balance',
     s_PRESENT:'Present', s_LEAVE:'Leave', s_OFF:'Day off', s_HOLIDAY:'Holiday', s_ABSENT:'No record', s_NONE:'No schedule', s_UPCOMING:'Today', s_NOT_YET:'Not clocked in',
     sum_present:'Present', sum_leave:'Leave', sum_absent:'No record', no_data:'No data', corrected:'Corrected',
-    entitlement:'Quota', adjustment:'Adjustment', used:'Used', pending:'Pending', remaining:'Left', usage_list:'Usage this year', no_balance_types:'No leave types with a balance.',
+    entitlement:'Quota', adjustment:'Adjustment', used:'Used', pending:'Pending', remaining:'Left', usage_list:'Usage this period', no_balance_types:'No leave types with a balance.',
     account_title:'Account', employee_id:'Employee ID', position:'Position', department:'Department', join_date:'Join date', change_pin:'Change PIN', language:'Language', dark_mode:'Dark mode', logout:'Sign out', admin_panel:'Admin Panel', admin_panel_sub:'Manage employees, schedules, payroll export',
     pin_old:'Current PIN', pin_new:'New PIN (6 digits)', pin_new2:'Repeat new PIN', pin_mismatch:'New PINs do not match.', pin_changed:'PIN changed', must_change:'For security, change your temporary PIN before continuing.', logged_out:'You have signed out',
     admin_title:'Admin Panel', admin_sub:'Manage attendance for all employees.', a_today:'Today', a_emps:'Employees', a_sched:'Schedule', a_export:'Payroll export', a_master:'Master data', a_settings:'Settings',
@@ -637,14 +670,28 @@ const I18N = {
     temp_pin_title:'Temporary PIN', temp_pin_msg:'Give this PIN to {a}. It must be changed at first sign-in. It will not be shown again.', confirm_reset:"Reset {a}'s PIN? The old PIN will stop working.", no_pin:'No PIN yet',
     adjust_balance:'Leave balance adjustment', adjust_hint:'E.g. +3 for carry-over, -1 for a correction.', year:'Year', add:'Add', adjusted:'Adjustment saved',
     set_schedule:'Set schedule', employees:'Employees', select_all:'Select all', follow_pattern:'Follow work pattern (remove custom schedule)', apply:'Apply', sched_ok:'{a} schedules updated', week_of:'Week starting', sched_legend:'Outlined = custom schedule (not from pattern).',
-    export_title:'Payroll export', export_sub:'Creates "Export Ringkasan" and "Export Harian" tabs in the spreadsheet.', to_hrd:'Also send the summary to the HR Dashboard spreadsheet (Attendance Summary tab)', generate:'Generate export', open_sheet:'Open in Sheets', download_csv:'Download CSV', export_ok:'Export done: {a} daily rows', hrd_ok:'{a} rows sent to HR Dashboard',
+    export_title:'Payroll export', export_sub:'Creates "Export Ringkasan" and "Export Harian" tabs in the spreadsheet.', generate:'Generate export', open_sheet:'Open in Sheets', download_csv:'Download CSV', export_ok:'Export done: {a} daily rows',
     m_Shifts:'Shifts', m_Patterns:'Work patterns', m_LeaveTypes:'Time off types', m_Locations:'Locations', m_Holidays:'Holidays', add_row:'Add', delete:'Delete', confirm_delete:'Delete this item?', deleted:'Deleted', use_my_location:'Use my current location', got_location:'Coordinates filled',
     f_Code:'Code', f_Name:'Name', f_Start:'Start time', f_End:'End time', f_Is_Off:'Day off?', f_Active:'Active', f_Pattern_ID:'Pattern ID', f_Mon:'Monday', f_Tue:'Tuesday', f_Wed:'Wednesday', f_Thu:'Thursday', f_Fri:'Friday', f_Sat:'Saturday', f_Sun:'Sunday',
     f_Name_ID:'Name (ID)', f_Name_EN:'Name (EN)', f_Deduct_Balance:'Deduct balance?', f_Annual_Quota:'Annual quota', f_Max_Days_Per_Request:'Max days per request', f_Count_Mode:'Count mode', f_Attachment_Required:'Attachment required?',
     f_Location_ID:'Location ID', f_Latitude:'Latitude', f_Longitude:'Longitude', f_Radius_m:'Radius (meters)', f_Date:'Date', v_TRUE:'Yes', v_FALSE:'No', v_WORKDAY:'Workdays', v_CALENDAR:'Calendar days',
     set_general:'General', set_company:'Company name', set_tz:'Time zone', set_selfie:'Selfie on clock in/out', selfie_REQUIRED:'Required', selfie_OPTIONAL:'Optional', set_location:'Default location mode', set_location_hint:'Can be overridden per employee in Employees.',
-    set_flows:'Approval flow', set_flows_hint:'Order: Direct manager → 2nd-level manager → HR. Steps with no manager are skipped.', set_leave:'Leave policy', set_accrual:'Annual leave quota', accrual_FIXED:'Fixed (full every year)', accrual_PRORATE:'Prorated in the joining year',
-    set_elig:'Minimum tenure (months)', set_notify:'Approval email notifications', set_hrd:'HR Dashboard connection', set_hrd_url:'HR Dashboard spreadsheet URL', set_hrd_tab:'Employee data tab name', set_hrd_auto:'Auto-sync every day (05:00)',
+    set_flows:'Approval flow', set_flows_hint:'Order: Direct manager → 2nd-level manager → HR. Steps with no manager are skipped.', set_leave:'Leave policy', set_accrual:'When the quota is given', accrual_FIXED:'Full at the start of each period', accrual_PRORATE:'Full, prorated in the first period',
+    set_quota:'Annual leave total (days)', set_cycle:'Leave period', cycle_CALENDAR:'Calendar (1 Jan – 31 Dec)', cycle_ANNIVERSARY:'Joining anniversary',
+    accrual_MONTHLY:'Accrues every month', set_elig_hint:'0 = from the join date.', set_carry:'Unused leave at period end', carry_EXPIRE:'Expires', carry_CARRY:'Carried to the next period',
+    set_carry_max:'Max days carried', set_carry_max_hint:'0 = all remaining.', set_carry_months:'Carried leave valid for', carry_m_n:'First {a} months of the new period', carry_m_12:'Until the end of the next period',
+    set_half:'Half-day leave', half_OFF:'Not allowed', half_ANNUAL:'Annual Leave only', half_ALL:'All workday leave types', policy_sum:'Policy summary',
+    ps_CALENDAR:'{a} days per year, renewed every 1 January.', ps_ANNIVERSARY:'{a} days per service year, renewed on each joining anniversary.',
+    ps_FIXED_0:'New employees get the full quota from their join date.', ps_FIXED_n:'The full quota appears after {a} months of service.',
+    ps_PRORATE_0:'In their first period, new employees get a quota prorated to the remaining months.', ps_PRORATE_n:'The quota appears after {a} months of service, prorated to the remaining months of that period.',
+    ps_MONTHLY_0:'The quota grows by {a} days at the start of every month.', ps_MONTHLY_n:'After {b} months of service, the quota grows by {a} days at the start of every month.',
+    ps_EXPIRE:'Unused leave expires at the end of the period.', ps_CARRY:'Unused leave (max {a} days) is carried over and valid for the first {b} months.', ps_CARRY_all:'All unused leave is carried over and valid for the first {b} months.', ps_CARRY_12:'Unused leave (max {a} days) is carried over until the end of the next period.', ps_CARRY_12_all:'All unused leave is carried over until the end of the next period.',
+    ps_half_OFF:'Half-day leave is not allowed.', ps_half_ANNUAL:'Annual Leave can be taken as a half day (0.5).', ps_half_ALL:'All workday leave types can be taken as a half day (0.5).',
+    f_duration:'Duration', dur_full:'Full day', half_AM:'Half day (morning)', half_PM:'Half day (afternoon)', half_tag_AM:'½ morning', half_tag_PM:'½ afternoon', half_hint:'Half-day leave is for one date only.',
+    err_HALF_NOT_ALLOWED:'This leave type cannot be taken as a half day.', err_HALF_ONE_DAY:'Half-day leave is for one date only.',
+    carry_lbl:'Carried', carry_until:'{a} days carried from last period, valid until {b}.', carry_gone:'{a} carried days expired on {b}.', valid_until:'Valid until {a}',
+    next_renew:'Renews {a}: {b} days', next_first:'Quota starts {a}: {b} days', next_month:'+{b} days on {a}', no_quota_yet:'No quota yet', cur_period:'Current period',
+    set_elig:'First quota after service of (months)', set_notify:'Approval email notifications', set_hrd:'HR Dashboard connection', set_hrd_url:'HR Dashboard spreadsheet URL', set_hrd_tab:'Employee data tab name', set_hrd_auto:'Auto-sync every day (05:00)',
     sync_now:'Sync now', last_sync:'Last sync: {a}', sync_ok:'Sync done: {a} new, {b} updated, {c} deactivated', set_hrd_hint:'Reads name, email, position, department, join date, and manager by column name. PINs & work patterns are kept.',
     links:'Links', open_spreadsheet:'Open database spreadsheet', open_folder:'Open selfie & attachment folder', save:'Save', sheet_edit_hint:'Master data can also be edited directly in the spreadsheet.',
     err_AUTH:'Session expired. Please sign in again.', err_FORBIDDEN:'You do not have access.', err_NETWORK:'Connection problem. Please retry.', err_SERVER:'Something went wrong. Please retry.', err_BUSY:'Server is busy. Try again in a few seconds.', err_NOT_SETUP:'App is not set up. Run setup() in Apps Script.', err_NO_GAS:'Preview: not connected to Apps Script.',
@@ -669,6 +716,8 @@ const LS = {
 const S = { _mem: {}, token: null, boot: null, page: 'home', lang: 'id', inboxTab: 'notif', inboxFilter: '', histTab: 'att', histMonth: null, adminTab: 'today', master: 'Shifts', schedStart: null, data: {} };
 S.token = LS.get('hrla_token');
 S.lang = LS.get('hrla_lang') || 'id';
+try { const v = JSON.parse(LS.get('hrla_view') || '{}'); ['page', 'adminTab', 'inboxTab', 'histTab', 'master'].forEach(k => { if (v[k]) S[k] = v[k]; }); } catch (e) { }
+function saveView() { LS.set('hrla_view', JSON.stringify({ page: S.page, adminTab: S.adminTab, inboxTab: S.inboxTab, histTab: S.histTab, master: S.master })); }
 
 function t(k, a, b, c) {
   let s = (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
@@ -789,7 +838,7 @@ function reqTitle(q) {
   return t('type_' + q.type);
 }
 function reqLine(q) {
-  if (q.type === 'TIME_OFF') return fRange(q.start, q.end) + ' · ' + dLbl(q.days);
+  if (q.type === 'TIME_OFF') return fRange(q.start, q.end) + ' · ' + (q.half ? t('half_tag_' + q.half) : dLbl(q.days));
   if (q.type === 'ATTENDANCE') return fDate(q.start) + ' · ' + [q.timeStart, q.timeEnd].filter(Boolean).join(' – ');
   if (q.type === 'OVERTIME') return fDate(q.start) + ' · ' + q.timeStart + '–' + q.timeEnd + ' (' + num(q.hours) + ' ' + t('hours') + ')';
   return fDate(q.start);
@@ -904,7 +953,7 @@ function renderNav() {
 }
 function go(p) {
   if (p === 'request') { openRequestPicker(); return; }
-  S.page = p; renderNav(); render();
+  S.page = p; saveView(); renderNav(); render();
   $('#content').scrollTop = 0;
 }
 function render() {
@@ -935,6 +984,7 @@ function showLogin() {
 }
 function showApp() {
   $('#boot').classList.add('hidden'); $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#bnav').classList.remove('hidden');
+  if (S.page === 'admin' && S.boot.me.role !== 'ADMIN') S.page = 'home';
   renderNav(); render();
   if (S.boot.me.mustChange) openChangePin(true);
   else if (S.boot.me.role === 'ADMIN' && S.boot.setupDone === false) openWizard();
@@ -1167,6 +1217,7 @@ function openRequestForm(type) {
       b.leaveTypes.map(l => '<option value="' + esc(l.code) + '">' + esc(S.lang === 'id' ? l.nameId : l.nameEn) + '</option>').join('') + '</select><span class="help" id="rf-hint">' + esc(t('days_auto')) + '</span></div>' +
       '<div class="frow"><div class="field"><label for="rf-start">' + esc(t('start_date')) + ' <span class="req">*</span></label><input class="inp" type="date" id="rf-start" value="' + td + '"></div>' +
       '<div class="field"><label for="rf-end">' + esc(t('end_date')) + ' <span class="req">*</span></label><input class="inp" type="date" id="rf-end" value="' + td + '"></div></div>' +
+      '<div class="field" id="rf-half-wrap" hidden><label for="rf-half">' + esc(t('f_duration')) + '</label><select class="inp" id="rf-half"><option value="">' + esc(t('dur_full')) + '</option><option value="AM">' + esc(t('half_AM')) + '</option><option value="PM">' + esc(t('half_PM')) + '</option></select><span class="help">' + esc(t('half_hint')) + '</span></div>' +
       '<div class="field"><label for="rf-reason">' + esc(t('reason')) + '</label><textarea class="inp" id="rf-reason" maxlength="300" placeholder="' + esc(t('reason_ph')) + '"></textarea></div>' + '<div id="att-wrap">' + filePickHtml(false) + '</div>';
   } else if (type === 'ATTENDANCE') {
     body = '<div class="field"><label for="rf-start">' + esc(t('date')) + ' <span class="req">*</span></label><input class="inp" type="date" id="rf-start" max="' + td + '" value="' + td + '"></div>' +
@@ -1200,8 +1251,19 @@ function openRequestForm(type) {
           if (l && l.maxDays) parts.push(t('max_days_hint', l.maxDays));
           $('#rf-hint', el).textContent = parts.join(' ');
           $('#att-wrap', el).innerHTML = filePickHtml(l && l.attachment); bindAtt();
+          syncHalf();
         };
-        start.onchange = () => { if (end.value < start.value) end.value = start.value; end.min = start.value; };
+        const half = $('#rf-half', el);
+        const syncHalf = () => {
+          const l = b.leaveTypes.find(x => x.code === sub.value);
+          const can = !!(l && l.halfDay);
+          $('#rf-half-wrap', el).hidden = !can;
+          if (!can) half.value = '';
+          if (half.value) end.value = start.value;
+          end.disabled = !!half.value;
+        };
+        half.onchange = syncHalf;
+        start.onchange = () => { if (end.value < start.value || half.value) end.value = start.value; end.min = start.value; };
       }
       if (type === 'OVERTIME') {
         const upd = () => { const a = $('#rf-ts', el).value, c = $('#rf-te', el).value; if (!a || !c) return $('#rf-dur', el).textContent = ''; let mm = (+c.slice(0, 2) * 60 + +c.slice(3)) - (+a.slice(0, 2) * 60 + +a.slice(3)); if (mm < 0) mm += 1440; $('#rf-dur', el).textContent = t('duration') + ': ' + num(mm / 60) + ' ' + t('hours'); };
@@ -1212,7 +1274,7 @@ function openRequestForm(type) {
         try {
           const g = id => { const x = $('#' + id, el); return x ? x.value : ''; };
           const a = $('#att', el);
-          const payload = { type, subType: g('rf-sub'), startDate: g('rf-start'), endDate: g('rf-end') || g('rf-start'), timeStart: g('rf-ts'), timeEnd: g('rf-te'), reason: g('rf-reason').trim(), attachment: a && a.files[0] ? await fileToPayload(a.files[0]) : null };
+          const payload = { type, subType: g('rf-sub'), half: g('rf-half'), startDate: g('rf-start'), endDate: g('rf-end') || g('rf-start'), timeStart: g('rf-ts'), timeEnd: g('rf-te'), reason: g('rf-reason').trim(), attachment: a && a.files[0] ? await fileToPayload(a.files[0]) : null };
           await call('submitRequest', payload);
           m.close(); toast(t('req_sent'), 'ok');
           await loadBoot(); renderNav(); render();
@@ -1230,7 +1292,7 @@ async function openRequestDetail(id) {
   const rows = [];
   if (!mine) rows.push([t('requester'), q.name + (q.position ? ' · ' + q.position : '')]);
   rows.push([t('type'), t('type_' + q.type) + (q.type === 'TIME_OFF' ? ' · ' + leaveName(q.subType) : '')]);
-  if (q.type === 'TIME_OFF') { rows.push([t('period'), fRange(q.start, q.end)]); rows.push([t('total_days'), dLbl(q.days)]); }
+  if (q.type === 'TIME_OFF') { rows.push([t('period'), fRange(q.start, q.end)]); rows.push([t('total_days'), dLbl(q.days) + (q.half ? ' · ' + t('half_' + q.half) : '')]); }
   else rows.push([t('date'), fDate(q.start, true)]);
   if (q.type === 'ATTENDANCE') rows.push([t('time'), (q.timeStart ? t('time_in') + ' ' + q.timeStart : '') + (q.timeStart && q.timeEnd ? ' · ' : '') + (q.timeEnd ? t('time_out') + ' ' + q.timeEnd : '')]);
   if (q.type === 'OVERTIME') rows.push([t('time'), q.timeStart + ' – ' + q.timeEnd + ' (' + num(q.hours) + ' ' + t('hours') + ')']);
@@ -1292,7 +1354,7 @@ async function renderInbox() {
   $('#page').innerHTML = pageHead(t('inbox_title'), t('inbox_sub')) +
     '<div class="tabs" role="tablist">' + tabs.map(x => '<button role="tab" data-tab="' + x[0] + '" class="' + (S.inboxTab === x[0] ? 'on' : '') + '">' + esc(x[1]) + (x[2] ? ' <span class="count">' + x[2] + '</span>' : '') + '</button>').join('') + '</div>' +
     '<section class="card" id="inbox-body">' + skel(4) + '</section>';
-  $$('[data-tab]').forEach(x => x.onclick = () => { S.inboxTab = x.dataset.tab; S.inboxFilter = ''; renderInbox(); });
+  $$('[data-tab]').forEach(x => x.onclick = () => { S.inboxTab = x.dataset.tab; S.inboxFilter = ''; saveView(); renderInbox(); });
   const box = $('#inbox-body');
   try {
     if (S.inboxTab === 'notif') {
@@ -1341,6 +1403,24 @@ function promptNote() {
   });
 }
 
+/** Log semua tap clock in/out pada satu tanggal kerja. */
+async function openDayLog(date, empId) {
+  const m = openModal({ title: t('day_log'), body: skel(4) });
+  let r;
+  try { r = await call('dayLog', { date, empId: empId || '' }); } catch (e) { m.close(); return toast(errMsg(e), 'bad'); }
+  const sh = r.shift || {};
+  const body = '<div class="row between wrap" style="margin-bottom:10px"><div><div class="b">' + esc(r.name) + '</div><div class="small muted">' + esc(fDate(r.date, true)) + ' · ' + esc(sh.name || sh.code || '—') + (sh.start ? ' ' + esc(sh.start + '–' + sh.end) : '') + '</div></div>' +
+    '<div class="row"><span class="badge ok">' + esc(t('clocked_in_at')) + ' ' + esc(r.in || '—') + '</span><span class="badge ok">' + esc(t('clocked_out_at')) + ' ' + esc(r.out || '—') + (r.outNext ? ' (+1)' : '') + '</span>' + (r.duration ? '<span class="badge mut">' + num(r.duration) + ' ' + esc(t('hours')) + '</span>' : '') + '</div></div>' +
+    '<p class="help" style="margin:0 0 6px">' + esc(t('log_rule')) + '</p>' +
+    (r.records.length ? r.records.map(x => '<div class="log-item' + (x.used ? ' used' : '') + '"><span class="ic">' + ic(x.type === 'IN' ? 'clock' : 'logout') + '</span><div style="flex:1;min-width:0">' +
+      '<div class="row wrap" style="gap:6px"><span class="b">' + esc(x.type === 'IN' ? t('clock_in') : t('clock_out')) + ' · ' + esc(x.time) + '</span>' + (x.nextDay ? '<span class="badge info">+1</span>' : '') + (x.used ? '<span class="badge ok">' + esc(t('used')) + '</span>' : '<span class="badge mut">' + esc(t('not_used')) + '</span>') + (x.source === 'REQUEST' ? '<span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</div>' +
+      '<div class="small muted mt8">' + esc([x.location || '', x.photoSource || '', x.source === 'APP' ? x.ts.slice(11, 19) : ''].filter(Boolean).join(' · ')) + '</div>' + (x.notes ? '<div class="small mt8">“' + esc(x.notes) + '”</div>' : '') + '</div>' +
+      (x.photoId ? '<button class="btn sm sec" data-ph="' + esc(x.photoId) + '" aria-label="' + esc(t('photo')) + '">' + ic('camera') + '</button>' : '') + '</div>').join('') : emptyBox('history', t('no_data')));
+  m.close();
+  const m2 = openModal({ title: t('day_log'), body });
+  $$('[data-ph]', m2.el).forEach(b => b.onclick = async () => { busy(b, true); try { showFile(await call('getFile', { id: b.dataset.ph })); } catch (e) { toast(errMsg(e), 'bad'); } busy(b, false); });
+}
+
 /* ======================= HISTORY ======================= */
 async function renderHistory() {
   const curKey = (S.boot.period && S.boot.period.key) || today().slice(0, 7);
@@ -1348,7 +1428,7 @@ async function renderHistory() {
   const tabs = '<div class="tabs" role="tablist"><button data-ht="att" class="' + (S.histTab === 'att' ? 'on' : '') + '">' + esc(t('tab_att')) + '</button><button data-ht="bal" class="' + (S.histTab === 'bal' ? 'on' : '') + '">' + esc(t('tab_balance')) + '</button></div>';
   const monthNav = S.histTab === 'att' ? '<div class="row"><button class="icon-btn" id="hm-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(periodLabel(S.histMonth)) + '</span><button class="icon-btn" id="hm-next" aria-label="next"' + (S.histMonth >= curKey ? ' disabled style="opacity:.4"' : '') + '>' + ic('right') + '</button></div>' : '';
   $('#page').innerHTML = pageHead(t('history_title'), t('history_sub'), monthNav) + tabs + '<div id="hist-body"><section class="card">' + skel(5) + '</section></div>';
-  $$('[data-ht]').forEach(x => x.onclick = () => { S.histTab = x.dataset.ht; renderHistory(); });
+  $$('[data-ht]').forEach(x => x.onclick = () => { S.histTab = x.dataset.ht; saveView(); renderHistory(); });
   const shiftM = n => { const d = pd(S.histMonth + '-01'); d.setMonth(d.getMonth() + n); S.histMonth = ymd(d).slice(0, 7); renderHistory(); };
   if ($('#hm-prev')) { $('#hm-prev').onclick = () => shiftM(-1); $('#hm-next').onclick = () => { if (S.histMonth < curKey) shiftM(1); }; }
   const box = $('#hist-body');
@@ -1362,20 +1442,36 @@ async function renderHistory() {
         '<div class="card stat hl"><div class="lbl">' + esc(t('sum_present')) + '</div><div class="num">' + c.PRESENT + '</div></div>' +
         '<div class="card stat"><div class="lbl">' + esc(t('sum_leave')) + '</div><div class="num">' + c.LEAVE + '</div></div>' +
         '<div class="card stat"><div class="lbl">' + esc(t('sum_absent')) + '</div><div class="num">' + c.ABSENT + '</div></div></div>' +
-        '<section class="card">' + (rows.length ? '<table class="t resp"><thead><tr><th>' + esc(t('date')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('status')) + '</th></tr></thead><tbody>' +
+        '<section class="card">' + (rows.length ? '<table class="t resp"><thead><tr><th>' + esc(t('date')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('status')) + '</th><th>' + esc(t('taps')) + '</th></tr></thead><tbody>' +
           rows.map(x => '<tr><td class="main" data-label="' + esc(t('date')) + '">' + esc(fDate(x.date, true)) + '</td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + (x.shiftStart ? ' <span class="sub2">' + esc(x.shiftStart + '–' + x.shiftEnd) + '</span>' : '') + '</td>' +
             '<td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + (x.inSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + (x.outSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td>' +
-            '<td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave)) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table>' : emptyBox('cal', t('no_data'))) + '</section>';
+            '<td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '')) + '</span>' : '') + '</td>' +
+            '<td data-label="' + esc(t('taps')) + '">' + (x.in || x.out ? '<button class="tap-btn" data-log="' + esc(x.date) + '" aria-label="' + esc(t('view_log')) + '">' + esc(t('taps_n', x.taps || 1)) + ' ›</button>' : '') + '</td></tr>').join('') + '</tbody></table>' : emptyBox('cal', t('no_data'))) + '</section>';
+      $$('[data-log]', box).forEach(b => b.onclick = () => openDayLog(b.dataset.log));
     } else {
-      const r = await call('myBalances', {});
-      box.innerHTML = (r.balances.length ? '<div class="grid g2">' + r.balances.map(x => {
-        const total = Math.max(1, x.entitlement + x.adjustment), pct = Math.max(0, Math.min(100, (x.used + x.pending) / total * 100));
-        return '<section class="card"><div class="row between"><div class="b">' + esc(S.lang === 'id' ? x.nameId : x.nameEn) + '</div><span class="badge hl">' + esc(r.year) + '</span></div>' +
+      const r = await call('myBalances', S.balDate ? { date: S.balDate } : {});
+      const bl = x => {
+        const total = Math.max(1, x.entitlement + x.adjustment + x.carry - x.carryExpired), pct = Math.max(0, Math.min(100, (x.used + x.pending) / total * 100));
+        const cells = [['entitlement', x.entitlement]].concat(r.policy.carry || x.carry ? [['carry_lbl', x.carry]] : []).concat([['adjustment', x.adjustment], ['used', x.used], ['pending', x.pending]]);
+        const notes = [];
+        if (x.carry && x.carryLeft > 0) notes.push(t('carry_until', num(x.carryLeft), fDate(x.carryUntil)));
+        if (x.carryExpired > 0) notes.push(t('carry_gone', num(x.carryExpired), fDate(x.carryUntil)));
+        if (x.entitlement + x.adjustment > 0 || x.carryLeft > 0) notes.push(t('valid_until', fDate(x.validUntil)));
+        if (x.next && r.isCurrent) notes.push(x.next.first ? t('next_first', fDate(x.next.date), num(x.next.days)) : x.next.monthly && !x.next.renewal ? t('next_month', fDate(x.next.date), num(x.next.days)) : t('next_renew', fDate(x.next.date), num(x.next.days)));
+        return '<section class="card"><div class="row between"><div class="b">' + esc(S.lang === 'id' ? x.nameId : x.nameEn) + '</div>' + (x.halfDay ? '<span class="badge mut">½</span>' : '') + '</div>' +
           '<div class="row" style="align-items:baseline;gap:6px;margin:10px 0 8px"><span style="font-size:34px;font-weight:800">' + num(x.remaining) + '</span><span class="muted b">' + esc(t('days')) + ' ' + esc(t('remaining').toLowerCase()) + '</span></div>' +
           '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="grid g4 mt12 small bal4" style="grid-template-columns:repeat(4,1fr);gap:6px">' + [['entitlement', x.entitlement], ['adjustment', x.adjustment], ['used', x.used], ['pending', x.pending]].map(k => '<div><div class="muted b">' + esc(t(k[0])) + '</div><div class="b" style="font-size:15px">' + num(k[1]) + '</div></div>').join('') + '</div></section>';
-      }).join('') + '</div>' : '<section class="card">' + emptyBox('cal', t('no_balance_types')) + '</section>') +
-        '<section class="card mt16"><h3>' + esc(t('usage_list')) + '</h3>' + (r.usage.length ? '<div class="list">' + r.usage.map(u => '<button class="item" data-req="' + esc(u.id) + '"><span class="ic">' + ic('calOff') + '</span><span class="tx"><span class="t1">' + esc(leaveName(u.code)) + '</span><span class="t2">' + esc(fRange(u.start, u.end)) + '</span></span><span class="badge info">' + esc(dLbl(u.days)) + '</span></button>').join('') + '</div>' : emptyBox('cal', t('no_data'))) + '</section>';
+          '<div class="mt12 small bal4" style="display:grid;grid-template-columns:repeat(' + cells.length + ',minmax(0,1fr));gap:6px">' + cells.map(k => '<div><div class="muted b">' + esc(t(k[0])) + '</div><div class="b" style="font-size:15px">' + num(k[1]) + '</div></div>').join('') + '</div>' +
+          (x.entitlement === 0 && x.next && x.next.first ? '<p class="help mt12" style="margin-bottom:0"><b>' + esc(t('no_quota_yet')) + '.</b></p>' : '') +
+          (notes.length ? '<ul class="bal-notes">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') + '</section>';
+      };
+      const nav = '<div class="row between wrap" style="margin-bottom:12px"><div class="row"><button class="icon-btn" id="bp-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(fRange(r.cycle.start, r.cycle.end)) + '</span><button class="icon-btn" id="bp-next" aria-label="next">' + ic('right') + '</button></div>' +
+        (r.isCurrent ? '<span class="badge info">' + esc(t('cur_period')) + '</span>' : '<button class="btn sec sm" id="bp-now">' + esc(t('cur_period')) + '</button>') + '</div>';
+      box.innerHTML = nav + (r.balances.length ? '<div class="grid g2">' + r.balances.map(bl).join('') + '</div>' : '<section class="card">' + emptyBox('cal', t('no_balance_types')) + '</section>') +
+        '<section class="card mt16"><h3>' + esc(t('usage_list')) + '</h3>' + (r.usage.length ? '<div class="list">' + r.usage.map(u => '<button class="item" data-req="' + esc(u.id) + '"><span class="ic">' + ic('calOff') + '</span><span class="tx"><span class="t1">' + esc(leaveName(u.code)) + '</span><span class="t2">' + esc(fRange(u.start, u.end)) + '</span></span><span class="badge info">' + esc(u.half ? t('half_tag_' + u.half) : dLbl(u.days)) + '</span></button>').join('') + '</div>' : emptyBox('cal', t('no_data'))) + '</section>';
+      $('#bp-prev').onclick = () => { S.balDate = r.prev; renderHistory(); };
+      $('#bp-next').onclick = () => { S.balDate = r.next; renderHistory(); };
+      if ($('#bp-now')) $('#bp-now').onclick = () => { S.balDate = ''; renderHistory(); };
     }
   } catch (e) { box.innerHTML = '<section class="card">' + emptyBox('info', errMsg(e)) + '</section>'; }
 }
@@ -1422,7 +1518,7 @@ function renderAdmin() {
   if (S.boot.me.role !== 'ADMIN') return go('home');
   $('#page').innerHTML = pageHead(t('admin_title'), t('admin_sub')) +
     '<div class="tabs" role="tablist">' + ADMIN_TABS.map(x => '<button data-at="' + x[0] + '" class="' + (S.adminTab === x[0] ? 'on' : '') + '">' + ic(x[1]) + esc(t(x[2])) + '</button>').join('') + '</div><div id="admin-body"><section class="card">' + skel(5) + '</section></div>';
-  $$('[data-at]').forEach(x => x.onclick = () => { S.adminTab = x.dataset.at; renderAdmin(); });
+  $$('[data-at]').forEach(x => x.onclick = () => { S.adminTab = x.dataset.at; saveView(); renderAdmin(); });
   ({ today: adminToday, emps: adminEmps, sched: adminSched, export: adminExport, master: adminMaster, settings: adminSettings })[S.adminTab]();
 }
 const AB = () => $('#admin-body');
@@ -1437,11 +1533,11 @@ async function adminToday() {
       '<div class="grid g4 stats" style="margin-bottom:14px">' + [['present', s.present, 'hl'], ['not_clocked', s.notYet], ['on_leave', s.leave], ['off', s.off]].map(x => '<div class="card stat ' + (x[2] || '') + '"><div class="lbl">' + esc(t(x[0])) + '</div><div class="num">' + x[1] + '</div><div class="hint">' + esc(t('total')) + ' ' + s.total + '</div></div>').join('') + '</div>' +
       '<section class="card"><table class="t resp"><thead><tr><th>' + esc(t('name')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('location')) + '</th><th>' + esc(t('status')) + '</th><th></th></tr></thead><tbody>' +
       r.rows.map(x => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(x.name) + '<div class="sub2">' + esc(x.department || '') + '</div></td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + '</td><td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + '</td>' +
-        '<td data-label="' + esc(t('location')) + '"><span class="sub2">' + esc(x.inLoc || '—') + '</span></td><td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave)) + '</span>' : '') + '</td>' +
-        '<td class="act">' + (x.inPhoto ? '<button class="btn sm sec" data-photo="' + esc(x.inPhoto) + '" aria-label="' + esc(t('photo')) + '">' + ic('camera') + esc(t('photo')) + '</button>' : '') + '</td></tr>').join('') + '</tbody></table></section>';
+        '<td data-label="' + esc(t('location')) + '"><span class="sub2">' + esc(x.inLoc || '—') + '</span></td><td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '')) + '</span>' : '') + '</td>' +
+        '<td class="act">' + (x.in || x.out ? '<button class="btn sm sec" data-log2="' + esc(x.empId) + '">' + ic('history') + esc(t('taps_n', x.taps || 1)) + '</button>' : '') + '</td></tr>').join('') + '</tbody></table></section>';
     $('#at-date').onchange = e => { S.data.todayDate = e.target.value; adminToday(); };
     $('#at-ref').onclick = adminToday;
-    $$('[data-photo]').forEach(b => b.onclick = async () => { busy(b, true); try { showFile(await call('getFile', { id: b.dataset.photo })); } catch (e) { toast(errMsg(e), 'bad'); } busy(b, false); });
+    $$('[data-log2]').forEach(b => b.onclick = () => openDayLog(r.date, b.dataset.log2));
   } catch (e) { adminFail(e); }
 }
 
@@ -1457,10 +1553,14 @@ async function adminEmps(q) {
     const query = (S.data.empQuery || '').toLowerCase();
     const byId = {}; S.data.emps.forEach(e => byId[e.id] = e);
     const noMgrN = S.data.emps.filter(e => e.status !== 'INACTIVE' && !e.managerId).length;
-    const list = S.data.emps.filter(e => (!query || [e.name, e.email, e.department, e.position, e.branch, e.id].join(' ').toLowerCase().includes(query)) && (!S.data.noMgr || (e.status !== 'INACTIVE' && !e.managerId)));
+    const SK = S.data.empSort || (S.data.empSort = { k: 'name', d: 1 });
+    const sv = e => ({ name: e.name, position: (e.position || '') + ' ' + (e.department || ''), manager: byId[e.managerId] ? byId[e.managerId].name : '\uffff', pattern: e.patternId || '', role: e.role, status: e.status }[SK.k] || '');
+    const list = S.data.emps.filter(e => (!query || [e.name, e.email, e.department, e.position, e.branch, e.id].join(' ').toLowerCase().includes(query)) && (!S.data.noMgr || (e.status !== 'INACTIVE' && !e.managerId))).sort((a, b) => SK.d * String(sv(a)).localeCompare(String(sv(b)), 'id', { sensitivity: 'base' }) || a.name.localeCompare(b.name, 'id'));
+    const th = (k, lbl) => '<th><button class="th-sort' + (SK.k === k ? ' on' : '') + '" data-sort="' + k + '">' + esc(t(lbl)) + '<span aria-hidden="true">' + (SK.k === k ? (SK.d > 0 ? '▲' : '▼') : '↕') + '</span></button></th>';
     AB().innerHTML = '<div class="row between wrap" style="margin-bottom:14px"><div style="position:relative;flex:1;min-width:200px;max-width:420px"><input class="inp" id="ae-q" placeholder="' + esc(t('search_ph')) + '" value="' + esc(S.data.empQuery || '') + '"></div><button class="btn primary" id="ae-add">' + ic('plus') + esc(t('add_employee')) + '</button></div>' +
-      '<div class="tabs"><button id="ae-all" class="' + (!S.data.noMgr ? 'on' : '') + '">' + esc(t('all')) + ' <span class="count" style="background:var(--track);color:var(--ink)">' + S.data.emps.length + '</span></button><button id="ae-nomgr" class="' + (S.data.noMgr ? 'on' : '') + '">' + esc(t('no_manager')) + (noMgrN ? ' <span class="count">' + noMgrN + '</span>' : '') + '</button></div>' +
-      '<section class="card"><table class="t resp"><thead><tr><th>' + esc(t('name')) + '</th><th>' + esc(t('position')) + '</th><th>' + esc(t('manager')) + '</th><th>' + esc(t('pattern')) + '</th><th>' + esc(t('role')) + '</th><th>' + esc(t('emp_status')) + '</th><th></th></tr></thead><tbody>' +
+      '<div class="tabs"><button id="ae-all" class="' + (!S.data.noMgr ? 'on' : '') + '">' + esc(t('all')) + ' <span class="count" style="background:rgba(127,127,127,.28);color:inherit">' + S.data.emps.length + '</span></button><button id="ae-nomgr" class="' + (S.data.noMgr ? 'on' : '') + '">' + esc(t('no_manager')) + (noMgrN ? ' <span class="count">' + noMgrN + '</span>' : '') + '</button></div>' +
+      '<div class="row mob-only" style="margin-bottom:10px"><label for="ae-sort" class="small b muted">' + esc(t('sort_by')) + '</label><select class="inp" id="ae-sort" style="width:auto;min-height:36px;padding:6px 10px">' + [['name', 'name'], ['position', 'position'], ['manager', 'manager'], ['pattern', 'pattern'], ['role', 'role'], ['status', 'emp_status']].map(x => opt(x[0] + ':1', t(x[1]) + ' ▲', SK.k + ':' + SK.d) + opt(x[0] + ':-1', t(x[1]) + ' ▼', SK.k + ':' + SK.d)).join('') + '</select></div>' +
+      '<section class="card"><table class="t resp"><thead><tr>' + th('name', 'name') + th('position', 'position') + th('manager', 'manager') + th('pattern', 'pattern') + th('role', 'role') + th('status', 'emp_status') + '<th></th></tr></thead><tbody>' +
       list.map(e => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(e.name) + '<div class="sub2">' + esc(e.id + ' · ' + e.email) + '</div></td><td data-label="' + esc(t('position')) + '">' + esc(e.position || '—') + '<div class="sub2">' + esc(e.department || '') + '</div></td>' +
         '<td data-label="' + esc(t('manager')) + '">' + (byId[e.managerId] ? esc(byId[e.managerId].name) + (e.managerLock ? ' <span class="badge mut">' + esc(t('locked')) + '</span>' : '') : '<span class="badge warn">' + esc(t('no_manager_b')) + '</span>') + '</td><td data-label="' + esc(t('pattern')) + '">' + esc(e.patternId || '—') + '</td><td data-label="' + esc(t('role')) + '">' + (e.role === 'ADMIN' ? '<span class="badge hl">' + esc(t('role_ADMIN')) + '</span>' : esc(t('role_EMPLOYEE'))) + '</td>' +
         '<td data-label="' + esc(t('emp_status')) + '"><span class="badge ' + (e.status === 'INACTIVE' ? 'mut' : 'ok') + '">' + esc(t('st_' + e.status)) + '</span>' + (e.hasPin ? '' : ' <span class="badge warn">' + esc(t('no_pin')) + '</span>') + '</td>' +
@@ -1468,6 +1568,8 @@ async function adminEmps(q) {
     const qi = $('#ae-q');
     qi.oninput = () => { S.data.empQuery = qi.value; clearTimeout(S._qt); S._qt = setTimeout(() => { adminEmps(); setTimeout(() => { const n = $('#ae-q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 0); }, 250); };
     $('#ae-add').onclick = () => openEmpForm(null);
+    $$('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; S.data.empSort = { k, d: SK.k === k ? -SK.d : 1 }; adminEmps(); });
+    $('#ae-sort').onchange = e => { const [k, d] = e.target.value.split(':'); S.data.empSort = { k, d: Number(d) }; adminEmps(); };
     $('#ae-all').onclick = () => { S.data.noMgr = false; adminEmps(); };
     $('#ae-nomgr').onclick = () => { S.data.noMgr = true; adminEmps(); };
     $$('[data-edit]').forEach(b => b.onclick = () => openEmpForm(S.data.emps.find(e => e.id === b.dataset.edit)));
@@ -1519,7 +1621,7 @@ function openEmpForm(e) {
       const aj = $('#adj-go', el);
       if (aj) aj.onclick = async () => {
         busy(aj, true);
-        try { await call('adminAdjust', { empId: e.id, code: $('#adj-code', el).value, days: $('#adj-days', el).value, note: $('#adj-note', el).value, year: today().slice(0, 4) }); toast(t('adjusted'), 'ok'); $('#adj-days', el).value = ''; $('#adj-note', el).value = ''; }
+        try { await call('adminAdjust', { empId: e.id, code: $('#adj-code', el).value, days: $('#adj-days', el).value, note: $('#adj-note', el).value }); toast(t('adjusted'), 'ok'); $('#adj-days', el).value = ''; $('#adj-note', el).value = ''; }
         catch (er) { toast(errMsg(er), 'bad'); }
         busy(aj, false);
       };
@@ -1562,17 +1664,16 @@ function adminExport() {
   AB().innerHTML = '<section class="card"><h3>' + esc(t('export_title')) + '</h3><p class="muted" style="margin-top:-6px">' + esc(t('export_sub')) + '</p>' +
     '<div class="frow" style="max-width:520px"><div class="field"><label for="ex-s">' + esc(t('start_date')) + '</label><input class="inp" type="date" id="ex-s" value="' + st + '"></div><div class="field"><label for="ex-e">' + esc(t('end_date')) + '</label><input class="inp" type="date" id="ex-e" value="' + en + '"></div></div>' +
     '<div class="row wrap" style="margin:-4px 0 14px"><button class="btn sec sm" data-per="0">' + esc(t('per_this')) + '</button><button class="btn sec sm" data-per="-1">' + esc(t('per_last')) + '</button><span class="help">' + esc(t('per_hint', cutLabel())) + '</span></div>' +
-    '<label class="ck" style="border-radius:14px;margin-bottom:14px"><input type="checkbox" id="ex-hrd">' + esc(t('to_hrd')) + '</label><div><button class="btn primary" id="ex-go">' + ic('download') + esc(t('generate')) + '</button></div></section><div id="ex-res"></div>';
+    '<div><button class="btn primary" id="ex-go">' + ic('download') + esc(t('generate')) + '</button></div></section><div id="ex-res"></div>';
   $$('[data-per]').forEach(b => b.onclick = () => { const d = pd(cur + '-01'); d.setMonth(d.getMonth() + Number(b.dataset.per)); const r = periodRange(ymd(d).slice(0, 7)); $('#ex-s').value = r.start; $('#ex-e').value = r.end; });
   $('#ex-go').onclick = async ev => {
     const btn = ev.currentTarget; busy(btn, true);
     S.data.expStart = $('#ex-s').value; S.data.expEnd = $('#ex-e').value;
     try {
-      const r = await call('adminExport', { start: S.data.expStart, end: S.data.expEnd, toHrd: $('#ex-hrd').checked });
+      const r = await call('adminExport', { start: S.data.expStart, end: S.data.expEnd });
       toast(t('export_ok', r.dailyCount), 'ok');
-      if (r.hrd) toast(t('hrd_ok', r.hrd.rows), 'ok');
       const csv = [r.headers].concat(r.rows).map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
-      $('#ex-res').innerHTML = '<section class="card mt16"><div class="row between wrap" style="margin-bottom:12px"><h3 style="margin:0">' + esc(fRange(r.start, r.end)) + '</h3><div class="row wrap"><a class="btn sec sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + ic('sheet') + esc(t('open_sheet')) + '</a><button class="btn sec sm" id="ex-csv">' + ic('download') + esc(t('download_csv')) + '</button>' + (r.hrd ? '<a class="btn sec sm" href="' + esc(r.hrd.url) + '" target="_blank" rel="noopener">' + ic('link') + 'HR Dashboard</a>' : '') + '</div></div>' +
+      $('#ex-res').innerHTML = '<section class="card mt16"><div class="row between wrap" style="margin-bottom:12px"><h3 style="margin:0">' + esc(fRange(r.start, r.end)) + '</h3><div class="row wrap"><a class="btn sec sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + ic('sheet') + esc(t('open_sheet')) + '</a><button class="btn sec sm" id="ex-csv">' + ic('download') + esc(t('download_csv')) + '</button>' + '</div></div>' +
         '<div class="tbl-wrap"><table class="t resp"><thead><tr>' + r.headers.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + r.rows.map(row => '<tr>' + row.map((v, i) => '<td' + (i === 1 ? ' class="main"' : '') + ' data-label="' + esc(r.headers[i]) + '">' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div></section>';
       $('#ex-csv').onclick = () => { const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv); a.download = 'payroll_' + r.start + '_' + r.end + '.csv'; document.body.appendChild(a); a.click(); a.remove(); };
     } catch (e) { toast(errMsg(e), 'bad'); }
@@ -1598,7 +1699,7 @@ async function adminMaster() {
       '<section class="card"><div class="row between wrap" style="margin-bottom:10px"><span class="help">' + esc(t('sheet_edit_hint')) + '</span><button class="btn primary sm" id="mm-add">' + ic('plus') + esc(t('add_row')) + '</button></div>' +
       '<div class="tbl-wrap"><table class="t resp"><thead><tr>' + cols.map(h => '<th>' + esc(t(fk(h))) + '</th>').join('') + '<th></th></tr></thead><tbody>' +
       r.rows.map((row, i) => '<tr>' + cols.map((h, j) => '<td' + (j === 0 ? ' class="main"' : '') + ' data-label="' + esc(t(fk(h))) + '">' + esc(mval(h, row[h])) + (j === 0 && cols[1] && S.master !== 'Holidays' ? '' : '') + '</td>').join('') + '<td class="act"><button class="btn sm sec" data-mi="' + i + '">' + ic('edit') + '</button></td></tr>').join('') + '</tbody></table>' + (r.rows.length ? '' : emptyBox('layers', t('no_data'))) + '</div></section>';
-    $$('[data-mn]').forEach(b => b.onclick = () => { S.master = b.dataset.mn; adminMaster(); });
+    $$('[data-mn]').forEach(b => b.onclick = () => { S.master = b.dataset.mn; saveView(); adminMaster(); });
     $('#mm-add').onclick = () => openMasterForm(null, r);
     $$('[data-mi]').forEach(b => b.onclick = () => openMasterForm(r.rows[+b.dataset.mi], r));
   } catch (e) { adminFail(e); }
@@ -1652,12 +1753,24 @@ async function adminSettings() {
       sel('st-lm', 'location_mode', [['REGISTERED', t('loc_REGISTERED')], ['FLEXIBLE', t('loc_FLEXIBLE')]], 'set_location') + '<p class="help" style="margin-top:-6px">' + esc(t('set_location_hint')) + '</p>' +
       sel('st-cut', 'cutoff_day', [['0', t('cut_eom')]].concat(Array.from({ length: 28 }, (_, i) => [String(i + 1), t('cut_n', i + 1, i + 2)])), 'set_cutoff') +
       '<div class="field"><label for="st-on">' + esc(t('set_overnight')) + '</label><input class="inp" type="number" min="12" max="36" id="st-on" data-k="overnight_hours" value="' + esc(s.overnight_hours || 24) + '"><span class="help">' + esc(t('set_overnight_hint')) + '</span></div>' +
-      tog('notify_email', 'set_notify') +
       '<div class="field mt8"><label for="st-au">' + esc(t('set_app_url')) + '</label><input class="inp" id="st-au" data-k="app_url" value="' + esc(s.app_url || '') + '" placeholder="https://namaakun.github.io/teng-go/"><span class="help">' + esc(t('set_app_url_hint')) + '</span></div></section>' +
-      '<section class="card"><h3>' + esc(t('set_leave')) + '</h3>' + sel('st-ac', 'accrual_mode', [['PRORATE', t('accrual_PRORATE')], ['FIXED', t('accrual_FIXED')]], 'set_accrual') +
-      '<div class="field"><label for="st-el">' + esc(t('set_elig')) + '</label><input class="inp" type="number" min="0" max="24" id="st-el" data-k="eligibility_months" value="' + esc(s.eligibility_months || 0) + '"></div></section></div><div class="stack">' +
+      '<section class="card"><h3>' + esc(t('set_email')) + '</h3>' + tog('notify_email', 'set_notify') +
+      '<div class="field mt8"><span class="flabel">' + esc(t('mail_from')) + '</span><div class="inp" style="background:var(--track);display:flex;align-items:center">' + esc(s.senderEmail || '—') + '</div><span class="help">' + esc(t('mail_from_hint')) + '</span></div>' +
+      '<div class="frow"><div class="field"><label for="st-mn">' + esc(t('mail_name')) + '</label><input class="inp" id="st-mn" data-k="mail_sender_name" value="' + esc(s.mail_sender_name || '') + '" placeholder="' + esc(s.company_name || 'HR') + '"></div>' +
+      '<div class="field"><label for="st-mr">' + esc(t('mail_reply')) + '</label><input class="inp" id="st-mr" type="email" data-k="mail_reply_to" value="' + esc(s.mail_reply_to || '') + '" placeholder="hr@perusahaan.com"></div></div>' +
+      (s.mailQuota !== null && s.mailQuota !== undefined ? '<p class="help">' + esc(t('mail_quota', s.mailQuota)) + '</p>' : '') + '</section>' +
+      '<section class="card" id="st-leave"><h3>' + esc(t('set_leave')) + '</h3>' +
+      '<div class="frow"><div class="field"><label for="st-q">' + esc(t('set_quota')) + '</label><input class="inp" type="number" min="0" max="60" id="st-q" data-k="annual_quota" value="' + esc(s.annual_quota || 12) + '"></div>' +
+      sel('st-cy', 'annual_cycle', [['CALENDAR', t('cycle_CALENDAR')], ['ANNIVERSARY', t('cycle_ANNIVERSARY')]], 'set_cycle') + '</div>' +
+      sel('st-ac', 'accrual_mode', [['FIXED', t('accrual_FIXED')], ['PRORATE', t('accrual_PRORATE')], ['MONTHLY', t('accrual_MONTHLY')]], 'set_accrual') +
+      '<div class="field"><label for="st-el">' + esc(t('set_elig')) + '</label><input class="inp" type="number" min="0" max="24" id="st-el" data-k="eligibility_months" value="' + esc(s.eligibility_months || 0) + '"><span class="help">' + esc(t('set_elig_hint')) + '</span></div>' +
+      sel('st-cr', 'annual_carry', [['EXPIRE', t('carry_EXPIRE')], ['CARRY', t('carry_CARRY')]], 'set_carry') +
+      '<div class="frow" id="st-carry-opts"><div class="field"><label for="st-cm">' + esc(t('set_carry_max')) + '</label><input class="inp" type="number" min="0" max="60" id="st-cm" data-k="carry_max" value="' + esc(s.carry_max || 0) + '"><span class="help">' + esc(t('set_carry_max_hint')) + '</span></div>' +
+      sel('st-cmo', 'carry_months', [1, 2, 3, 6, 9].map(n => [String(n), t('carry_m_n', n)]).concat([['12', t('carry_m_12')]]), 'set_carry_months') + '</div>' +
+      sel('st-hd', 'half_day', [['OFF', t('half_OFF')], ['ANNUAL', t('half_ANNUAL')], ['ALL', t('half_ALL')]], 'set_half') +
+      '<div class="pol-sum"><div class="small b" style="margin-bottom:4px">' + esc(t('policy_sum')) + '</div><ul id="st-psum"></ul></div></section></div><div class="stack">' +
       '<section class="card"><h3>' + esc(t('set_flows')) + '</h3><p class="help" style="margin-top:-6px">' + esc(t('set_flows_hint')) + '</p>' +
-      '<div class="field"><span class="flabel">' + esc(t('wz_hr')) + '</span><div class="pick-list" style="max-height:180px">' + (S.data.emps || []).filter(e => e.status !== 'INACTIVE').map(e => '<label><input type="checkbox" data-hrs="' + esc(e.email) + '"' + (hrs.includes(e.email) ? ' checked' : '') + '>' + esc(e.name) + ' <span class="sub2 muted">' + esc(e.position || '') + '</span></label>').join('') + '</div><span class="help">' + esc(t('wz_hr_help')) + '</span></div>' +
+      '<div class="field"><span class="flabel">' + esc(t('wz_hr')) + '</span><div class="pick-list" style="max-height:180px">' + (S.data.emps || []).filter(e => e.status !== 'INACTIVE').slice().sort((x, y) => x.name.localeCompare(y.name, 'id')).map(e => '<label><input type="checkbox" data-hrs="' + esc(e.email) + '"' + (hrs.includes(e.email) ? ' checked' : '') + '>' + esc(e.name) + ' <span class="sub2 muted">' + esc(e.position || '') + '</span></label>').join('') + '</div><span class="help">' + esc(t('wz_hr_help')) + '</span></div>' +
       flows.map(f => { const cur = String(s['flow_' + f] || '').split(','); return '<div class="field"><span class="flabel">' + esc(t('type_' + f)) + '</span><div class="checks" data-flow="' + f + '">' + ['MANAGER', 'MANAGER_2', 'HR'].map(st => '<label class="ck' + (cur.includes(st) ? ' on' : '') + '"><input type="checkbox" value="' + st + '"' + (cur.includes(st) ? ' checked' : '') + '>' + esc(t('step_' + st)) + '</label>').join('') + '</div></div>'; }).join('') + '</section>' +
       '<section class="card"><h3>' + esc(t('set_hrd')) + '</h3><div class="field"><label for="st-hu">' + esc(t('set_hrd_url')) + '</label><input class="inp" id="st-hu" data-k="hrd_sheet_url" value="' + esc(s.hrd_sheet_url) + '" placeholder="https://docs.google.com/spreadsheets/d/…"></div>' +
       '<div class="frow"><div class="field"><label for="st-ht">' + esc(t('set_hrd_tab')) + '</label><input class="inp" id="st-ht" data-k="hrd_tab" value="' + esc(s.hrd_tab || 'Database') + '"></div><div class="field"><label for="st-ho">' + esc(t('wz_org_tab')) + '</label><input class="inp" id="st-ho" data-k="hrd_org_tab" value="' + esc(s.hrd_org_tab || '') + '"></div></div>' +
@@ -1666,6 +1779,19 @@ async function adminSettings() {
       '<section class="card"><h3>' + esc(t('links')) + '</h3><div class="row wrap"><button class="btn primary sm" id="st-wz">' + ic('layers') + esc(t('wz_run')) + '</button><a class="btn sec sm" target="_blank" rel="noopener" href="' + esc(s.sheetUrl) + '">' + ic('sheet') + esc(t('open_spreadsheet')) + '</a>' + (s.folderUrl ? '<a class="btn sec sm" target="_blank" rel="noopener" href="' + esc(s.folderUrl) + '">' + ic('folder') + esc(t('open_folder')) + '</a>' : '') + '</div></section>' +
       '</div></div><div class="row mt16" style="justify-content:flex-end"><button class="btn primary" id="st-save" style="min-width:160px">' + esc(t('save')) + '</button></div>';
     $$('.checks .ck input', AB()).forEach(c => c.onchange = () => c.parentElement.classList.toggle('on', c.checked));
+    const psum = () => {
+      const g = k => { const i = $('[data-k="' + k + '"]', AB()); return i ? i.value.trim() : ''; };
+      const q = Number(g('annual_quota')) || 0, el = Number(g('eligibility_months')) || 0, acc = g('accrual_mode'), cm = Number(g('carry_months')) || 3, mx = Number(g('carry_max')) || 0;
+      const L = [t('ps_' + g('annual_cycle'), num(q))];
+      if (acc === 'MONTHLY') L.push(el ? t('ps_MONTHLY_n', num(q / 12), el) : t('ps_MONTHLY_0', num(q / 12)));
+      else L.push(el ? t('ps_' + acc + '_n', el) : t('ps_' + acc + '_0'));
+      if (g('annual_carry') === 'CARRY') L.push(t('ps_CARRY' + (cm === 12 ? '_12' : '') + (mx ? '' : '_all'), num(mx), cm)); else L.push(t('ps_EXPIRE'));
+      L.push(t('ps_half_' + g('half_day')));
+      $('#st-carry-opts', AB()).hidden = g('annual_carry') !== 'CARRY';
+      $('#st-psum', AB()).innerHTML = L.map(x => '<li>' + esc(x) + '</li>').join('');
+    };
+    $$('#st-leave [data-k]', AB()).forEach(i => { i.oninput = psum; i.onchange = psum; });
+    psum();
     const collect = () => {
       const o = {};
       $$('[data-k]', AB()).forEach(i => o[i.dataset.k] = i.dataset.bool ? (i.checked ? 'TRUE' : 'FALSE') : i.value.trim());
