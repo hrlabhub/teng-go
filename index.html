@@ -244,6 +244,8 @@ textarea.inp{min-height:84px;resize:vertical}
 .pol-sum{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);color:var(--ink)}
 .pol-sum ul,.bal-notes{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
 .bal-notes{margin-top:12px;color:var(--ink-soft)}
+.inst-steps{margin:0;padding-left:20px;line-height:1.6}.inst-steps li{margin-bottom:8px}.ic-inline{display:inline-flex;vertical-align:-5px;width:22px;height:22px;padding:3px;border-radius:6px;background:var(--accent-soft);color:var(--accent);box-sizing:border-box}.ic-inline svg{width:16px;height:16px}
+.ic-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;flex:none}.ic-badge.ok{background:var(--success-soft);color:var(--success)}.ic-badge svg{width:20px;height:20px}
 .bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:13px}
@@ -490,6 +492,7 @@ const IC = {
   swap:'<path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/>',
   timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
+  share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
   left:'<path d="m15 18-6-6 6-6"/>',
   right:'<path d="m9 18 6-6-6-6"/>',
@@ -517,6 +520,11 @@ const ic = (n, cls) => '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 
 /* ======================= I18N ======================= */
 const I18N = {
   id: {
+    inst_title:'Install aplikasi', inst_sub:'Pasang Teng-GO di layar utama HP, buka seperti aplikasi biasa.', inst_btn:'Install sekarang', inst_how:'Lihat cara install', inst_done:'Teng-GO terpasang di HP Anda.', inst_installed:'Sudah terpasang', inst_installed_sub:'Anda sedang membuka Teng-GO versi terpasang.',
+    inst_gas:'Install hanya bisa dari link aplikasi karyawan (GitHub Pages), bukan dari script.google.com.', inst_open_link:'Buka link aplikasi', inst_gas_nolink:'Minta link aplikasi karyawan ke HR.',
+    inst_ios_title:'Install di iPhone / iPad', inst_ios_1:'Buka halaman ini di Safari.', inst_ios_2:'Ketuk tombol Bagikan {a} di bawah layar (di atas pada iPad).', inst_ios_3:'Gulir lalu pilih "Tambah ke Layar Utama" / "Add to Home Screen".', inst_ios_4:'Ketuk "Tambah". Ikon Teng-GO muncul di layar utama.', inst_ios_other:'Di iPhone, install hanya bisa lewat Safari. Salin link ini lalu buka di Safari.', inst_copy:'Salin link', inst_copied:'Link disalin.',
+    inst_and_title:'Install di Android', inst_and_1:'Buka halaman ini di Chrome.', inst_and_2:'Ketuk menu ⋮ di kanan atas.', inst_and_3:'Pilih "Instal aplikasi" atau "Tambahkan ke layar utama".', inst_and_4:'Ketuk "Instal". Ikon Teng-GO muncul di layar utama.',
+    inst_note:'Setelah terpasang, login sekali lagi bila diminta. Izinkan kamera dan lokasi saat pertama kali absen. Aplikasi tetap butuh internet dan selalu memakai versi terbaru.',
     branch:'Cabang / lokasi kerja', no_manager:'Tanpa atasan', no_manager_b:'Belum ada', locked:'Manual', mgr_lock:'Kunci atasan (sinkron tidak menimpa)', prof_lock:'Kunci data profil', prof_lock_hint:'Nama, email, jabatan, departemen, cabang dan tanggal masuk tidak ditimpa saat sinkron HR Dashboard. Status resign tetap ikut HR Dashboard.', prof_locked:'Profil dikunci', hrd_overwrite_warn:'Data ini tersambung ke HR Dashboard. Perubahan nama, email, jabatan, departemen, cabang dan tanggal masuk akan tertimpa saat sinkron, kecuali Kunci data profil dicentang.', sync_locked:'{a} profil dikunci tidak ditimpa.', wz_run:'Jalankan Setup Wizard', set_initial_pin:'PIN awal karyawan baru', pin_PHONE:'6 digit terakhir nomor HP', pin_DOB:'Tanggal lahir (DDMMYY)', pin_RANDOM:'Acak (admin reset per orang)',
     wz_title:'Setup Wizard', wz_sub:'Panduan instalasi pertama', wz_s1:'Employee DB', wz_s2:'Kolom', wz_s3:'Atasan & HR', wz_s4:'Absensi', wz_s5:'Selesai', wz_back:'Kembali', wz_later:'Nanti saja', wz_next:'Lanjut', wz_check:'Cek',
     wz_db_link:'Link spreadsheet Employee Database', wz_db_help:'Bisa memakai spreadsheet HR Dashboard. Akun pemilik aplikasi minimal punya akses Viewer.', wz_connected:'Terhubung ke tab "{a}" · {b} karyawan aktif', wz_org_found:'Struktur organisasi ditemukan di tab "{a}" ({b} jabatan). Atasan akan diisi otomatis.', wz_org_none:'Tab struktur organisasi tidak ditemukan. Atasan bisa diatur manual nanti.',
@@ -617,6 +625,11 @@ const I18N = {
     err_HRD_NOT_SET:'Isi URL spreadsheet HR Dashboard dulu.', err_HRD_OPEN_FAIL:'Spreadsheet HR Dashboard tidak bisa dibuka. Cek URL & akses.', err_HRD_NO_NAME:'Kolom nama tidak ditemukan di tab HR Dashboard.', err_UNKNOWN_ACTION:'Aksi tidak dikenal.', err_GEO_UNSUPPORTED:'Perangkat tidak mendukung lokasi.', err_NO_API:'Alamat server belum diisi. Admin perlu mengisi API_URL di index.html.', err_API_ACCESS:'Server menolak akses. Pastikan deploy Apps Script "Who has access: Anyone".', err_BAD_REQUEST:'Permintaan tidak valid.', set_app_url:'URL aplikasi karyawan (GitHub Pages)', set_app_url_hint:'Dipakai untuk tombol "Buka aplikasi" di email notifikasi.'
   },
   en: {
+    inst_title:'Install app', inst_sub:'Add Teng-GO to your phone home screen and open it like a regular app.', inst_btn:'Install now', inst_how:'How to install', inst_done:'Teng-GO is installed on your phone.', inst_installed:'Installed', inst_installed_sub:'You are using the installed version of Teng-GO.',
+    inst_gas:'Install only works from the employee app link (GitHub Pages), not from script.google.com.', inst_open_link:'Open app link', inst_gas_nolink:'Ask HR for the employee app link.',
+    inst_ios_title:'Install on iPhone / iPad', inst_ios_1:'Open this page in Safari.', inst_ios_2:'Tap the Share button {a} at the bottom of the screen (top on iPad).', inst_ios_3:'Scroll and choose "Add to Home Screen".', inst_ios_4:'Tap "Add". The Teng-GO icon appears on your home screen.', inst_ios_other:'On iPhone, apps can only be installed from Safari. Copy this link and open it in Safari.', inst_copy:'Copy link', inst_copied:'Link copied.',
+    inst_and_title:'Install on Android', inst_and_1:'Open this page in Chrome.', inst_and_2:'Tap the ⋮ menu at the top right.', inst_and_3:'Choose "Install app" or "Add to Home screen".', inst_and_4:'Tap "Install". The Teng-GO icon appears on your home screen.',
+    inst_note:'After installing, sign in again if asked. Allow camera and location on your first clock-in. The app still needs internet and always runs the latest version.',
     branch:'Branch / work location', no_manager:'No manager', no_manager_b:'Not set', locked:'Manual', mgr_lock:'Lock manager (sync will not overwrite)', prof_lock:'Lock profile data', prof_lock_hint:'Name, email, position, department, branch and join date are not overwritten by HR Dashboard sync. Resign status still follows HR Dashboard.', prof_locked:'Profile locked', hrd_overwrite_warn:'This data is linked to HR Dashboard. Changes to name, email, position, department, branch and join date will be overwritten on sync unless Lock profile data is ticked.', sync_locked:'{a} locked profiles were kept.', wz_run:'Run Setup Wizard', set_initial_pin:'Initial PIN for new employees', pin_PHONE:'Last 6 digits of phone number', pin_DOB:'Date of birth (DDMMYY)', pin_RANDOM:'Random (admin resets per person)',
     wz_title:'Setup Wizard', wz_sub:'First-time installation guide', wz_s1:'Employee DB', wz_s2:'Columns', wz_s3:'Managers & HR', wz_s4:'Attendance', wz_s5:'Finish', wz_back:'Back', wz_later:'Later', wz_next:'Next', wz_check:'Check',
     wz_db_link:'Employee Database spreadsheet link', wz_db_help:'You can use the HR Dashboard spreadsheet. The app owner account needs at least Viewer access.', wz_connected:'Connected to tab "{a}" · {b} active employees', wz_org_found:'Org structure found in tab "{a}" ({b} positions). Managers will be filled automatically.', wz_org_none:'No org structure tab found. Managers can be set manually later.',
@@ -1514,12 +1527,65 @@ async function renderHistory() {
 }
 
 /* ======================= ACCOUNT ======================= */
+/* ---------- Install (PWA) ---------- */
+let INSTALL_EVT = null;
+window.addEventListener('beforeinstallprompt', e => { INSTALL_EVT = e; if (S.boot && S.page === 'account') renderAccount(); });
+window.addEventListener('appinstalled', () => { INSTALL_EVT = null; toast(t('inst_done'), 'ok'); if (S.boot && S.page === 'account') renderAccount(); });
+function installState() {
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return 'installed';
+  if (USE_GAS && !window.HRLA_PREVIEW) return 'gas';
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return /CriOS|FxiOS|EdgiOS|GSA/.test(ua) ? 'ios-other' : 'ios';
+  return INSTALL_EVT ? 'prompt' : 'manual';
+}
+function appIconUrl() { const l = document.querySelector('link[rel="icon"]'); return l ? l.href : ''; }
+function installCard() {
+  const st = installState();
+  if (st === 'installed') return '<section class="card"><div class="row" style="gap:12px"><span class="ic-badge ok">' + ic('check') + '</span><div><div class="b">' + esc(t('inst_installed')) + '</div><div class="small muted">' + esc(t('inst_installed_sub')) + '</div></div></div></section>';
+  const url = (S.boot && S.boot.appUrl) || '';
+  let act;
+  if (st === 'gas') act = '<p class="help" style="margin:10px 0 12px">' + esc(t('inst_gas')) + '</p>' + (url ? '<a class="btn primary sm" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('link') + esc(t('inst_open_link')) + '</a>' : '<p class="help b" style="margin:0">' + esc(t('inst_gas_nolink')) + '</p>');
+  else if (st === 'prompt') act = '<div class="row wrap mt12" style="gap:8px"><button class="btn primary sm" id="in-go">' + ic('download') + esc(t('inst_btn')) + '</button><button class="btn ghost sm" id="in-how">' + esc(t('inst_how')) + '</button></div>';
+  else act = '<div class="mt12"><button class="btn primary sm" id="in-how">' + ic('download') + esc(t('inst_how')) + '</button></div>';
+  return '<section class="card" id="inst-card"><div class="row" style="gap:12px;align-items:flex-start"><img src="' + esc(appIconUrl()) + '" alt="" width="44" height="44" style="border-radius:12px;flex:none"><div style="min-width:0"><div class="b">' + esc(t('inst_title')) + '</div><div class="small muted">' + esc(t('inst_sub')) + '</div>' + act + '</div></div></section>';
+}
+function bindInstall() {
+  const go = $('#in-go'), how = $('#in-how');
+  if (go) go.onclick = async () => {
+    const ev = INSTALL_EVT; if (!ev) return openInstallGuide();
+    try { ev.prompt(); const r = await ev.userChoice; INSTALL_EVT = null; if (!r || r.outcome !== 'accepted') renderAccount(); }
+    catch (e) { INSTALL_EVT = null; openInstallGuide(); }
+  };
+  if (how) how.onclick = () => openInstallGuide();
+}
+function openInstallGuide() {
+  const st = installState(), ios = st === 'ios' || st === 'ios-other';
+  const share = '<span class="ic-inline" aria-label="Share">' + ic('share') + '</span>';
+  const steps = ios ? [t('inst_ios_1'), t('inst_ios_2', '{SHARE}'), t('inst_ios_3'), t('inst_ios_4')] : [t('inst_and_1'), t('inst_and_2'), t('inst_and_3'), t('inst_and_4')];
+  const url = (S.boot && S.boot.appUrl) || location.href.split('#')[0].split('?')[0];
+  openModal({
+    title: t(ios ? 'inst_ios_title' : 'inst_and_title'),
+    body: (st === 'ios-other' ? '<div class="notice warn" style="margin-bottom:14px">' + ic('info') + '<div>' + esc(t('inst_ios_other')) + '</div></div>' : '') +
+      '<ol class="inst-steps">' + steps.map(x => '<li>' + esc(x).replace('{SHARE}', share) + '</li>').join('') + '</ol>' +
+      '<div class="field mt12"><div class="row" style="gap:8px"><input class="inp" id="in-url" readonly value="' + esc(url) + '" aria-label="Link"><button class="btn sec sm" id="in-copy">' + esc(t('inst_copy')) + '</button></div></div>' +
+      '<p class="help" style="margin-bottom:0">' + esc(t('inst_note')) + '</p>',
+    foot: '<button class="btn primary" data-close>' + esc(t('close')) + '</button>',
+    onMount: el => {
+      $('#in-copy', el).onclick = async () => {
+        const i = $('#in-url', el);
+        try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); try { document.execCommand('copy'); } catch (er) { } }
+        toast(t('inst_copied'), 'ok');
+      };
+    }
+  });
+}
 function renderAccount() {
   const me = S.boot.me, dark = document.documentElement.dataset.theme === 'dark';
   $('#page').innerHTML = pageHead(t('account_title'), '') +
     '<div class="grid g2" style="align-items:start"><section class="card"><div class="row" style="gap:14px"><span class="avatar lg">' + esc(initials(me.name)) + '</span><div style="min-width:0"><div class="b" style="font-size:18px">' + esc(me.name) + '</div><div class="muted b small">' + esc([me.position, me.department].filter(Boolean).join(' · ')) + '</div></div></div>' +
     '<dl class="kv mt16"><dt>' + esc(t('employee_id')) + '</dt><dd>' + esc(me.id) + '</dd><dt>' + esc(t('email')) + '</dt><dd>' + esc(me.email) + '</dd><dt>' + esc(t('join_date')) + '</dt><dd>' + esc(fDate(me.joinDate)) + '</dd><dt>' + esc(t('role')) + '</dt><dd>' + esc(t('role_' + me.role)) + '</dd></dl></section>' +
     '<div class="stack">' + (me.role === 'ADMIN' ? '<button class="card item" data-go="admin" style="padding:16px"><span class="ic" style="background:var(--accent);color:#fff">' + ic('shield') + '</span><span class="tx"><span class="t1">' + esc(t('admin_panel')) + '</span><span class="t2">' + esc(t('admin_panel_sub')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' : '') +
+    installCard() +
     '<section class="card" style="padding:6px 16px"><div class="list">' +
     '<button class="item" id="ac-pin"><span class="ic">' + ic('key') + '</span><span class="tx"><span class="t1">' + esc(t('change_pin')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' +
     '<div class="item" style="cursor:default"><span class="ic">' + ic('globe') + '</span><span class="tx"><span class="t1">' + esc(t('language')) + '</span></span><div class="seg"><button data-lang="en" class="' + (S.lang === 'en' ? 'on' : '') + '">EN</button><button data-lang="id" class="' + (S.lang === 'id' ? 'on' : '') + '">ID</button></div></div>' +
@@ -1527,6 +1593,7 @@ function renderAccount() {
     '<button class="item" id="ac-out" style="color:var(--danger)"><span class="ic" style="background:var(--danger-soft);color:var(--danger)">' + ic('logout') + '</span><span class="tx"><span class="t1">' + esc(t('logout')) + '</span></span></button>' +
     '</div></section><div class="small muted" style="text-align:center">Teng-GO v' + esc(S.boot.app.version) + ' · ' + esc(t('tagline_full')) + ' · HR Lab Hub</div></div></div>';
   $('#ac-pin').onclick = () => openChangePin(false);
+  bindInstall();
   $('#ac-dark').onchange = e => { setTheme(e.target.checked ? 'dark' : 'light'); };
   $('#ac-out').onclick = async () => { try { await call('logout'); } catch (e) { } forceLogout(); toast(t('logged_out')); };
 }
