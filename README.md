@@ -1,9 +1,10 @@
 # Teng-GO — Aplikasi Absensi, Cuti & Lembur
 
-Halaman karyawan Teng-GO (v1.7.1) yang di-host di GitHub Pages. Data tetap tersimpan di Google Sheets milik perusahaan melalui Apps Script.
+Halaman karyawan Teng-GO (v1.8.0) yang di-host di GitHub Pages. Data tetap tersimpan di Google Sheets milik perusahaan melalui Apps Script.
 
 ## Isi repo
 - `index.html` — aplikasi (isi `API_URL` dengan URL `/exec` Apps Script)
+- `icon-maskable-512.png` — ikon Android (adaptive)
 - `favicon.png` — ikon tab browser (juga dipakai saat aplikasi dibuka dari script.google.com)
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — supaya bisa dipasang di layar HP ("Add to Home Screen")
 
