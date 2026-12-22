@@ -247,6 +247,44 @@ textarea.inp{min-height:84px;resize:vertical}
 .inst-steps{margin:0;padding-left:20px;line-height:1.6}.inst-steps li{margin-bottom:8px}.ic-inline{display:inline-flex;vertical-align:-5px;width:22px;height:22px;padding:3px;border-radius:6px;background:var(--accent-soft);color:var(--accent);box-sizing:border-box}.ic-inline svg{width:16px;height:16px}
 .ic-badge{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;flex:none}.ic-badge.ok{background:var(--success-soft);color:var(--success)}.ic-badge svg{width:20px;height:20px}
 .by-hlh{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:18px;font-size:12px;color:var(--muted)}.by-hlh b{color:var(--ink-soft)}.hlh{width:14px;height:13px;fill:#F2C200;stroke:#F2C200}
+.team-ava{display:flex;align-items:center;gap:0;margin:4px 0 2px}.team-ava .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;border:3px solid var(--solid);margin-left:-10px;flex:none}.team-ava .av:first-child{margin-left:0}.team-ava .av.more{background:var(--track);color:var(--ink-soft)}
+.tm-row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--divider);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}.tm-row:last-child{border-bottom:0}
+.tm-row .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}.tm-row .nm{font-weight:800}.tm-row .sub2{display:block}
+.tm-times{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:4px;font-size:13px;font-weight:700}.tm-times span{display:inline-flex;align-items:center;gap:5px}.tm-times svg{width:15px;height:15px}.tm-times .in svg{color:var(--success)}.tm-times .out svg{color:var(--accent)}.tm-times .mut{color:var(--muted);font-weight:600}
+.tm-sum{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tm-sum::-webkit-scrollbar{display:none}.tm-sum div{flex:none;min-width:108px;padding:10px 14px;border-radius:16px;background:var(--ctl);border:1px solid var(--line)}.tm-sum b{display:block;font-size:22px}.tm-sum span{font-size:12px;color:var(--muted);font-weight:700}
+.av-x{overflow:hidden;color:#fff}.av-x img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.av.sm{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.ava-wrap{position:relative;display:inline-block;flex:none}.ava-wrap .avatar.lg{width:64px;height:64px}
+.ava-edit{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;border:2px solid var(--solid);background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;padding:0}.ava-edit svg{width:14px;height:14px}
+.av-ed{display:flex;flex-direction:column;align-items:center;gap:12px}.av-stage{width:240px;height:240px;border-radius:50%;overflow:hidden;background:var(--track);display:grid;place-items:center;touch-action:none}
+.av-stage canvas{width:240px;height:240px;cursor:grab}.av-stage .av-cur{width:100%;height:100%;object-fit:cover}.av-ph{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:64px}
+#av-zoom{width:220px;accent-color:var(--accent)}
+.pp-row{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}.pp-row::-webkit-scrollbar{display:none}
+.pp-chip{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:inherit;cursor:pointer;padding:4px 2px;font:inherit}
+.pp-chip .av{width:46px;height:46px;font-size:14px!important;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px}.pp-chip .nm{font-size:12.5px;font-weight:800;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pp-chip .sb{font-size:11px;color:var(--muted);font-weight:600;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-sec+.board-sec{margin-top:10px;padding-top:10px;border-top:1px solid var(--divider)}
+.pp-item{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--divider);padding:10px 0}.pp-item:last-child{border-bottom:0}
+.pp-main{flex:1;min-width:0;display:flex;align-items:center;gap:14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;padding:0}.pp-main>span{min-width:0;flex:1}.pp-main .nm{display:block;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-main .sub2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av.md{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}.av.xl{width:96px;height:96px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:30px}
+.adm-row .pp-main{align-items:flex-start}.adm-row .av{margin-top:2px}.adm-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}.sub2.il{display:inline-flex;align-items:center;gap:4px;margin:0}.sub2.il svg{width:13px;height:13px}
+.adm-side{display:flex;align-items:center;gap:10px;flex:none}.adm-time{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.adm-row.dim{opacity:.6}
+.pat-h{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--divider)}.pat-h:last-child{border-bottom:0}.pat-h .grow{flex:1;min-width:0}
+.adm-meta .sub2.il{white-space:normal;overflow:visible;text-overflow:clip}
+@media(max-width:640px){.adm-side{flex-direction:column;align-items:flex-end;gap:6px}.adm-side .desk-txt{display:none}.pat-h{flex-wrap:wrap}.pat-h .btn{margin-left:auto}}
+.pp-act{display:flex;gap:2px;flex:none}.ghost-ic{background:transparent!important;border:0!important;color:var(--ink-soft)}.ghost-ic svg{width:20px;height:20px}
+.search-box{position:relative}.search-box>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}.search-box .inp{padding-left:42px}
+.cur-shift:empty{display:none}.cur-shift{margin:-4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:13px}.cur-shift b{font-size:14px}.cur-shift.warn{background:var(--warning-soft)}
+@media (max-width:640px){.pp-act .ghost-ic{width:36px;height:36px}.pp-main{gap:12px}}
+.pp-ava{position:relative;display:inline-block}.pp-emo{position:absolute;right:-4px;bottom:-2px;font-size:14px;line-height:1}.pp-chip.soon{opacity:.75}.board{padding-top:14px;padding-bottom:10px}.board .pp-row{padding-top:6px}
+.per-nav{display:flex;align-items:center;gap:10px}.per-mid{flex:1;text-align:center;min-width:0}
+.att-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}.att-sum div{min-width:0}.att-sum span{display:block;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.att-sum b{font-size:22px}.att-sum b.warn{color:var(--warning)}
+.att-list{padding:4px 16px}.al-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 20px;gap:8px;align-items:center;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--divider);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.al-row:last-child{border-bottom:0}.al-row:disabled{cursor:default}
+.al-d{min-width:0;display:flex;flex-direction:column;gap:2px}.al-d .dt{font-weight:800;font-size:14px}.al-d .sb{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al-row.off .dt,.al-row.off .sb{color:var(--danger)}.al-row.fut{opacity:.55}
+.al-t{font-weight:700;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}.al-t i{font-style:normal;font-size:10px;color:var(--accent);margin-left:2px;vertical-align:super}.al-row .chev svg{width:16px;height:16px;color:var(--muted)}
+.pill-today{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+.bal-mini+.bal-mini{margin-top:12px;padding-top:12px;border-top:1px solid var(--divider)}.kv2{display:flex;justify-content:space-between;gap:10px;margin-top:6px}.kv2 b{font-size:16px}
+.item.lh .tx{gap:2px}
+@media (max-width:640px){.att-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.al-row{grid-template-columns:minmax(0,1fr) 54px 54px 16px}}
 .divider{height:1px;background:var(--divider)}
 .bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
@@ -479,6 +517,10 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbz-mswniFDL2PGng0ErrbFR
 
 /* ======================= ICONS ======================= */
 const IC = {
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  wa:'<path d="M3.5 20.5 5 16.4A8.5 8.5 0 1 1 8 19.2z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1a4.7 4.7 0 0 1-2.4-2.4l1-1-1-2z"/>',
+  people:'<circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/>',
   archive:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
   padlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -532,6 +574,16 @@ const I18N = {
     s_ARCHIVED:'Diarsipkan', err_PHOTO_DELETED:'Foto sudah dihapus otomatis (lewat batas simpan).',
     set_store:'Penyimpanan & arsip', photo_keep:'Simpan foto selfie', photo_keep_n:'{a} bulan', photo_keep_0:'Simpan selamanya', photo_keep_hint:'Foto yang lebih lama dihapus otomatis setiap hari (masuk Sampah Drive, bisa dipulihkan 30 hari). Lampiran pengajuan tidak ikut dihapus.', photo_purge_now:'Hapus foto lama sekarang', photo_purged:'{a} folder foto lama dipindah ke Sampah.', photo_purged_0:'Tidak ada foto yang perlu dihapus.', photo_last:'Pembersihan terakhir: {a}',
     arc_title:'Arsipkan data absensi', arc_hint:'Pindahkan absensi lama ke spreadsheet arsip supaya aplikasi tetap cepat dan tidak melewati batas Google Sheets. Data tidak dihapus.', arc_mode:'Data yang disimpan di aplikasi', arc_KEEP3:'3 bulan terakhir', arc_KEEP6:'6 bulan terakhir', arc_LAST_YEAR:'Tahun ini saja', arc_mode_hint:'Absensi sebelum itu dipindah ke arsip.', arc_q:'Arsipkan data absensi?', arc_btn:'Arsipkan', arc_confirm:'Pindahkan {a} baris absensi sebelum {b} ke spreadsheet arsip?', arc_note:'Riwayat dan ekspor untuk tanggal tersebut tidak bisa dibuka lagi dari aplikasi, tetapi datanya tetap ada di spreadsheet arsip.', arc_none:'Tidak ada data sebelum {a} yang perlu diarsipkan.', arc_done:'{a} baris diarsipkan.', arc_until:'Data sebelum {a} sudah diarsipkan.', arc_open:'Buka arsip', arc_export_warn:'Sebagian tanggal ada sebelum {a} dan sudah diarsipkan, jadi tidak ikut di ekspor. Datanya ada di spreadsheet arsip.',
+    out_no_in_warn:'Belum ada clock in hari ini. Clock out tetap tercatat; jam masuk bisa dilengkapi lewat Koreksi Absen.', out_no_in_done:'Clock out tercatat pukul {a}. Jangan lupa ajukan Koreksi Absen untuk jam masuk.', no_in_today:'Belum ada clock in hari ini. Ajukan Koreksi Absen untuk melengkapi jam masuk.', fix_now:'Ajukan koreksi',
+    my_team:'Tim saya', team_view:'Lihat absensi', team_title:'Absensi tim', team_sub:'Bawahan langsung Anda.', team_n:'{a} orang', t_present:'Hadir', t_norec:'Belum absen', t_noout:'Belum clock out', t_leave:'Cuti/Izin', t_off:'Libur', no_att_yet:'Belum ada absensi', no_in_yet:'Tanpa clock in', team_empty:'Belum ada bawahan langsung. Atur atasan di Panel Admin → Karyawan.', today_btn:'Hari ini',
+    photo_title:'Foto profil', photo_hint:'Pilih foto wajah yang jelas. Foto dipotong persegi otomatis.', photo_adjust:'Geser untuk mengatur posisi, gunakan slider untuk memperbesar.', photo_pick:'Pilih foto', photo_remove:'Hapus foto', photo_saved:'Foto profil disimpan.', photo_removed:'Foto profil dihapus.', photo_change:'Ubah foto', err_AVATAR_INVALID:'Foto tidak bisa dipakai. Coba foto lain (JPG/PNG).',
+    nav_people:'Rekan', people_sub:'Kontak rekan kerja, siapa yang tidak masuk dan ulang tahun hari ini.', people_search:'Cari nama, jabatan, departemen…', all_depts:'Semua departemen', people_n:'{a} karyawan',
+    today_board:'Hari ini', bd_today_short:'Ulang tahun', board_empty_short:'Semua masuk, tidak ada yang ulang tahun', board_empty:'Tidak ada yang cuti, ulang tahun, atau anniversary kerja hari ini.', bd_today:'Ulang tahun hari ini', bd_soon:'Ulang tahun 7 hari ke depan', anniv_today:'Anniversary kerja', anniv_n:'{a} tahun', off_today:'Tidak masuk hari ini', off_full:'Seharian', off_short:'Tidak masuk', bd_wish_short:'Kirim ucapan', tomorrow:'Besok',
+    bd_today_is:'{a} berulang tahun hari ini!', is_off_today:'Sedang tidak masuk hari ini', bd_send:'Kirim ucapan', bd_msg:'Selamat ulang tahun, {a}! 🎉 Semoga sehat selalu, makin sukses, dan bahagia. 🎂', profile:'Profil karyawan', c_call:'Telepon', c_mail:'Email', c_wa:'WhatsApp', phone:'No. HP', birthday:'Ulang tahun',
+    shift_on_date:'Jadwal Anda di tanggal ini', shift_on_leave:'Anda sudah cuti di tanggal ini.', shift_same:'Ini sama dengan jadwal Anda sekarang.', nav_history_link:'Riwayat absensi & saldo cuti',
+    set_dir:'Menu Karyawan', set_dir_phone:'Tampilkan nomor HP (telepon & WhatsApp)', set_dir_bday:'Tampilkan ulang tahun (tanggal & bulan saja)', set_dir_hint:'Nomor HP dan tanggal lahir diambil dari HR Dashboard atau diisi di Edit Karyawan. Tahun lahir tidak pernah ditampilkan.', birth_date:'Tanggal lahir',
+    tab_timeoff:'Cuti', tab_ot:'Lembur', ot_approved:'Lembur disetujui', ot_pending:'Menunggu', ot_count:'Pengajuan', ot_empty:'Belum ada pengajuan lembur di periode ini.', ot_new:'Ajukan lembur', hours_short:'jam', days_short:'hari',
+    my_balance:'Saldo saya', bal_detail:'Lihat detail saldo', bal_available:'Saldo tersedia', bal_expiring:'Akan hangus', bal_expiring_note:'{a} hari akan hangus pada {b}. Segera gunakan.', leave_hist:'Riwayat cuti', leave_hist_empty:'Tidak ada pengajuan cuti di tahun {a}.',
     branch:'Cabang / lokasi kerja', no_manager:'Tanpa atasan', no_manager_b:'Belum ada', locked:'Manual', mgr_lock:'Kunci atasan (sinkron tidak menimpa)', prof_lock:'Kunci data profil', prof_lock_hint:'Nama, email, jabatan, departemen, cabang dan tanggal masuk tidak ditimpa saat sinkron HR Dashboard. Status resign tetap ikut HR Dashboard.', prof_locked:'Profil dikunci', hrd_overwrite_warn:'Data ini tersambung ke HR Dashboard. Perubahan nama, email, jabatan, departemen, cabang dan tanggal masuk akan tertimpa saat sinkron, kecuali Kunci data profil dicentang.', sync_locked:'{a} profil dikunci tidak ditimpa.', wz_run:'Jalankan Setup Wizard', set_initial_pin:'PIN awal karyawan baru', pin_PHONE:'6 digit terakhir nomor HP', pin_DOB:'Tanggal lahir (DDMMYY)', pin_RANDOM:'Acak (admin reset per orang)',
     wz_title:'Setup Wizard', wz_sub:'Panduan instalasi pertama', wz_s1:'Employee DB', wz_s2:'Kolom', wz_s3:'Atasan & HR', wz_s4:'Absensi', wz_s5:'Selesai', wz_back:'Kembali', wz_later:'Nanti saja', wz_next:'Lanjut', wz_check:'Cek',
     wz_db_link:'Link spreadsheet Employee Database', wz_db_help:'Bisa memakai spreadsheet HR Dashboard. Akun pemilik aplikasi minimal punya akses Viewer.', wz_connected:'Terhubung ke tab "{a}" · {b} karyawan aktif', wz_org_found:'Struktur organisasi ditemukan di tab "{a}" ({b} jabatan). Atasan akan diisi otomatis.', wz_org_none:'Tab struktur organisasi tidak ditemukan. Atasan bisa diatur manual nanti.',
@@ -627,6 +679,7 @@ const I18N = {
     err_NO_WORKDAYS:'Tidak ada hari kerja pada tanggal itu.', err_MAX_DAYS:'Maksimal {a} hari untuk jenis ini.', err_ATTACHMENT_REQUIRED:'Jenis ini wajib lampiran.', err_OVERLAP:'Sudah ada time off di tanggal tersebut.', err_INSUFFICIENT_BALANCE:'Saldo tidak cukup. Sisa {a} hari.',
     err_FUTURE_DATE:'Tanggal tidak boleh di masa depan.', err_TIME_REQUIRED:'Isi jam yang diperlukan.', err_REASON_REQUIRED:'Alasan wajib diisi.', err_BAD_SHIFT:'Pilih shift yang valid.', err_SAME_SHIFT:'Shift sama dengan jadwal saat ini.', err_BAD_HOURS:'Durasi lembur tidak valid.',
     err_NOT_FOUND:'Data tidak ditemukan.', err_CANNOT_ACT:'Pengajuan ini sudah diproses atau bukan giliran Anda.', err_NOTE_REQUIRED:'Isi catatan alasan penolakan.', err_NOT_PENDING:'Pengajuan sudah diproses.',
+    err_PATTERN_PAST:'Tanggal mulai pola kerja tidak boleh sebelum hari ini.', pat_from:'Berlaku mulai', pat_from_hint:'Jadwal sebelum tanggal ini tetap memakai pola lama.', pat_hist:'Riwayat pola kerja', pat_initial:'Pola awal', pat_current:'Berlaku', pat_upcoming:'Akan berlaku', pat_past:'Selesai', pat_del:'Batalkan perubahan', pat_del_q:'Batalkan perubahan pola ke {a} mulai {b}? Jadwal kembali ke pola sebelumnya.', pat_next:'{a} mulai {b}', pat_note:'Catatan (opsional)', pat_by:'oleh {a}', pat_none_hist:'Belum ada perubahan pola.', no_in_tag:'Tanpa masuk',
     err_EMP_INVALID:'Nama dan email valid wajib diisi.', err_EMAIL_EXISTS:'Email sudah dipakai karyawan lain.', err_ID_EXISTS:'ID karyawan sudah ada.', err_MANAGER_SELF:'Atasan tidak boleh diri sendiri.', err_SELF_INACTIVE:'Anda tidak bisa menonaktifkan akun sendiri.',
     err_EMP_REQUIRED:'Pilih minimal satu karyawan.', err_BAD_MASTER:'Data master tidak valid.', err_KEY_REQUIRED:'Kolom kunci wajib diisi.', err_KEY_EXISTS:'Kode sudah ada.', err_BAD_DAYS:'Jumlah hari tidak valid.',
     err_HRD_NOT_SET:'Isi URL spreadsheet HR Dashboard dulu.', err_HRD_OPEN_FAIL:'Spreadsheet HR Dashboard tidak bisa dibuka. Cek URL & akses.', err_HRD_NO_NAME:'Kolom nama tidak ditemukan di tab HR Dashboard.', err_UNKNOWN_ACTION:'Aksi tidak dikenal.', err_GEO_UNSUPPORTED:'Perangkat tidak mendukung lokasi.', err_NO_API:'Alamat server belum diisi. Admin perlu mengisi API_URL di index.html.', err_API_ACCESS:'Server menolak akses. Pastikan deploy Apps Script "Who has access: Anyone".', err_BAD_REQUEST:'Permintaan tidak valid.', set_app_url:'URL aplikasi karyawan (GitHub Pages)', set_app_url_hint:'Dipakai untuk tombol "Buka aplikasi" di email notifikasi.'
@@ -640,6 +693,16 @@ const I18N = {
     s_ARCHIVED:'Archived', err_PHOTO_DELETED:'This photo was deleted automatically (past the retention limit).',
     set_store:'Storage & archive', photo_keep:'Keep selfie photos', photo_keep_n:'{a} months', photo_keep_0:'Keep forever', photo_keep_hint:'Older photos are deleted automatically every day (moved to Drive Trash, recoverable for 30 days). Request attachments are not deleted.', photo_purge_now:'Delete old photos now', photo_purged:'{a} old photo folders moved to Trash.', photo_purged_0:'No photos need deleting.', photo_last:'Last cleanup: {a}',
     arc_title:'Archive attendance data', arc_hint:'Move old attendance to an archive spreadsheet so the app stays fast and within Google Sheets limits. Nothing is deleted.', arc_mode:'Data kept in the app', arc_KEEP3:'Last 3 months', arc_KEEP6:'Last 6 months', arc_LAST_YEAR:'This year only', arc_mode_hint:'Older attendance is moved to the archive.', arc_q:'Archive attendance data?', arc_btn:'Archive', arc_confirm:'Move {a} attendance rows before {b} to the archive spreadsheet?', arc_note:'History and exports for those dates can no longer be opened in the app, but the data stays in the archive spreadsheet.', arc_none:'No data before {a} needs archiving.', arc_done:'{a} rows archived.', arc_until:'Data before {a} has been archived.', arc_open:'Open archive', arc_export_warn:'Some dates are before {a} and already archived, so they are not in this export. The data is in the archive spreadsheet.',
+    out_no_in_warn:'No clock in today yet. Your clock out is still recorded; add the clock-in time with an Attendance Correction.', out_no_in_done:'Clocked out at {a}. Remember to request an Attendance Correction for your clock-in time.', no_in_today:'No clock in today. Request an Attendance Correction to add your clock-in time.', fix_now:'Request correction',
+    my_team:'My team', team_view:'View attendance', team_title:'Team attendance', team_sub:'Your direct reports.', team_n:'{a} people', t_present:'Present', t_norec:'Not yet', t_noout:'No clock out', t_leave:'Leave', t_off:'Day off', no_att_yet:'No attendance yet', no_in_yet:'No clock in', team_empty:'No direct reports yet. Set managers in Admin Panel → Employees.', today_btn:'Today',
+    photo_title:'Profile photo', photo_hint:'Choose a clear face photo. It is cropped to a square automatically.', photo_adjust:'Drag to position, use the slider to zoom.', photo_pick:'Choose photo', photo_remove:'Remove photo', photo_saved:'Profile photo saved.', photo_removed:'Profile photo removed.', photo_change:'Change photo', err_AVATAR_INVALID:'This photo cannot be used. Try another one (JPG/PNG).',
+    nav_people:'People', people_sub:'Colleague contacts, who is off and whose birthday it is today.', people_search:'Search name, position, department…', all_depts:'All departments', people_n:'{a} employees',
+    today_board:'Today', bd_today_short:'Birthday', board_empty_short:'Everyone is in, no birthdays', board_empty:'Nobody is on leave, celebrating a birthday or a work anniversary today.', bd_today:'Birthdays today', bd_soon:'Birthdays in the next 7 days', anniv_today:'Work anniversaries', anniv_n:'{a} years', off_today:'Off today', off_full:'Full day', off_short:'Off', bd_wish_short:'Send wishes', tomorrow:'Tomorrow',
+    bd_today_is:'It is {a}\'s birthday today!', is_off_today:'Off today', bd_send:'Send wishes', bd_msg:'Happy birthday, {a}! 🎉 Wishing you good health, success and happiness. 🎂', profile:'Employee profile', c_call:'Call', c_mail:'Email', c_wa:'WhatsApp', phone:'Phone', birthday:'Birthday',
+    shift_on_date:'Your schedule on this date', shift_on_leave:'You are on leave on this date.', shift_same:'This is the same as your current schedule.', nav_history_link:'Attendance history & leave balance',
+    set_dir:'People menu', set_dir_phone:'Show phone numbers (call & WhatsApp)', set_dir_bday:'Show birthdays (day & month only)', set_dir_hint:'Phone numbers and dates of birth come from HR Dashboard or Edit Employee. The birth year is never shown.', birth_date:'Date of birth',
+    tab_timeoff:'Time off', tab_ot:'Overtime', ot_approved:'Approved overtime', ot_pending:'Pending', ot_count:'Requests', ot_empty:'No overtime requests in this period.', ot_new:'Request overtime', hours_short:'h', days_short:'d',
+    my_balance:'My balance', bal_detail:'View balance details', bal_available:'Available balance', bal_expiring:'Expiring soon', bal_expiring_note:'{a} days expire on {b}. Use them soon.', leave_hist:'Time off history', leave_hist_empty:'No time off requests in {a}.',
     branch:'Branch / work location', no_manager:'No manager', no_manager_b:'Not set', locked:'Manual', mgr_lock:'Lock manager (sync will not overwrite)', prof_lock:'Lock profile data', prof_lock_hint:'Name, email, position, department, branch and join date are not overwritten by HR Dashboard sync. Resign status still follows HR Dashboard.', prof_locked:'Profile locked', hrd_overwrite_warn:'This data is linked to HR Dashboard. Changes to name, email, position, department, branch and join date will be overwritten on sync unless Lock profile data is ticked.', sync_locked:'{a} locked profiles were kept.', wz_run:'Run Setup Wizard', set_initial_pin:'Initial PIN for new employees', pin_PHONE:'Last 6 digits of phone number', pin_DOB:'Date of birth (DDMMYY)', pin_RANDOM:'Random (admin resets per person)',
     wz_title:'Setup Wizard', wz_sub:'First-time installation guide', wz_s1:'Employee DB', wz_s2:'Columns', wz_s3:'Managers & HR', wz_s4:'Attendance', wz_s5:'Finish', wz_back:'Back', wz_later:'Later', wz_next:'Next', wz_check:'Check',
     wz_db_link:'Employee Database spreadsheet link', wz_db_help:'You can use the HR Dashboard spreadsheet. The app owner account needs at least Viewer access.', wz_connected:'Connected to tab "{a}" · {b} active employees', wz_org_found:'Org structure found in tab "{a}" ({b} positions). Managers will be filled automatically.', wz_org_none:'No org structure tab found. Managers can be set manually later.',
@@ -728,6 +791,7 @@ const I18N = {
     err_NO_WORKDAYS:'There are no workdays on those dates.', err_MAX_DAYS:'Max {a} days for this type.', err_ATTACHMENT_REQUIRED:'This type requires an attachment.', err_OVERLAP:'You already have time off on those dates.', err_INSUFFICIENT_BALANCE:'Not enough balance. {a} days left.',
     err_FUTURE_DATE:'Date cannot be in the future.', err_TIME_REQUIRED:'Fill in the required time.', err_REASON_REQUIRED:'Reason is required.', err_BAD_SHIFT:'Choose a valid shift.', err_SAME_SHIFT:'Same as your current shift.', err_BAD_HOURS:'Invalid overtime duration.',
     err_NOT_FOUND:'Data not found.', err_CANNOT_ACT:'This request was already processed or it is not your turn.', err_NOTE_REQUIRED:'Write a note for the rejection.', err_NOT_PENDING:'This request was already processed.',
+    err_PATTERN_PAST:'The pattern start date cannot be before today.', pat_from:'Effective from', pat_from_hint:'Schedules before this date keep the old pattern.', pat_hist:'Work pattern history', pat_initial:'Initial pattern', pat_current:'Active', pat_upcoming:'Upcoming', pat_past:'Ended', pat_del:'Cancel change', pat_del_q:'Cancel the change to {a} from {b}? Schedules go back to the previous pattern.', pat_next:'{a} from {b}', pat_note:'Note (optional)', pat_by:'by {a}', pat_none_hist:'No pattern changes yet.', no_in_tag:'No clock-in',
     err_EMP_INVALID:'Name and a valid email are required.', err_EMAIL_EXISTS:'Email is already used by another employee.', err_ID_EXISTS:'Employee ID already exists.', err_MANAGER_SELF:'Manager cannot be the same person.', err_SELF_INACTIVE:'You cannot deactivate your own account.',
     err_EMP_REQUIRED:'Select at least one employee.', err_BAD_MASTER:'Invalid master data.', err_KEY_REQUIRED:'Key field is required.', err_KEY_EXISTS:'Code already exists.', err_BAD_DAYS:'Invalid number of days.',
     err_HRD_NOT_SET:'Fill in the HR Dashboard spreadsheet URL first.', err_HRD_OPEN_FAIL:'Cannot open the HR Dashboard spreadsheet. Check the URL & access.', err_HRD_NO_NAME:'Name column not found in the HR Dashboard tab.', err_UNKNOWN_ACTION:'Unknown action.', err_GEO_UNSUPPORTED:'This device does not support location.', err_NO_API:'Server address is not set. The admin must fill API_URL in index.html.', err_API_ACCESS:'The server refused access. Make sure the Apps Script deployment has "Who has access: Anyone".', err_BAD_REQUEST:'Invalid request.', set_app_url:'Employee app URL (GitHub Pages)', set_app_url_hint:'Used for the "Open app" button in notification emails.'
@@ -786,7 +850,7 @@ function handleRes(action, r, resolve, reject) {
 }
 /* Cache baca di sisi klien: data tab yang baru dibuka (<20 dtk) dipakai langsung; yang lebih lama
    tetap tampil seketika lalu diperbarui diam-diam di belakang. Setiap aksi tulis menghapus cache. */
-const READ_ACTIONS = { myAttendance: 1, myBalances: 1, myRequests: 1, approvals: 1, adminToday: 1, adminEmployees: 1, adminSchedule: 1, adminMaster: 1, adminSettings: 1, dayLog: 1, requestDetail: 1 };
+const READ_ACTIONS = { myLeaveHistory: 1, myOvertime: 1, directory: 1, myShiftOn: 1, teamAttendance: 1, myAttendance: 1, myBalances: 1, myRequests: 1, approvals: 1, adminToday: 1, adminEmployees: 1, adminSchedule: 1, adminMaster: 1, adminSettings: 1, dayLog: 1, requestDetail: 1 };
 const NO_CLEAR = { bootstrap: 1, login: 1, getFile: 1, adminHrdInspect: 1 };
 const RC = new Map();
 function call(action, payload, opt) {
@@ -1001,15 +1065,16 @@ document.addEventListener('click', e => {
 });
 
 /* ======================= NAV ======================= */
-const NAV = [['home', 'home', 'nav_home'], ['history', 'history', 'nav_history'], ['request', 'plus', 'nav_request'], ['inbox', 'bell', 'nav_inbox'], ['account', 'user', 'nav_account']];
+const NAV = [['home', 'home', 'nav_home'], ['history', 'history', 'nav_history'], ['people', 'people', 'nav_people'], ['request', 'plus', 'nav_request'], ['inbox', 'bell', 'nav_inbox'], ['account', 'user', 'nav_account']];
+const BNAV = ['home', 'people', 'request', 'inbox', 'account'];
 function renderNav() {
   const b = S.boot, dot = b && b.approvalCount > 0;
   const rail = NAV.map(n => '<button class="rail-btn' + (S.page === n[0] ? ' on' : '') + '" data-go="' + n[0] + '" data-tip="' + esc(t(n[2])) + '" aria-label="' + esc(t(n[2])) + '">' + ic(n[1]) + (n[0] === 'inbox' && dot ? '<span class="dot"></span>' : '') + '</button>').join('') +
     (b && b.me.role === 'ADMIN' ? '<div class="rail-sep"></div><button class="rail-btn' + (S.page === 'admin' ? ' on' : '') + '" data-go="admin" data-tip="' + esc(t('nav_admin')) + '" aria-label="' + esc(t('nav_admin')) + '">' + ic('shield') + '</button>' : '');
   $('#rail').innerHTML = rail;
-  $('#bnav').innerHTML = NAV.map(n => n[0] === 'request'
+  $('#bnav').innerHTML = NAV.filter(n => BNAV.includes(n[0])).map(n => n[0] === 'request'
     ? '<button class="bn-fab" data-go="request" aria-label="' + esc(t(n[2])) + '">' + ic('plus') + '</button>'
-    : '<button class="bn' + (S.page === n[0] || (n[0] === 'account' && S.page === 'admin') ? ' on' : '') + '" data-go="' + n[0] + '">' + ic(n[1]) + '<span>' + esc(t(n[2])) + '</span>' + (n[0] === 'inbox' && dot ? '<span class="dot"></span>' : '') + '</button>').join('');
+    : '<button class="bn' + (S.page === n[0] || (n[0] === 'account' && S.page === 'admin') || (n[0] === 'home' && (S.page === 'history' || S.page === 'team')) ? ' on' : '') + '" data-go="' + n[0] + '">' + ic(n[1]) + '<span>' + esc(t(n[2])) + '</span>' + (n[0] === 'inbox' && dot ? '<span class="dot"></span>' : '') + '</button>').join('');
 }
 function go(p) {
   if (p === 'request') { openRequestPicker(); return; }
@@ -1017,7 +1082,7 @@ function go(p) {
   $('#content').scrollTop = 0;
 }
 function render() {
-  const f = { home: renderHome, history: renderHistory, inbox: renderInbox, account: renderAccount, admin: renderAdmin }[S.page] || renderHome;
+  const f = { home: renderHome, history: renderHistory, inbox: renderInbox, account: renderAccount, admin: renderAdmin, team: renderTeam, people: renderPeople }[S.page] || renderHome;
   f();
 }
 function pageHead(title, sub, right) { return '<div class="page-head"><div><h1>' + esc(title) + '</h1>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>' + (right || '') + '</div>'; }
@@ -1033,7 +1098,7 @@ async function loadBoot() {
   const t0 = Date.now();
   S.boot = await call('bootstrap');
   if (S.boot.serverNow) S.clockOffset = S.boot.serverNow - Math.round((t0 + Date.now()) / 2);
-  $('#u-ava').textContent = initials(S.boot.me.name);
+  $('#u-ava').outerHTML = ava(S.boot.me.id, S.boot.me.name, S.boot.me.avatarVer, 'avatar', 'color:#fff').replace('data-ava=', 'id="u-ava" data-ava=');
   $('#u-email').textContent = S.boot.me.email;
   return S.boot;
 }
@@ -1076,6 +1141,221 @@ $('#login-form').addEventListener('submit', async e => {
 /* ======================= HOME ======================= */
 let liveTimer = null;
 function greet() { const h = new Date().getHours(); return t(h < 11 ? 'greet_morning' : h < 15 ? 'greet_noon' : h < 18 ? 'greet_afternoon' : 'greet_night'); }
+/* ---------- Foto profil ---------- */
+const AVC = {}, AV_MISS = new Set();
+function avGet(id, v) {
+  if (!v) return null;
+  const m = AVC[id]; if (m && m.v === v) return m.d;
+  try { const x = JSON.parse(localStorage.getItem('hrla_av_' + id) || 'null'); if (x && x.v === v) { AVC[id] = x; return x.d; } } catch (e) { }
+  return null;
+}
+function avPut(id, v, d) {
+  AVC[id] = { v, d };
+  try { if (v) localStorage.setItem('hrla_av_' + id, JSON.stringify({ v, d })); else localStorage.removeItem('hrla_av_' + id); } catch (e) { }
+}
+/** Avatar: foto bila ada, inisial berwarna bila belum. */
+function ava(id, name, v, cls, style) {
+  const d = avGet(id, v);
+  return '<span class="' + (cls || 'av') + ' av-x" data-ava="' + esc(id) + '" data-av-v="' + esc(v || '') + '" data-av-n="' + esc(initials(name)) + '" style="background:' + avColor(id) + ';' + (style || '') + '">' + (d ? '<img src="' + d + '" alt="">' : esc(initials(name))) + '</span>';
+}
+let avQ = new Set(), avT = null, avRaf = 0;
+function hydrateAvatars() {
+  avRaf = 0;
+  document.querySelectorAll('[data-ava]').forEach(el => {
+    const id = el.dataset.ava, v = el.dataset.avV;
+    if (!v) { if (el.querySelector('img')) el.textContent = el.dataset.avN || ''; return; }
+    const d = avGet(id, v);
+    if (d) { const im = el.querySelector('img'); if (!im || im.getAttribute('src') !== d) el.innerHTML = '<img src="' + d + '" alt="">'; }
+    else if (!AV_MISS.has(id + '@' + v)) avQ.add(id);
+  });
+  if (avQ.size && !avT) avT = setTimeout(fetchAvatars, 80);
+}
+async function fetchAvatars() {
+  const ids = [...avQ]; avQ.clear(); avT = null;
+  try {
+    const r = await rawCall('avatars', { ids });
+    ids.forEach(id => { if (r[id]) avPut(id, r[id].v, r[id].d); else { const el = document.querySelector('[data-ava="' + id + '"]'); if (el) AV_MISS.add(id + '@' + el.dataset.avV); } });
+    hydrateAvatars();
+  } catch (e) { }
+}
+new MutationObserver(() => { if (!avRaf) avRaf = requestAnimationFrame(hydrateAvatars); }).observe(document.documentElement, { childList: true, subtree: true });
+
+/** Editor foto profil: pilih foto, geser & perbesar, simpan sebagai thumbnail persegi. */
+function openAvatarEditor(empId, name, ver, onDone) {
+  const OUT = 176, VIEW = 240;
+  const st = { img: null, z: 1, x: 0, y: 0, drag: null };
+  const cur = avGet(empId, ver);
+  const m = openModal({
+    title: t('photo_title'),
+    body: '<div class="av-ed"><div class="av-stage" id="av-stage">' + (cur ? '<img src="' + cur + '" alt="" class="av-cur">' : '<span class="av-ph" style="background:' + avColor(empId) + '">' + esc(initials(name)) + '</span>') + '<canvas id="av-cv" width="' + VIEW * 2 + '" height="' + VIEW * 2 + '" hidden></canvas></div>' +
+      '<input type="range" id="av-zoom" min="1" max="3" step="0.01" value="1" hidden aria-label="Zoom">' +
+      '<p class="help" id="av-hint" style="text-align:center">' + esc(t('photo_hint')) + '</p>' +
+      '<div class="row wrap" style="gap:8px;justify-content:center"><label class="btn sec sm" style="cursor:pointer">' + ic('camera') + esc(t('photo_pick')) + '<input type="file" id="av-file" accept="image/*" hidden></label>' +
+      (ver ? '<button class="btn ghost sm" id="av-del" style="color:var(--danger)">' + ic('trash') + esc(t('photo_remove')) + '</button>' : '') + '</div></div>',
+    foot: '<button class="btn ghost" data-close>' + esc(t('cancel')) + '</button><button class="btn primary" id="av-save" disabled>' + esc(t('save')) + '</button>',
+    onMount: el => {
+      const cv = $('#av-cv', el), g = cv.getContext('2d'), zoom = $('#av-zoom', el);
+      const base = () => Math.max(cv.width / st.img.width, cv.height / st.img.height);
+      const clampXY = () => {
+        const s = base() * st.z, w = st.img.width * s, h = st.img.height * s;
+        st.x = Math.min(0, Math.max(cv.width - w, st.x)); st.y = Math.min(0, Math.max(cv.height - h, st.y));
+      };
+      const draw = () => {
+        const s = base() * st.z; clampXY();
+        g.clearRect(0, 0, cv.width, cv.height); g.drawImage(st.img, st.x, st.y, st.img.width * s, st.img.height * s);
+      };
+      $('#av-file', el).onchange = ev => {
+        const f = ev.target.files[0]; if (!f) return;
+        const url = URL.createObjectURL(f), im = new Image();
+        im.onload = () => {
+          st.img = im; st.z = 1;
+          const s = base(); st.x = (cv.width - im.width * s) / 2; st.y = (cv.height - im.height * s) / 2;
+          const old = $('.av-cur, .av-ph', el); if (old) old.remove();
+          cv.hidden = false; zoom.hidden = false; zoom.value = 1; $('#av-save', el).disabled = false; $('#av-hint', el).textContent = t('photo_adjust');
+          draw();
+        };
+        im.onerror = () => toast(t('err_AVATAR_INVALID'), 'bad');
+        im.src = url;
+      };
+      zoom.oninput = () => {
+        const s0 = base() * st.z, c = cv.width / 2, ix = (c - st.x) / s0, iy = (c - st.y) / s0;
+        st.z = Number(zoom.value); const s1 = base() * st.z; st.x = c - ix * s1; st.y = c - iy * s1; draw();
+      };
+      cv.addEventListener('pointerdown', e => { st.drag = { x: e.clientX, y: e.clientY, ox: st.x, oy: st.y }; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', e => { if (!st.drag) return; const k = cv.width / cv.getBoundingClientRect().width; st.x = st.drag.ox + (e.clientX - st.drag.x) * k; st.y = st.drag.oy + (e.clientY - st.drag.y) * k; draw(); });
+      cv.addEventListener('pointerup', () => { st.drag = null; });
+      const done = (r, data) => { avPut(r.empId, r.avatarVer, data || null); RC.clear(); m.close(); if (S.boot && S.boot.me.id === r.empId) S.boot.me.avatarVer = r.avatarVer; toast(t(data ? 'photo_saved' : 'photo_removed'), 'ok'); if (onDone) onDone(r.avatarVer); };
+      $('#av-save', el).onclick = async ev => {
+        const b = ev.currentTarget; busy(b, true);
+        const o = document.createElement('canvas'); o.width = o.height = OUT;
+        o.getContext('2d').drawImage(cv, 0, 0, OUT, OUT);
+        const data = o.toDataURL('image/jpeg', 0.82);
+        try { const r = await call('setAvatar', { empId, data }); done(r, data); } catch (er) { busy(b, false); toast(errMsg(er), 'bad'); }
+      };
+      const del = $('#av-del', el);
+      if (del) del.onclick = async ev => {
+        const b = ev.currentTarget; busy(b, true);
+        try { const r = await call('setAvatar', { empId, remove: true }); done(r, null); } catch (er) { busy(b, false); toast(errMsg(er), 'bad'); }
+      };
+    }
+  });
+}
+
+/* ---------- Karyawan (direktori) & papan hari ini ---------- */
+function waNum(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d; }
+function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+function bdayLbl(mmdd) { if (!mmdd) return ''; const [m, d] = mmdd.split('-'); return Number(d) + ' ' + MONL[S.lang][Number(m) - 1]; }
+function contactBtns(e, size) {
+  const c = size === 'lg' ? 'btn sec sm' : 'icon-btn ghost-ic';
+  const lbl = k => size === 'lg' ? esc(t(k)) : '';
+  let h = '';
+  if (e.phone) h += '<a class="' + c + '" href="tel:+' + waNum(e.phone) + '" aria-label="' + esc(t('c_call')) + '">' + ic('phone') + lbl('c_call') + '</a>';
+  if (e.email) h += '<a class="' + c + '" href="mailto:' + esc(e.email) + '" aria-label="Email">' + ic('mail') + lbl('c_mail') + '</a>';
+  if (e.phone) h += '<a class="' + c + '" href="https://wa.me/' + waNum(e.phone) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ic('wa') + lbl('c_wa') + '</a>';
+  return h;
+}
+function boardHtml(r) {
+  const by = {}; r.list.forEach(e => by[e.id] = e);
+  const T = r.today, items = [];
+  const add = (id, emo, sub, cls) => { const e = by[id]; if (e) items.push('<button class="pp-chip ' + (cls || '') + '" data-person="' + esc(e.id) + '"><span class="pp-ava">' + ava(e.id, e.name, e.avatarVer, 'av') + '<span class="pp-emo">' + emo + '</span></span><span class="nm">' + esc(firstName(e.name)) + '</span><span class="sb">' + esc(sub) + '</span></button>'); };
+  T.birthdays.forEach(x => add(x.id, '🎂', t('bd_today_short')));
+  T.anniversaries.forEach(x => add(x.id, '🎉', t('anniv_n', x.years)));
+  T.off.forEach(x => add(x.id, '🌴', x.half ? t('half_tag_' + x.half) : t('off_short')));
+  T.upcoming.forEach(x => add(x.id, '📅', x.inDays === 1 ? t('tomorrow') : fDate(x.date).replace(/ \d{4}$/, ''), 'soon'));
+  const cnt = [[T.off.length, '🌴 ' + t('off_today')], [T.birthdays.length, '🎂 ' + t('bd_today')]].filter(x => x[0]).map(x => x[1] + ' ' + x[0]).join(' · ');
+  return '<section class="card board"><div class="row between" style="gap:8px"><div class="b">' + esc(t('today_board')) + '</div><div class="small muted">' + esc(cnt || (items.length ? '' : t('board_empty_short'))) + '</div></div>' +
+    (items.length ? '<div class="pp-row">' + items.join('') + '</div>' : '') + '</section>';
+}
+function openPerson(e, r) {
+  const T = r ? r.today : null;
+  const isBd = T && T.birthdays.some(x => x.id === e.id);
+  const off = T && T.off.find(x => x.id === e.id);
+  const rows = [[t('department'), e.department], [t('branch'), e.branch], [t('manager'), e.managerName], ['Email', e.email], [t('phone'), e.phone], [t('birthday'), bdayLbl(e.bday)], [t('join_date'), e.joinDate ? fDate(e.joinDate) : '']].filter(x => x[1]);
+  openModal({
+    title: t('profile'),
+    body: '<div style="text-align:center">' + ava(e.id, e.name, e.avatarVer, 'av xl') + '<div class="b" style="font-size:20px;margin-top:10px">' + esc(e.name) + '</div><div class="muted">' + esc(e.position || '') + '</div>' +
+      (isBd ? '<div class="notice" style="margin-top:12px;justify-content:center">🎂 <b>' + esc(t('bd_today_is', firstName(e.name))) + '</b></div>' : '') +
+      (off ? '<div class="notice warn" style="margin-top:12px;justify-content:center">🌴 <b>' + esc(t('is_off_today')) + '</b></div>' : '') +
+      '<div class="row wrap" style="gap:8px;justify-content:center;margin:14px 0">' + contactBtns(e, 'lg') +
+      (isBd && e.phone ? '<a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/' + waNum(e.phone) + '?text=' + encodeURIComponent(t('bd_msg', firstName(e.name))) + '">🎂 ' + esc(t('bd_send')) + '</a>' : '') + '</div></div>' +
+      '<dl class="kv">' + rows.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>',
+    foot: '<button class="btn primary" data-close>' + esc(t('close')) + '</button>'
+  });
+}
+async function renderPeople() {
+  $('#page').innerHTML = pageHead(t('nav_people'), t('people_sub')) + '<div id="pp-body">' + skel(4) + '</div>';
+  try {
+    const r = await call('directory');
+    if (S.page !== 'people') return;
+    const depts = [...new Set(r.list.map(e => e.department).filter(Boolean))].sort();
+    const q0 = S.data.ppQ || '', d0 = S.data.ppD || '';
+    $('#pp-body').innerHTML = boardHtml(r) +
+      '<section class="card mt16"><div class="row wrap" style="gap:10px;margin-bottom:6px"><div class="search-box" style="flex:1;min-width:200px">' + ic('search') + '<input class="inp" id="pp-q" placeholder="' + esc(t('people_search')) + '" value="' + esc(q0) + '"></div>' +
+      (depts.length > 1 ? '<select class="inp" id="pp-d" style="width:auto;min-width:160px"><option value="">' + esc(t('all_depts')) + '</option>' + depts.map(d => '<option' + (d === d0 ? ' selected' : '') + '>' + esc(d) + '</option>').join('') + '</select>' : '') + '</div>' +
+      '<div class="small muted" id="pp-n" style="margin:4px 2px 2px"></div><div id="pp-list"></div></section>';
+    const by = {}; r.list.forEach(e => by[e.id] = e);
+    const offSet = new Set(r.today.off.map(x => x.id)), bdSet = new Set(r.today.birthdays.map(x => x.id));
+    const draw = () => {
+      const q = ($('#pp-q').value || '').toLowerCase().trim(), d = $('#pp-d') ? $('#pp-d').value : '';
+      S.data.ppQ = q; S.data.ppD = d;
+      const list = r.list.filter(e => (!d || e.department === d) && (!q || (e.name + ' ' + e.position + ' ' + e.department + ' ' + e.id).toLowerCase().includes(q)));
+      $('#pp-n').textContent = t('people_n', list.length);
+      $('#pp-list').innerHTML = list.length ? list.map(e => '<div class="pp-item"><button class="pp-main" data-person="' + esc(e.id) + '">' + ava(e.id, e.name, e.avatarVer, 'av md') +
+        '<span style="min-width:0"><span class="nm">' + esc(e.name) + (bdSet.has(e.id) ? ' 🎂' : '') + (offSet.has(e.id) ? ' <span class="badge mut">' + esc(t('off_short')) + '</span>' : '') + '</span><span class="sub2">' + esc([e.position, e.department].filter(Boolean).join(' · ')) + '</span></span></button>' +
+        '<span class="pp-act">' + contactBtns(e) + '</span></div>').join('') : emptyBox('users', t('no_data'));
+    };
+    draw();
+    $('#pp-q').oninput = draw; if ($('#pp-d')) $('#pp-d').onchange = draw;
+    $('#pp-body').onclick = ev => { const b = ev.target.closest('[data-person]'); if (b && by[b.dataset.person]) openPerson(by[b.dataset.person], r); };
+  } catch (e) { $('#pp-body').innerHTML = '<section class="card">' + emptyBox('info', errMsg(e)) + '</section>'; }
+}
+/* ---------- Tim (bawahan langsung) ---------- */
+const AV_COLORS = ['#2F6F6A', '#4B5D75', '#8A6A4F', '#5B7553', '#7A5C7E', '#3E6A86', '#9A5B4B', '#55606E'];
+function avColor(id) { let h = 0; String(id).split('').forEach(c => h = (h * 31 + c.charCodeAt(0)) >>> 0); return AV_COLORS[h % AV_COLORS.length]; }
+function teamCard() {
+  const team = (S.boot && S.boot.team) || [];
+  if (!team.length) return '';
+  const show = team.slice(0, 5), more = team.length - show.length;
+  return '<section class="card"><h3>' + esc(t('my_team')) + '<button class="btn sm ghost" data-go="team">' + esc(t('team_view')) + ic('right') + '</button></h3>' +
+    '<button class="team-ava" data-go="team" style="border:0;background:none;padding:0;cursor:pointer" aria-label="' + esc(t('team_view')) + '">' +
+    show.map(e => ava(e.id, e.name, e.avatarVer, 'av').replace('<span ', '<span title="' + esc(e.name) + '" ')).join('') +
+    (more > 0 ? '<span class="av more">+' + more + '</span>' : '') + '</button>' +
+    '<div class="small muted mt8">' + esc(t('team_n', team.length)) + '</div></section>';
+}
+async function renderTeam() {
+  const d = S.teamDate || today();
+  const back = '<button class="icon-btn" id="tm-back" aria-label="Back">' + ic('left') + '</button>';
+  $('#page').innerHTML = '<div class="row" style="gap:10px;margin-bottom:4px">' + back + '<div style="flex:1;min-width:0">' + pageHead(t('team_title'), t('team_sub')) + '</div></div>' +
+    '<div class="row between wrap" style="margin-bottom:12px"><div class="row"><button class="icon-btn" id="tm-prev" aria-label="prev">' + ic('left') + '</button>' +
+    '<label class="chip hl" style="position:relative;cursor:pointer">' + ic('cal') + esc(fDate(d, true)) + '<input type="date" id="tm-date" value="' + d + '" max="' + today() + '" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>' +
+    '<button class="icon-btn" id="tm-next" aria-label="next"' + (d >= today() ? ' disabled' : '') + '>' + ic('right') + '</button></div>' +
+    (d !== today() ? '<button class="btn sec sm" id="tm-today">' + esc(t('today_btn')) + '</button>' : '') + '</div><div id="tm-body">' + skel() + '</div>';
+  const go = v => { S.teamDate = v; renderTeam(); };
+  $('#tm-back').onclick = () => { S.page = 'home'; render(); };
+  $('#tm-prev').onclick = () => { const x = pd(d); x.setDate(x.getDate() - 1); go(ymd(x)); };
+  $('#tm-next').onclick = () => { const x = pd(d); x.setDate(x.getDate() + 1); go(ymd(x)); };
+  $('#tm-date').onchange = e => e.target.value && go(e.target.value);
+  if ($('#tm-today')) $('#tm-today').onclick = () => go(today());
+  try {
+    const r = await call('teamAttendance', { date: d });
+    if (S.page !== 'team') return;
+    const s2 = r.summary;
+    const sum = '<section class="card"><div class="tm-sum">' + [['t_present', s2.present], ['t_norec', s2.noRecord], ['t_noout', s2.noOut], ['t_leave', s2.leave], ['t_off', s2.off]]
+      .map(x => '<div><span>' + esc(t(x[0])) + '</span><b>' + num(x[1]) + '</b></div>').join('') + '</div></section>';
+    const row = x => {
+      let times;
+      const badge = x.status !== 'PRESENT' ? attBadge(x.status) : x.noIn ? '<span class="badge warn">' + esc(t('no_in_yet')) + '</span>' : x.in && !x.out ? '<span class="badge mut">' + esc(t('t_noout')) + '</span>' : '';
+      if (x.in || x.out) times = '<div class="tm-times"><span class="in">' + ic('clock') + esc(x.in || '—') + '</span><span class="out">' + ic('logout') + esc(x.out ? x.out + (x.outNext ? ' (+1)' : '') : '—') + '</span>' + badge + '</div>';
+      else times = '<div class="tm-times"><span class="mut">' + esc(x.status === 'LEAVE' ? leaveName(x.leave) : x.status === 'OFF' || x.status === 'HOLIDAY' ? t('s_' + x.status) : t('no_att_yet')) + '</span>' + (x.status === 'LEAVE' ? '' : badge) + '</div>';
+      return '<button class="tm-row" data-tlog="' + esc(x.empId) + '">' + ava(x.empId, x.name, x.avatarVer, 'av') +
+        '<span style="flex:1;min-width:0"><span class="nm">' + esc(x.name) + '</span><span class="sub2">' + esc(x.empId + (x.position ? ' | ' + x.position : '')) + '</span>' + times + '</span>' +
+        '<span class="chev">' + ic('right') + '</span></button>';
+    };
+    $('#tm-body').innerHTML = r.rows.length ? sum + '<section class="card mt16" style="padding:6px 16px">' + r.rows.map(row).join('') + '</section>'
+      : '<section class="card">' + emptyBox('users', t('team_empty')) + '</section>';
+    $$('[data-tlog]').forEach(bt => bt.onclick = () => openDayLog(r.date, bt.dataset.tlog));
+  } catch (e) { $('#tm-body').innerHTML = '<section class="card">' + emptyBox('info', errMsg(e)) + '</section>'; }
+}
 function renderHome() {
   const b = S.boot, td = b.today, sh = td.shift || {};
   const first = b.me.name.split(' ')[0];
@@ -1091,7 +1371,8 @@ function renderHome() {
   if (td.leave) note = t('on_leave_today');
   else if (td.open && !td.in) note = t('open_shift2', fDate(td.open.date, true), td.open.time);
   else if (sh.off && !td.in) note = t('off_can_clock');
-  const canIn = true, canOut = !!td.in || !!td.open;
+  const canIn = true, canOut = true;
+  if (!note && td.out && !td.in && !td.open) note = t('no_in_today');
   if (!note && td.in) note = t('multi_hint');
   const clock = '<section class="card clock-card" aria-label="' + esc(t('today_schedule')) + '">' +
     '<div class="row between"><span class="small b">' + esc(fDate(td.date, true)) + '</span><span class="small">' + esc(b.company || '') + '</span></div>' +
@@ -1102,8 +1383,8 @@ function renderHome() {
     '<div class="clock-actions"><button class="btn on-accent" id="btn-in"' + (canIn ? '' : ' disabled') + '>' + ic('clock') + esc(t('clock_in')) + '</button><button class="btn on-accent-ghost" id="btn-out"' + (canOut ? '' : ' disabled') + '>' + ic('logout') + esc(t('clock_out')) + '</button></div>' +
     '<div class="policy"><span>' + ic('camera') + esc(pol.selfie === 'REQUIRED' ? t('pol_selfie_req') : t('pol_selfie_opt')) + '</span><span>' + ic('pin') + esc(locLabel) + '</span></div></section>';
   const stats = '<div class="grid g3 stats">' +
-    '<div class="card stat"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + (b.period ? ' · ' + esc(fRange(b.period.start, b.period.end)) : '') + '</div></div>' +
-    '<div class="card stat"><div class="lbl">' + esc(t('stat_leave_left')) + '</div><div class="num">' + (annual ? num(annual.remaining) : '—') + '</div><div class="hint">' + esc(annual ? leaveName(annual.code) : t('no_quota')) + '</div></div>' +
+    '<button class="card stat" data-hist="att" style="text-align:left;cursor:pointer;color:inherit;font:inherit"><div class="lbl">' + esc(t('stat_present')) + '</div><div class="num">' + num(b.stats.present) + '</div><div class="hint">' + esc(t('of_workdays', b.stats.workdays)) + (b.period ? ' · ' + esc(fRange(b.period.start, b.period.end)) : '') + '</div></button>' +
+    '<button class="card stat" data-hist="bal" style="text-align:left;cursor:pointer;color:inherit;font:inherit"><div class="lbl">' + esc(t('stat_leave_left')) + '</div><div class="num">' + (annual ? num(annual.remaining) : '—') + '</div><div class="hint">' + esc(annual ? leaveName(annual.code) : t('no_quota')) + '</div></button>' +
     '<button class="card stat" data-go="inbox" style="text-align:left;cursor:pointer;color:inherit"><div class="lbl">' + esc(t('stat_pending')) + '</div><div class="num">' + num(b.pendingMine) + '</div><div class="hint">' + esc(t('nav_inbox')) + '</div></button></div>';
   const qa = '<section class="card"><h3>' + esc(t('quick_actions')) + '</h3><div class="qa">' +
     ['TIME_OFF', 'ATTENDANCE', 'SHIFT', 'OVERTIME'].map(k => '<button data-new="' + k + '"><span class="qi">' + ic(TYPE_IC[k]) + '</span>' + esc(t('type_' + k)) + '</button>').join('') + '</div></section>';
@@ -1111,10 +1392,11 @@ function renderHome() {
   const recent = '<section class="card"><h3>' + esc(t('recent_requests')) + '<button class="btn sm ghost" data-go="inbox">' + esc(t('see_all')) + ic('right') + '</button></h3>' +
     (b.recent.length ? '<div class="list">' + b.recent.map(q => reqItem(q)).join('') + '</div>' : emptyBox('inbox', t('no_requests'))) + '</section>';
   $('#page').innerHTML = pageHead(greet() + ', ' + first, t('home_sub'), '<span class="chip hl">' + ic('cal') + esc(fDate(td.date)) + '</span>') +
-    '<div class="home-grid"><div class="stack">' + clock + appr + '</div><div class="stack">' + stats + qa + recent + '</div></div>';
+    '<div class="home-grid"><div class="stack">' + clock + (td.out && !td.in && !td.open ? '<div class="notice warn" style="align-items:center">' + ic('info') + '<div style="flex:1" class="b">' + esc(t('no_in_today')) + '</div><button class="btn sm primary" data-new="ATTENDANCE">' + esc(t('fix_now')) + '</button></div>' : '') + appr + teamCard() + '</div><div class="stack">' + stats + qa + recent + '</div></div>';
   $('#btn-in').onclick = () => openClock('IN');
   $('#btn-out').onclick = () => openClock('OUT');
   const ga = $('#go-appr'); if (ga) ga.onclick = () => { S.inboxTab = 'approval'; go('inbox'); };
+  $$('[data-hist]').forEach(x => x.onclick = () => { S.histTab = x.dataset.hist; go('history'); });
   tickClock();
 }
 function tickClock() {
@@ -1139,7 +1421,8 @@ function openClock(type) {
     const im = $('#cam-shot', root); if (im) im.src = st.photo;
   };
   const stopStream = () => { if (st.stream) { st.stream.getTracks().forEach(tr => tr.stop()); st.stream = null; } };
-  const body = () => '<div id="loc-box"></div>' +
+  const noInWarn = type === 'OUT' && !b.today.in && !b.today.open;
+  const body = () => (noInWarn ? '<div class="notice warn" style="margin-bottom:12px">' + ic('info') + '<div>' + esc(t('out_no_in_warn')) + '</div></div>' : '') + '<div id="loc-box"></div>' +
     '<div class="field"><span class="flabel">' + esc(pol.selfie === 'REQUIRED' ? t('selfie') : t('selfie_optional')) + (pol.selfie === 'REQUIRED' ? ' <span class="req">*</span>' : '') + '</span>' +
     '<div id="cam-wrap"></div><span class="help" id="cam-help"></span></div>' +
     '<div class="field"><label for="clk-note">' + esc(t('notes_opt')) + '</label><input class="inp" id="clk-note" maxlength="200"></div>';
@@ -1252,7 +1535,7 @@ function openClock(type) {
     redraw();
     try {
       const r = await call('clock', { type, lat: st.geo ? st.geo.lat : null, lng: st.geo ? st.geo.lng : null, acc: st.geo ? st.geo.acc : null, photo: st.photo, photoSource: st.source, notes: $('#clk-note', root).value });
-      m.close(); toast(t(type === 'IN' ? 'clock_ok_in' : 'clock_ok_out', r.time), 'ok');
+      m.close(); toast(r.noIn ? t('out_no_in_done', r.time) : t(type === 'IN' ? 'clock_ok_in' : 'clock_ok_out', r.time), r.noIn ? '' : 'ok');
       await loadBoot(); render();
     } catch (e) { busy(btn, false); toast(errMsg(e), 'bad'); }
   }
@@ -1287,6 +1570,7 @@ function openRequestForm(type) {
     body = '<div class="field"><label for="rf-start">' + esc(t('date')) + ' <span class="req">*</span></label><input class="inp" type="date" id="rf-start" value="' + td + '"></div>' +
       '<div class="field"><label for="rf-sub">' + esc(t('new_shift')) + ' <span class="req">*</span></label><select class="inp" id="rf-sub"><option value="">' + esc(t('choose')) + '</option>' +
       b.shifts.map(s => '<option value="' + esc(s.code) + '">' + esc(s.name + (s.start ? ' (' + s.start + '–' + s.end + ')' : '')) + '</option>').join('') + '</select></div>' +
+      '<div id="rf-cur" class="cur-shift" aria-live="polite"></div>' +
       '<div class="field"><label for="rf-reason">' + esc(t('reason')) + '</label><textarea class="inp" id="rf-reason" maxlength="300" placeholder="' + esc(t('reason_ph')) + '"></textarea></div>';
   } else {
     body = '<div class="field"><label for="rf-start">' + esc(t('date')) + ' <span class="req">*</span></label><input class="inp" type="date" id="rf-start" value="' + td + '"></div>' +
@@ -1301,6 +1585,26 @@ function openRequestForm(type) {
       const att = $('#att', el);
       const bindAtt = () => { const a = $('#att', el); if (a) a.onchange = () => { $('#att-name', el).textContent = a.files[0] ? a.files[0].name : t('attach_pick'); }; };
       bindAtt();
+      if (type === 'SHIFT') {
+        const start = $('#rf-start', el), sub = $('#rf-sub', el), box = $('#rf-cur', el);
+        let cur = null;
+        const paint = () => {
+          if (!cur) { box.innerHTML = '<span class="muted">…</span>'; return; }
+          const lbl = cur.leave ? leaveName(cur.leave) : cur.holiday ? (cur.name || t('s_HOLIDAY')) : cur.off ? t('day_off') : cur.none ? t('no_schedule') : (cur.name || cur.code) + (cur.start ? ' · ' + cur.start + '–' + cur.end : '');
+          const same = sub.value && cur.code && sub.value.toUpperCase() === String(cur.code).toUpperCase();
+          box.className = 'cur-shift' + (same || cur.leave ? ' warn' : '');
+          box.innerHTML = '<div class="small muted b">' + esc(t('shift_on_date')) + ' · ' + esc(fDate(cur.date, true)) + '</div><b>' + esc(lbl) + '</b>' +
+            (cur.leave ? '<div class="small mt8">' + esc(t('shift_on_leave')) + '</div>' : '') + (same ? '<div class="small mt8">' + esc(t('shift_same')) + '</div>' : '');
+          [...sub.options].forEach(o => { o.disabled = !!(o.value && cur.code && o.value.toUpperCase() === String(cur.code).toUpperCase()); });
+          const go = $('#rf-go', el); if (go) go.disabled = !!same;
+        };
+        const load = async () => {
+          cur = null; paint();
+          const d = start.value; if (!d) { box.innerHTML = ''; return; }
+          try { const r = await call('myShiftOn', { date: d }); if (start.value === d) { cur = r; paint(); } } catch (e) { box.innerHTML = ''; }
+        };
+        start.onchange = load; sub.onchange = paint; load();
+      }
       if (type === 'TIME_OFF') {
         const sub = $('#rf-sub', el), start = $('#rf-start', el), end = $('#rf-end', el);
         sub.onchange = () => {
@@ -1485,30 +1789,90 @@ async function openDayLog(date, empId) {
 async function renderHistory() {
   const curKey = (S.boot.period && S.boot.period.key) || today().slice(0, 7);
   if (!S.histMonth) S.histMonth = curKey;
-  const tabs = '<div class="tabs" role="tablist"><button data-ht="att" class="' + (S.histTab === 'att' ? 'on' : '') + '">' + esc(t('tab_att')) + '</button><button data-ht="bal" class="' + (S.histTab === 'bal' ? 'on' : '') + '">' + esc(t('tab_balance')) + '</button></div>';
-  const monthNav = S.histTab === 'att' ? '<div class="row"><button class="icon-btn" id="hm-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(periodLabel(S.histMonth)) + '</span><button class="icon-btn" id="hm-next" aria-label="next"' + (S.histMonth >= curKey ? ' disabled style="opacity:.4"' : '') + '>' + ic('right') + '</button></div>' : '';
-  $('#page').innerHTML = pageHead(t('history_title'), t('history_sub'), monthNav) + tabs + '<div id="hist-body"><section class="card">' + skel(5) + '</section></div>';
+  if (!['att', 'bal', 'ot'].includes(S.histTab)) S.histTab = 'att';
+  const tabs = '<div class="tabs" role="tablist">' + [['att', 'tab_att'], ['bal', 'tab_timeoff'], ['ot', 'tab_ot']].map(x => '<button data-ht="' + x[0] + '" class="' + (S.histTab === x[0] ? 'on' : '') + '">' + esc(t(x[1])) + '</button>').join('') + '</div>';
+  $('#page').innerHTML = pageHead(t('history_title'), t('history_sub')) + tabs + '<div id="hist-body"><section class="card">' + skel(5) + '</section></div>';
   $$('[data-ht]').forEach(x => x.onclick = () => { S.histTab = x.dataset.ht; saveView(); renderHistory(); });
-  const shiftM = n => { const d = pd(S.histMonth + '-01'); d.setMonth(d.getMonth() + n); S.histMonth = ymd(d).slice(0, 7); renderHistory(); };
-  if ($('#hm-prev')) { $('#hm-prev').onclick = () => shiftM(-1); $('#hm-next').onclick = () => { if (S.histMonth < curKey) shiftM(1); }; }
   const box = $('#hist-body');
+  const perNav = () => {
+    const r = periodRange(S.histMonth);
+    return '<div class="per-nav"><button class="icon-btn" id="hm-prev" aria-label="prev">' + ic('left') + '</button><div class="per-mid"><div class="b">' + esc(fMonth(S.histMonth)) + '</div><div class="small muted">' + esc(fRange(r.start, r.end)) + '</div></div>' +
+      '<button class="icon-btn" id="hm-next" aria-label="next"' + (S.histMonth >= curKey ? ' disabled style="opacity:.35"' : '') + '>' + ic('right') + '</button></div>';
+  };
+  const bindNav = () => {
+    const shiftM = n => { const d = pd(S.histMonth + '-01'); d.setMonth(d.getMonth() + n); S.histMonth = ymd(d).slice(0, 7); saveView(); renderHistory(); };
+    $('#hm-prev').onclick = () => shiftM(-1);
+    $('#hm-next').onclick = () => { if (S.histMonth < curKey) shiftM(1); };
+  };
   try {
     if (S.histTab === 'att') {
       const r = await call('myAttendance', { month: S.histMonth });
-      const rows = r.rows.filter(x => x.date <= today()).reverse();
-      const c = { PRESENT: 0, LEAVE: 0, ABSENT: 0 };
-      rows.forEach(x => { if (c[x.status] !== undefined) c[x.status]++; });
-      box.innerHTML = '<div class="grid g3 stats" style="margin-bottom:14px">' +
-        '<div class="card stat hl"><div class="lbl">' + esc(t('sum_present')) + '</div><div class="num">' + c.PRESENT + '</div></div>' +
-        '<div class="card stat"><div class="lbl">' + esc(t('sum_leave')) + '</div><div class="num">' + c.LEAVE + '</div></div>' +
-        '<div class="card stat"><div class="lbl">' + esc(t('sum_absent')) + '</div><div class="num">' + c.ABSENT + '</div></div></div>' +
-        '<section class="card">' + (rows.length ? '<table class="t resp"><thead><tr><th>' + esc(t('date')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('status')) + '</th><th>' + esc(t('taps')) + '</th></tr></thead><tbody>' +
-          rows.map(x => '<tr><td class="main" data-label="' + esc(t('date')) + '">' + esc(fDate(x.date, true)) + '</td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + (x.shiftStart ? ' <span class="sub2">' + esc(x.shiftStart + '–' + x.shiftEnd) + '</span>' : '') + '</td>' +
-            '<td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + (x.inSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + (x.outSrc === 'REQUEST' ? ' <span class="badge mut">' + esc(t('corrected')) + '</span>' : '') + '</td>' +
-            '<td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '')) + '</span>' : '') + '</td>' +
-            '<td data-label="' + esc(t('taps')) + '">' + (x.in || x.out ? '<button class="tap-btn" data-log="' + esc(x.date) + '" aria-label="' + esc(t('view_log')) + '">' + esc(t('taps_n', x.taps || 1)) + ' ›</button>' : '') + '</td></tr>').join('') + '</tbody></table>' : emptyBox('cal', t('no_data'))) + '</section>';
+      const td = today();
+      const rows = r.rows;   // dari tanggal setelah cut-off s/d tanggal cut-off (urut naik, seperti Talenta)
+      const past = rows.filter(x => x.date <= td);
+      const c = { present: 0, absent: 0, noIn: 0, noOut: 0, leave: 0 };
+      past.forEach(x => {
+        if (x.status === 'PRESENT') { c.present++; if (!x.in && x.out) c.noIn++; if (x.in && !x.out && x.date < td) c.noOut++; }
+        if (x.status === 'ABSENT') c.absent++;
+        if (x.status === 'LEAVE') c.leave += x.leaveHalf ? 0.5 : 1;
+      });
+      const sum = [['sum_present', c.present], ['sum_absent', c.absent], ['no_in_yet', c.noIn], ['t_noout', c.noOut], ['sum_leave', c.leave]];
+      box.innerHTML = '<section class="card">' + perNav() + '<div class="att-sum">' + sum.map(x => '<div><span>' + esc(t(x[0])) + '</span><b' + (x[1] && x[0] !== 'sum_present' && x[0] !== 'sum_leave' ? ' class="warn"' : '') + '>' + num(x[1]) + '</b></div>').join('') + '</div></section>' +
+        '<section class="card mt16 att-list">' + (rows.length ? rows.map(x => {
+          const off = x.status === 'OFF' || x.status === 'HOLIDAY';
+          const sub = x.status === 'LEAVE' ? leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '') : off ? (x.status === 'HOLIDAY' ? (x.shiftName || t('s_HOLIDAY')) : t('s_OFF')) : x.status === 'NONE' || x.status === 'ARCHIVED' ? t('s_' + x.status) : (x.shiftName || x.shiftCode || '—') + (x.shiftStart ? ' · ' + x.shiftStart + '–' + x.shiftEnd : '');
+          const has = x.in || x.out;
+          const tag = x.date === td ? ' <span class="pill-today">' + esc(t('today_btn')) + '</span>' : '';
+          const flag = x.status === 'ABSENT' ? '<span class="badge bad">' + esc(t('s_ABSENT')) + '</span>' : (!x.in && x.out) ? '<span class="badge warn">' + esc(t('no_in_yet')) + '</span>' : '';
+          return '<button class="al-row' + (off ? ' off' : '') + (x.date > td ? ' fut' : '') + '"' + (has ? ' data-log="' + esc(x.date) + '"' : ' disabled') + '>' +
+            '<span class="al-d"><span class="dt">' + esc(fDate(x.date, true).replace(/ \d{4}$/, '')) + tag + '</span><span class="sb">' + esc(sub) + '</span>' + (flag ? '<span>' + flag + '</span>' : '') + '</span>' +
+            '<span class="al-t">' + esc(x.in || '-') + (x.inSrc === 'REQUEST' ? '<i title="' + esc(t('corrected')) + '">*</i>' : '') + '</span>' +
+            '<span class="al-t">' + esc(x.out || '-') + (x.outNext ? '<i>+1</i>' : '') + (x.outSrc === 'REQUEST' ? '<i title="' + esc(t('corrected')) + '">*</i>' : '') + '</span>' +
+            '<span class="chev">' + (has ? ic('right') : '') + '</span></button>';
+        }).join('') : emptyBox('cal', t('no_data'))) + '</section>';
+      bindNav();
       $$('[data-log]', box).forEach(b => b.onclick = () => openDayLog(b.dataset.log));
+    } else if (S.histTab === 'ot') {
+      const r = await call('myOvertime', { month: S.histMonth });
+      box.innerHTML = '<section class="card">' + perNav() + '<div class="att-sum"><div><span>' + esc(t('ot_approved')) + '</span><b>' + num(r.approvedHours) + ' ' + esc(t('hours_short')) + '</b></div><div><span>' + esc(t('ot_pending')) + '</span><b>' + num(r.pendingHours) + ' ' + esc(t('hours_short')) + '</b></div><div><span>' + esc(t('ot_count')) + '</span><b>' + r.items.length + '</b></div></div></section>' +
+        '<section class="card mt16">' + (r.items.length ? '<div class="list">' + r.items.map(q => '<button class="item" data-req="' + esc(q.id) + '"><span class="ic">' + ic('timer') + '</span><span class="tx"><span class="t1">' + esc(fDate(q.start, true)) + '</span><span class="t2">' + esc((q.timeStart || '') + '–' + (q.timeEnd || '') + ' · ' + num(q.hours) + ' ' + t('hours_short') + (q.reason ? ' · ' + q.reason : '')) + '</span></span>' + badge(q.status) + '</button>').join('') + '</div>' : emptyBox('timer', t('ot_empty'))) +
+        '<div class="mt12"><button class="btn sec sm" data-new="OVERTIME">' + ic('plus') + esc(t('ot_new')) + '</button></div></section>';
+      bindNav();
     } else {
+      const y = S.leaveYear || Number(today().slice(0, 4));
+      const r = await call('myLeaveHistory', { year: y });
+      const soonDays = 60, td = today();
+      const exp = x => {
+        const lim = ymd(new Date(pd(td).getTime() + soonDays * 864e5));
+        if (x.carryLeft > 0 && x.carryUntil && x.carryUntil >= td && x.carryUntil <= lim) return { d: x.carryLeft, at: x.carryUntil };
+        const own = Math.max(0, x.ownRemaining);
+        if (own > 0 && x.validUntil && x.validUntil >= td && x.validUntil <= lim) return { d: Math.min(own, x.remaining), at: x.validUntil };
+        return null;
+      };
+      const isCur = y === Number(td.slice(0, 4));
+      const balCards = r.balances.map(x => {
+        const e = isCur ? exp(x) : null;
+        return '<div class="bal-mini"><div class="b">' + esc(S.lang === 'id' ? x.nameId : x.nameEn) + '</div>' +
+          '<div class="kv2"><span>' + esc(t('bal_available')) + '</span><b>' + num(x.remaining) + ' ' + esc(t('days_short')) + '</b></div>' +
+          (e ? '<div class="kv2"><span>' + esc(t('bal_expiring')) + '</span><b>' + num(e.d) + ' ' + esc(t('days_short')) + '</b></div><div class="notice warn" style="margin:8px 0 0;padding:8px 12px">' + ic('info') + '<div class="small b">' + esc(t('bal_expiring_note', num(e.d), fDate(e.at))) + '</div></div>' : '') +
+          '<div class="kv2 small muted"><span>' + esc(t('used')) + ' ' + num(x.used) + ' · ' + esc(t('pending')) + ' ' + num(x.pending) + '</span><span>' + esc(fRange(x.cycleStart, x.cycleEnd)) + '</span></div></div>';
+      }).join('');
+      box.innerHTML = '<section class="card bal-card"><h3>' + esc(t('my_balance')) + '<button class="btn sm ghost" id="bal-more">' + esc(t('bal_detail')) + ic('right') + '</button></h3>' + (balCards || '<p class="muted">' + esc(t('no_balance_types')) + '</p>') + '</section>' +
+        '<section class="card mt16"><div class="row between wrap" style="gap:10px;margin-bottom:8px"><h3 style="margin:0">' + esc(t('leave_hist')) + '</h3><select class="inp" id="ly" style="width:auto">' + r.years.map(v => '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>' +
+        (r.items.length ? '<div class="list">' + r.items.map(q => '<button class="item lh" data-req="' + esc(q.id) + '"><span class="tx"><span class="t1">' + esc(leaveName(q.subType)) + '</span><span class="t2">' + esc(fRange(q.start, q.end) + ' (' + (q.half ? t('half_tag_' + q.half) : dLbl(q.days)) + ')') + '</span>' + (q.reason ? '<span class="t2">' + esc(t('reason')) + ': ' + esc(q.reason) + '</span>' : '') + '</span>' + badge(q.status) + '</button>').join('') + '</div>' : emptyBox('cal', t('leave_hist_empty', y))) +
+        '<div class="mt12"><button class="btn sec sm" data-new="TIME_OFF">' + ic('plus') + esc(t('type_TIME_OFF')) + '</button></div></section>';
+      $('#ly').onchange = e => { S.leaveYear = Number(e.target.value); renderHistory(); };
+      $('#bal-more').onclick = () => openBalanceDetail();
+    }
+  } catch (e) { box.innerHTML = '<section class="card">' + emptyBox('info', errMsg(e)) + '</section>'; }
+}
+
+/** Detail saldo (rincian kuota, sisa lalu, pembaruan) per periode cuti. */
+async function openBalanceDetail() {
+  const m = openModal({ title: t('bal_detail'), body: '<div id="bd-body">' + skel(3) + '</div>', foot: '<button class="btn primary" data-close>' + esc(t('close')) + '</button>' });
+  const draw = async () => {
+    const el = $('#bd-body', m.el); if (!el) return;
+    try {
       const r = await call('myBalances', S.balDate ? { date: S.balDate } : {});
       const bl = x => {
         const total = Math.max(1, x.entitlement + x.adjustment + x.carry - x.carryExpired), pct = Math.max(0, Math.min(100, (x.used + x.pending) / total * 100));
@@ -1518,25 +1882,20 @@ async function renderHistory() {
         if (x.carryExpired > 0) notes.push(t('carry_gone', num(x.carryExpired), fDate(x.carryUntil)));
         if (x.entitlement + x.adjustment > 0 || x.carryLeft > 0) notes.push(t('valid_until', fDate(x.validUntil)));
         if (x.next && r.isCurrent) notes.push(x.next.first ? t('next_first', fDate(x.next.date), num(x.next.days)) : x.next.monthly && !x.next.renewal ? t('next_month', fDate(x.next.date), num(x.next.days)) : t('next_renew', fDate(x.next.date), num(x.next.days)));
-        return '<section class="card"><div class="row between"><div class="b">' + esc(S.lang === 'id' ? x.nameId : x.nameEn) + '</div>' + (x.halfDay ? '<span class="badge mut">½</span>' : '') + '</div>' +
-          '<div class="row" style="align-items:baseline;gap:6px;margin:10px 0 8px"><span style="font-size:34px;font-weight:800">' + num(x.remaining) + '</span><span class="muted b">' + esc(t('days')) + ' ' + esc(t('remaining').toLowerCase()) + '</span></div>' +
-          '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="mt12 small bal4" style="display:grid;grid-template-columns:repeat(' + cells.length + ',minmax(0,1fr));gap:6px">' + cells.map(k => '<div><div class="muted b">' + esc(t(k[0])) + '</div><div class="b" style="font-size:15px">' + num(k[1]) + '</div></div>').join('') + '</div>' +
-          (x.entitlement === 0 && x.next && x.next.first ? '<p class="help mt12" style="margin-bottom:0"><b>' + esc(t('no_quota_yet')) + '.</b></p>' : '') +
-          (notes.length ? '<ul class="bal-notes">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') + '</section>';
+        return '<div class="bal-mini"><div class="row between"><div class="b">' + esc(S.lang === 'id' ? x.nameId : x.nameEn) + '</div><span class="b">' + num(x.remaining) + ' ' + esc(t('days_short')) + '</span></div>' +
+          '<div class="bar mt8"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="mt12 small" style="display:grid;grid-template-columns:repeat(' + Math.min(cells.length, 3) + ',minmax(0,1fr));gap:8px">' + cells.map(k => '<div><div class="muted b">' + esc(t(k[0])) + '</div><div class="b" style="font-size:15px">' + num(k[1]) + '</div></div>').join('') + '</div>' +
+          (notes.length ? '<ul class="bal-notes">' + notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') + '</div>';
       };
-      const nav = '<div class="row between wrap" style="margin-bottom:12px"><div class="row"><button class="icon-btn" id="bp-prev" aria-label="prev">' + ic('left') + '</button><span class="chip hl">' + esc(fRange(r.cycle.start, r.cycle.end)) + '</span><button class="icon-btn" id="bp-next" aria-label="next">' + ic('right') + '</button></div>' +
-        (r.isCurrent ? '<span class="badge info">' + esc(t('cur_period')) + '</span>' : '<button class="btn sec sm" id="bp-now">' + esc(t('cur_period')) + '</button>') + '</div>';
-      box.innerHTML = nav + (r.balances.length ? '<div class="grid g2">' + r.balances.map(bl).join('') + '</div>' : '<section class="card">' + emptyBox('cal', t('no_balance_types')) + '</section>') +
-        '<section class="card mt16"><h3>' + esc(t('usage_list')) + '</h3>' + (r.usage.length ? '<div class="list">' + r.usage.map(u => '<button class="item" data-req="' + esc(u.id) + '"><span class="ic">' + ic('calOff') + '</span><span class="tx"><span class="t1">' + esc(leaveName(u.code)) + '</span><span class="t2">' + esc(fRange(u.start, u.end)) + '</span></span><span class="badge info">' + esc(u.half ? t('half_tag_' + u.half) : dLbl(u.days)) + '</span></button>').join('') + '</div>' : emptyBox('cal', t('no_data'))) + '</section>';
-      $('#bp-prev').onclick = () => { S.balDate = r.prev; renderHistory(); };
-      $('#bp-next').onclick = () => { S.balDate = r.next; renderHistory(); };
-      if ($('#bp-now')) $('#bp-now').onclick = () => { S.balDate = ''; renderHistory(); };
-    }
-  } catch (e) { box.innerHTML = '<section class="card">' + emptyBox('info', errMsg(e)) + '</section>'; }
+      el.innerHTML = '<div class="per-nav" style="margin-bottom:10px"><button class="icon-btn" id="bp-prev" aria-label="prev">' + ic('left') + '</button><div class="per-mid"><div class="b">' + esc(fRange(r.cycle.start, r.cycle.end)) + '</div><div class="small muted">' + esc(r.isCurrent ? t('cur_period') : '') + '</div></div><button class="icon-btn" id="bp-next" aria-label="next">' + ic('right') + '</button></div>' +
+        (r.balances.length ? r.balances.map(bl).join('') : emptyBox('cal', t('no_balance_types')));
+      $('#bp-prev', el).onclick = () => { S.balDate = r.prev; draw(); };
+      $('#bp-next', el).onclick = () => { S.balDate = r.next; draw(); };
+    } catch (e) { el.innerHTML = emptyBox('info', errMsg(e)); }
+  };
+  draw();
 }
 
-/* ======================= ACCOUNT ======================= */
 /* ---------- Install (PWA) ---------- */
 let INSTALL_EVT = null;
 window.addEventListener('beforeinstallprompt', e => { INSTALL_EVT = e; if (S.boot && S.page === 'account') renderAccount(); });
@@ -1592,17 +1951,20 @@ function openInstallGuide() {
 function renderAccount() {
   const me = S.boot.me, dark = document.documentElement.dataset.theme === 'dark';
   $('#page').innerHTML = pageHead(t('account_title'), '') +
-    '<div class="grid g2" style="align-items:start"><section class="card"><div class="row" style="gap:14px"><span class="avatar lg">' + esc(initials(me.name)) + '</span><div style="min-width:0"><div class="b" style="font-size:18px">' + esc(me.name) + '</div><div class="muted b small">' + esc([me.position, me.department].filter(Boolean).join(' · ')) + '</div></div></div>' +
+    '<div class="grid g2" style="align-items:start"><section class="card"><div class="row" style="gap:14px"><span class="ava-wrap">' + ava(me.id, me.name, me.avatarVer, 'avatar lg') + '<button class="ava-edit" id="ac-photo" aria-label="' + esc(t('photo_change')) + '">' + ic('camera') + '</button></span><div style="min-width:0"><div class="b" style="font-size:18px">' + esc(me.name) + '</div><div class="muted b small">' + esc([me.position, me.department].filter(Boolean).join(' · ')) + '</div></div></div>' +
     '<dl class="kv mt16"><dt>' + esc(t('employee_id')) + '</dt><dd>' + esc(me.id) + '</dd><dt>' + esc(t('email')) + '</dt><dd>' + esc(me.email) + '</dd><dt>' + esc(t('join_date')) + '</dt><dd>' + esc(fDate(me.joinDate)) + '</dd><dt>' + esc(t('role')) + '</dt><dd>' + esc(t('role_' + me.role)) + '</dd></dl></section>' +
     '<div class="stack">' + (me.role === 'ADMIN' ? '<button class="card item" data-go="admin" style="padding:16px"><span class="ic" style="background:var(--accent);color:#fff">' + ic('shield') + '</span><span class="tx"><span class="t1">' + esc(t('admin_panel')) + '</span><span class="t2">' + esc(t('admin_panel_sub')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' : '') +
     installCard() +
     '<section class="card" style="padding:6px 16px"><div class="list">' +
+    '<button class="item" data-hist2="att"><span class="ic">' + ic('history') + '</span><span class="tx"><span class="t1">' + esc(t('nav_history_link')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' +
     '<button class="item" id="ac-pin"><span class="ic">' + ic('key') + '</span><span class="tx"><span class="t1">' + esc(t('change_pin')) + '</span></span><span class="chev">' + ic('right') + '</span></button>' +
     '<div class="item" style="cursor:default"><span class="ic">' + ic('globe') + '</span><span class="tx"><span class="t1">' + esc(t('language')) + '</span></span><div class="seg"><button data-lang="en" class="' + (S.lang === 'en' ? 'on' : '') + '">EN</button><button data-lang="id" class="' + (S.lang === 'id' ? 'on' : '') + '">ID</button></div></div>' +
     '<div class="item" style="cursor:default"><span class="ic">' + ic('sun') + '</span><span class="tx"><span class="t1">' + esc(t('dark_mode')) + '</span></span><label class="toggle"><input type="checkbox" id="ac-dark" ' + (dark ? 'checked' : '') + ' aria-label="' + esc(t('dark_mode')) + '"><span></span></label></div>' +
     '<button class="item" id="ac-out" style="color:var(--danger)"><span class="ic" style="background:var(--danger-soft);color:var(--danger)">' + ic('logout') + '</span><span class="tx"><span class="t1">' + esc(t('logout')) + '</span></span></button>' +
     '</div></section><div class="small muted" style="text-align:center">Teng-GO v' + esc(S.boot.app.version) + ' · ' + esc(t('tagline_full')) + '</div><div class="by-hlh" style="margin-top:0">by <svg class=\"hlh\" viewBox=\"509 583 860 765\" aria-hidden=\"true\"><circle cx=\"657\" cy=\"731\" r=\"148\"/><line x1=\"945\" y1=\"1205\" x2=\"1225\" y2=\"730\" stroke-width=\"296\" stroke-linecap=\"round\"/></svg><b>HR Lab Hub</b></div></div></div>';
   $('#ac-pin').onclick = () => openChangePin(false);
+  $$('[data-hist2]').forEach(x => x.onclick = () => { S.histTab = 'att'; go('history'); });
+  $('#ac-photo').onclick = () => openAvatarEditor(me.id, me.name, me.avatarVer, () => { loadBoot().then(renderAccount); });
   bindInstall();
   $('#ac-dark').onchange = e => { setTheme(e.target.checked ? 'dark' : 'light'); };
   $('#ac-out').onclick = async () => { try { await call('logout'); } catch (e) { } forceLogout(); toast(t('logged_out')); };
@@ -1645,10 +2007,14 @@ async function adminToday() {
     const s = r.summary;
     AB().innerHTML = '<div class="row between wrap" style="margin-bottom:14px"><input class="inp" type="date" id="at-date" value="' + r.date + '" style="width:auto"><button class="btn sec sm" id="at-ref">' + ic('refresh') + esc(t('retry')) + '</button></div>' +
       '<div class="grid g4 stats" style="margin-bottom:14px">' + [['present', s.present, 'hl'], ['not_clocked', s.notYet], ['on_leave', s.leave], ['off', s.off]].map(x => '<div class="card stat ' + (x[2] || '') + '"><div class="lbl">' + esc(t(x[0])) + '</div><div class="num">' + x[1] + '</div><div class="hint">' + esc(t('total')) + ' ' + s.total + '</div></div>').join('') + '</div>' +
-      '<section class="card"><table class="t resp"><thead><tr><th>' + esc(t('name')) + '</th><th>' + esc(t('shift')) + '</th><th>' + esc(t('clocked_in_at')) + '</th><th>' + esc(t('clocked_out_at')) + '</th><th>' + esc(t('location')) + '</th><th>' + esc(t('status')) + '</th><th></th></tr></thead><tbody>' +
-      r.rows.map(x => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(x.name) + '<div class="sub2">' + esc(x.department || '') + '</div></td><td data-label="' + esc(t('shift')) + '">' + esc(x.shiftName || x.shiftCode || '—') + '</td><td data-label="' + esc(t('clocked_in_at')) + '">' + esc(x.in || '—') + '</td><td data-label="' + esc(t('clocked_out_at')) + '">' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + '</td>' +
-        '<td data-label="' + esc(t('location')) + '"><span class="sub2">' + esc(x.inLoc || '—') + '</span></td><td data-label="' + esc(t('status')) + '">' + attBadge(x.status) + (x.leave ? ' <span class="sub2">' + esc(leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '')) + '</span>' : '') + '</td>' +
-        '<td class="act">' + (x.in || x.out ? '<button class="btn sm sec" data-log2="' + esc(x.empId) + '">' + ic('history') + esc(t('taps_n', x.taps || 1)) + '</button>' : '') + '</td></tr>').join('') + '</tbody></table></section>';
+      '<section class="card"><div class="small muted" style="margin:0 2px 4px">' + esc(t('total')) + ' ' + s.total + '</div>' + (r.rows.length ? r.rows.map(x => {
+        const tm = (x.in || x.out) ? '<span class="adm-time">' + esc(x.in || '—') + ' – ' + esc(x.out || '—') + (x.outNext ? ' <span class="badge info">+1</span>' : '') + '</span>' : '';
+        const meta = [x.shiftName || x.shiftCode || '', x.inLoc || ''].filter(Boolean).join(' · ');
+        return '<div class="pp-item adm-row"><button class="pp-main"' + (x.in || x.out ? ' data-log2="' + esc(x.empId) + '"' : ' tabindex="-1" style="cursor:default"') + '>' + ava(x.empId, x.name, x.avatarVer, 'av md') +
+          '<span style="min-width:0"><span class="nm">' + esc(x.name) + '</span><span class="sub2">' + esc([x.position, x.department].filter(Boolean).join(' · ') || '—') + '</span>' +
+          '<span class="adm-meta">' + attBadge(x.status) + (x.noIn ? ' <span class="badge warn">' + esc(t('no_in_tag')) + '</span>' : '') + (x.leave ? ' <span class="sub2 il">' + esc(leaveName(x.leave) + (x.leaveHalf ? ' · ' + t('half_tag_' + x.leaveHalf) : '')) + '</span>' : '') + (meta ? ' <span class="sub2 il">' + esc(meta) + '</span>' : '') + '</span></span></button>' +
+          '<span class="adm-side">' + tm + (x.in || x.out ? '<button class="btn sm sec" data-log2="' + esc(x.empId) + '" aria-label="' + esc(t('view_log')) + '">' + ic('history') + esc(t('taps_n', x.taps || 1)) + '</button>' : '') + '</span></div>';
+      }).join('') : emptyBox('users', t('no_data'))) + '</section>';
     $('#at-date').onchange = e => { S.data.todayDate = e.target.value; adminToday(); };
     $('#at-ref').onclick = adminToday;
     $$('[data-log2]').forEach(b => b.onclick = () => openDayLog(r.date, b.dataset.log2));
@@ -1673,21 +2039,43 @@ async function adminEmps(q) {
     const th = (k, lbl) => '<th><button class="th-sort' + (SK.k === k ? ' on' : '') + '" data-sort="' + k + '">' + esc(t(lbl)) + '<span aria-hidden="true">' + (SK.k === k ? (SK.d > 0 ? '▲' : '▼') : '↕') + '</span></button></th>';
     AB().innerHTML = '<div class="row between wrap" style="margin-bottom:14px"><div style="position:relative;flex:1;min-width:200px;max-width:420px"><input class="inp" id="ae-q" placeholder="' + esc(t('search_ph')) + '" value="' + esc(S.data.empQuery || '') + '"></div><button class="btn primary" id="ae-add">' + ic('plus') + esc(t('add_employee')) + '</button></div>' +
       '<div class="tabs"><button id="ae-all" class="' + (!S.data.noMgr ? 'on' : '') + '">' + esc(t('all')) + ' <span class="count" style="background:rgba(127,127,127,.28);color:inherit">' + S.data.emps.length + '</span></button><button id="ae-nomgr" class="' + (S.data.noMgr ? 'on' : '') + '">' + esc(t('no_manager')) + (noMgrN ? ' <span class="count">' + noMgrN + '</span>' : '') + '</button></div>' +
-      '<div class="row mob-only" style="margin-bottom:10px"><label for="ae-sort" class="small b muted">' + esc(t('sort_by')) + '</label><select class="inp" id="ae-sort" style="width:auto;min-height:36px;padding:6px 10px">' + [['name', 'name'], ['position', 'position'], ['manager', 'manager'], ['pattern', 'pattern'], ['role', 'role'], ['status', 'emp_status']].map(x => opt(x[0] + ':1', t(x[1]) + ' ▲', SK.k + ':' + SK.d) + opt(x[0] + ':-1', t(x[1]) + ' ▼', SK.k + ':' + SK.d)).join('') + '</select></div>' +
-      '<section class="card"><table class="t resp"><thead><tr>' + th('name', 'name') + th('position', 'position') + th('manager', 'manager') + th('pattern', 'pattern') + th('role', 'role') + th('status', 'emp_status') + '<th></th></tr></thead><tbody>' +
-      list.map(e => '<tr><td class="main" data-label="' + esc(t('name')) + '">' + esc(e.name) + (e.profileLock ? ' <span class="badge mut" title="' + esc(t('prof_locked')) + '" aria-label="' + esc(t('prof_locked')) + '">' + ic('padlock') + '</span>' : '') + '<div class="sub2">' + esc(e.id + ' · ' + e.email) + '</div></td><td data-label="' + esc(t('position')) + '">' + esc(e.position || '—') + '<div class="sub2">' + esc(e.department || '') + '</div></td>' +
-        '<td data-label="' + esc(t('manager')) + '">' + (byId[e.managerId] ? esc(byId[e.managerId].name) + (e.managerLock ? ' <span class="badge mut">' + esc(t('locked')) + '</span>' : '') : '<span class="badge warn">' + esc(t('no_manager_b')) + '</span>') + '</td><td data-label="' + esc(t('pattern')) + '">' + esc(e.patternId || '—') + '</td><td data-label="' + esc(t('role')) + '">' + (e.role === 'ADMIN' ? '<span class="badge hl">' + esc(t('role_ADMIN')) + '</span>' : esc(t('role_EMPLOYEE'))) + '</td>' +
-        '<td data-label="' + esc(t('emp_status')) + '"><span class="badge ' + (e.status === 'INACTIVE' ? 'mut' : 'ok') + '">' + esc(t('st_' + e.status)) + '</span>' + (e.hasPin ? '' : ' <span class="badge warn">' + esc(t('no_pin')) + '</span>') + '</td>' +
-        '<td class="act"><button class="btn sm sec" data-edit="' + esc(e.id) + '">' + ic('edit') + esc(t('edit_employee').split(' ')[0]) + '</button></td></tr>').join('') + '</tbody></table>' + (list.length ? '' : emptyBox('users', t('no_data'))) + '</section>';
+      '<div class="row" style="margin-bottom:10px"><label for="ae-sort" class="small b muted">' + esc(t('sort_by')) + '</label><select class="inp" id="ae-sort" style="width:auto;min-height:36px;padding:6px 10px">' + [['name', 'name'], ['position', 'position'], ['manager', 'manager'], ['pattern', 'pattern'], ['role', 'role'], ['status', 'emp_status']].map(x => opt(x[0] + ':1', t(x[1]) + ' ▲', SK.k + ':' + SK.d) + opt(x[0] + ':-1', t(x[1]) + ' ▼', SK.k + ':' + SK.d)).join('') + '</select><span class="small muted" style="margin-left:auto">' + list.length + '</span></div>' +
+      '<section class="card">' + list.map(e => {
+        const mgr = byId[e.managerId] ? '<span class="sub2 il">' + ic('users') + esc(byId[e.managerId].name) + (e.managerLock ? ' ' + ic('padlock') : '') + '</span>' : '<span class="badge warn">' + esc(t('no_manager_b')) + '</span>';
+        const pat = '<span class="sub2 il">' + ic('cal') + esc(e.patternId || '—') + '</span>' + (e.patternNext ? ' <span class="badge info">' + esc(t('pat_next', e.patternNext.patternId, fDate(e.patternNext.from))) + '</span>' : '');
+        return '<div class="pp-item adm-row' + (e.status === 'INACTIVE' ? ' dim' : '') + '"><button class="pp-main" data-edit="' + esc(e.id) + '">' + ava(e.id, e.name, e.avatarVer, 'av md') +
+          '<span style="min-width:0"><span class="nm">' + esc(e.name) + (e.profileLock ? ' <span class="badge mut" title="' + esc(t('prof_locked')) + '" aria-label="' + esc(t('prof_locked')) + '">' + ic('padlock') + '</span>' : '') + (e.role === 'ADMIN' ? ' <span class="badge hl">' + esc(t('role_ADMIN')) + '</span>' : '') + '</span>' +
+          '<span class="sub2">' + esc([e.id, e.position, e.department].filter(Boolean).join(' · ')) + '</span>' +
+          '<span class="adm-meta">' + mgr + ' ' + pat + (e.status === 'INACTIVE' ? ' <span class="badge mut">' + esc(t('st_INACTIVE')) + '</span>' : '') + (e.hasPin ? '' : ' <span class="badge warn">' + esc(t('no_pin')) + '</span>') + '</span></span></button>' +
+          '<span class="adm-side"><button class="btn sm sec" data-edit="' + esc(e.id) + '">' + ic('edit') + '<span class="desk-txt">' + esc(t('edit_employee').split(' ')[0]) + '</span></button></span></div>';
+      }).join('') + (list.length ? '' : emptyBox('users', t('no_data'))) + '</section>';
     const qi = $('#ae-q');
     qi.oninput = () => { S.data.empQuery = qi.value; clearTimeout(S._qt); S._qt = setTimeout(() => { adminEmps(); setTimeout(() => { const n = $('#ae-q'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 0); }, 250); };
     $('#ae-add').onclick = () => openEmpForm(null);
-    $$('[data-sort]').forEach(b => b.onclick = () => { const k = b.dataset.sort; S.data.empSort = { k, d: SK.k === k ? -SK.d : 1 }; adminEmps(); });
     $('#ae-sort').onchange = e => { const [k, d] = e.target.value.split(':'); S.data.empSort = { k, d: Number(d) }; adminEmps(); };
     $('#ae-all').onclick = () => { S.data.noMgr = false; adminEmps(); };
     $('#ae-nomgr').onclick = () => { S.data.noMgr = true; adminEmps(); };
     $$('[data-edit]').forEach(b => b.onclick = () => openEmpForm(S.data.emps.find(e => e.id === b.dataset.edit)));
   } catch (e) { adminFail(e); }
+}
+async function loadPatHist(e, el) {
+  const box = $('#ef-phist', el); if (!box) return;
+  try {
+    const h = await call('adminPatternHistory', { empId: e.id });
+    const stB = { CURRENT: 'ok', UPCOMING: 'info', PAST: 'mut' };
+    box.innerHTML = h.list.map(x => '<div class="pat-h"><div class="grow"><div class="b">' + esc(x.patternId ? x.patternId + (x.patternName && x.patternName !== x.patternId ? ' · ' + x.patternName : '') : t('none')) + ' <span class="badge ' + stB[x.state] + '">' + esc(t('pat_' + x.state.toLowerCase())) + '</span></div>' +
+      '<div class="sub2">' + esc(x.base ? t('pat_initial') + (x.from ? ' · ' + fDate(x.from) : '') : t('pat_from') + ' ' + fDate(x.from) + (x.by ? ' · ' + t('pat_by', x.by) : '')) + (x.note ? ' · ' + esc(x.note) : '') + '</div></div>' +
+      (x.canDelete ? '<button class="btn sm danger" data-pdel="' + esc(x.id) + '" data-pn="' + esc(x.patternId) + '" data-pf="' + esc(x.from) + '">' + ic('trash') + esc(t('pat_del')) + '</button>' : '') + '</div>').join('') +
+      (h.list.length < 2 ? '<div class="sub2" style="padding:0 0 10px">' + esc(t('pat_none_hist')) + '</div>' : '');
+    $$('[data-pdel]', box).forEach(b => b.onclick = async () => {
+      const ok = await new Promise(res => { const m = openModal({ title: t('pat_del') + '?', body: '<p>' + esc(t('pat_del_q', b.dataset.pn, fDate(b.dataset.pf))) + '</p>', foot: '<button class="btn ghost" data-no>' + esc(t('no')) + '</button><button class="btn danger" data-yes>' + esc(t('pat_del')) + '</button>', onClose: () => res(false) });
+        m.el.querySelector('[data-yes]').onclick = () => { m.opts.onClose = null; m.close(); res(true); }; m.el.querySelector('[data-no]').onclick = () => m.close(); });
+      if (!ok) return;
+      busy(b, true);
+      try { await call('adminDeletePatternChange', { id: b.dataset.pdel }); toast(t('saved'), 'ok'); S.data.emps = null; await loadAdminRefs(); const ne = S.data.emps.find(x => x.id === e.id); if (ne) { e.patternId = ne.patternId; e.patternNext = ne.patternNext; const sel = $('#ef-pat', el); if (sel) { sel.value = e.patternId || ''; $('#ef-pfrom-w', el).hidden = true; } } loadPatHist(e, el); if (S.adminTab === 'emps') adminEmps(); }
+      catch (er) { busy(b, false); toast(errMsg(er), 'err'); }
+    });
+  } catch (er) { box.innerHTML = '<div class="sub2" style="padding:10px 0">' + esc(errMsg(er)) + '</div>'; }
 }
 function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + esc(label) + '</option>'; }
 function showTempPin(name, pin) {
@@ -1697,16 +2085,20 @@ function openEmpForm(e) {
   const isNew = !e; e = e || { status: 'ACTIVE', role: 'EMPLOYEE', patternId: (S.data.patterns[0] || {})['Pattern ID'] || '' };
   const ids = (e.locationIds || '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
   const bal = (S.boot.leaveTypes || []).filter(l => l.deduct);
-  const body = '<div class="frow"><div class="field"><label for="ef-name">' + esc(t('name')) + ' <span class="req">*</span></label><input class="inp" id="ef-name" value="' + esc(e.name || '') + '"></div>' +
+  const body = (isNew ? '' : '<div class="row" style="gap:14px;align-items:center;margin-bottom:14px"><span class="ava-wrap">' + ava(e.id, e.name, e.avatarVer, 'avatar lg') + '</span><button class="btn sec sm" type="button" id="ef-photo">' + ic('camera') + esc(t('photo_change')) + '</button></div>') + '<div class="frow"><div class="field"><label for="ef-name">' + esc(t('name')) + ' <span class="req">*</span></label><input class="inp" id="ef-name" value="' + esc(e.name || '') + '"></div>' +
     '<div class="field"><label for="ef-email">' + esc(t('email')) + ' <span class="req">*</span></label><input class="inp" id="ef-email" type="email" value="' + esc(e.email || '') + '"></div></div>' +
     '<div class="frow"><div class="field"><label for="ef-id">' + esc(t('employee_id')) + '</label><input class="inp" id="ef-id" value="' + esc(e.id || '') + '"' + (isNew ? ' placeholder="Auto"' : ' disabled') + '></div>' +
     '<div class="field"><label for="ef-join">' + esc(t('join_date')) + '</label><input class="inp" type="date" id="ef-join" value="' + esc(e.joinDate || '') + '"></div></div>' +
     '<div class="frow"><div class="field"><label for="ef-pos">' + esc(t('position')) + '</label><input class="inp" id="ef-pos" value="' + esc(e.position || '') + '"></div>' +
     '<div class="field"><label for="ef-dept">' + esc(t('department')) + '</label><input class="inp" id="ef-dept" value="' + esc(e.department || '') + '"></div></div>' +
     '<div class="field"><label for="ef-branch">' + esc(t('branch')) + '</label><input class="inp" id="ef-branch" value="' + esc(e.branch || '') + '"></div>' +
+    '<div class="frow"><div class="field"><label for="ef-phone">' + esc(t('phone')) + '</label><input class="inp" id="ef-phone" type="tel" inputmode="tel" placeholder="08xx…" value="' + esc(e.phone || '') + '"></div><div class="field"><label for="ef-dob">' + esc(t('birth_date')) + '</label><input class="inp" id="ef-dob" type="date" value="' + esc(e.birthDate || '') + '"></div></div>' +
     '<div class="field"><label class="row small b" style="gap:8px"><input type="checkbox" id="ef-plock"' + (e.profileLock ? ' checked' : '') + '> ' + ic('padlock') + esc(t('prof_lock')) + '</label><span class="help" id="ef-plock-h">' + esc(t(S.boot.hrdLinked ? (e.profileLock ? 'prof_lock_hint' : 'hrd_overwrite_warn') : 'prof_lock_hint')) + '</span></div>' +
     '<div class="frow"><div class="field"><label for="ef-mgr">' + esc(t('manager')) + '</label><select class="inp" id="ef-mgr">' + opt('', t('none'), e.managerId) + S.data.emps.filter(x => x.id !== e.id && x.status !== 'INACTIVE').map(x => opt(x.id, x.name + ' · ' + (x.position || x.id), e.managerId)).join('') + '</select><label class="row small b mt8" style="gap:8px"><input type="checkbox" id="ef-lock"' + (e.managerLock ? ' checked' : '') + '>' + esc(t('mgr_lock')) + '</label></div>' +
     '<div class="field"><label for="ef-pat">' + esc(t('pattern')) + '</label><select class="inp" id="ef-pat">' + opt('', t('none'), e.patternId) + S.data.patterns.map(p => opt(p['Pattern ID'], p['Pattern ID'] + ' · ' + p.Name, e.patternId)).join('') + '</select></div></div>' +
+    (isNew ? '' : '<div id="ef-pfrom-w" hidden><div class="grid g2"><div class="field"><label for="ef-pfrom">' + esc(t('pat_from')) + '</label><input class="inp" type="date" id="ef-pfrom" min="' + today() + '" value="' + today() + '"><div class="hint">' + esc(t('pat_from_hint')) + '</div></div>' +
+      '<div class="field"><label for="ef-pnote">' + esc(t('pat_note')) + '</label><input class="inp" id="ef-pnote" maxlength="120"></div></div></div>' +
+      '<div class="field"><label>' + esc(t('pat_hist')) + '</label><div id="ef-phist" class="card" style="padding:4px 14px">' + skel(1) + '</div></div>') +
     '<div class="frow"><div class="field"><label for="ef-role">' + esc(t('role')) + '</label><select class="inp" id="ef-role">' + opt('EMPLOYEE', t('role_EMPLOYEE'), e.role) + opt('ADMIN', t('role_ADMIN'), e.role) + '</select></div>' +
     '<div class="field"><label for="ef-status">' + esc(t('emp_status')) + '</label><select class="inp" id="ef-status">' + opt('ACTIVE', t('st_ACTIVE'), e.status) + opt('INACTIVE', t('st_INACTIVE'), e.status) + '</select></div></div>' +
     '<div class="field"><label for="ef-lm">' + esc(t('loc_mode')) + '</label><select class="inp" id="ef-lm">' + opt('', t('loc_default'), e.locationMode) + opt('FLEXIBLE', t('loc_FLEXIBLE'), e.locationMode) + opt('REGISTERED', t('loc_REGISTERED'), e.locationMode) + '</select></div>' +
@@ -1717,13 +2109,18 @@ function openEmpForm(e) {
     foot: (isNew ? '' : '<button class="btn sec" id="ef-reset" style="margin-right:auto">' + ic('key') + esc(t('reset_pin')) + '</button>') + '<button class="btn ghost" data-close>' + esc(t('cancel')) + '</button><button class="btn primary" id="ef-go">' + esc(t('save')) + '</button>',
     onMount: (el, m) => {
       $$('[data-loc]', el).forEach(c => c.onchange = () => c.parentElement.classList.toggle('on', c.checked));
+      if ($('#ef-photo', el)) $('#ef-photo', el).onclick = () => openAvatarEditor(e.id, e.name, e.avatarVer, v => { e.avatarVer = v; const a = $('.ava-wrap [data-ava]', el); if (a) a.dataset.avV = v || ''; hydrateAvatars(); });
       $('#ef-plock', el).onchange = ev => { $('#ef-plock-h', el).textContent = t(S.boot.hrdLinked && !ev.target.checked ? 'hrd_overwrite_warn' : 'prof_lock_hint'); };
       $('#ef-mgr', el).onchange = () => { $('#ef-lock', el).checked = true; };
+      if (!isNew) {
+        $('#ef-pat', el).onchange = ev => { $('#ef-pfrom-w', el).hidden = ev.target.value === (e.patternId || ''); };
+        loadPatHist(e, el);
+      }
       $('#ef-go', el).onclick = async ev => {
         const btn = ev.currentTarget; busy(btn, true);
         const g = id => $('#' + id, el).value.trim();
         try {
-          const r = await call('adminSaveEmployee', { id: isNew ? g('ef-id') : e.id, name: g('ef-name'), email: g('ef-email'), joinDate: g('ef-join'), position: g('ef-pos'), department: g('ef-dept'), branch: g('ef-branch'), profileLock: $('#ef-plock', el).checked, managerLock: $('#ef-lock', el).checked, managerId: g('ef-mgr'), patternId: g('ef-pat'), role: g('ef-role'), status: g('ef-status'), locationMode: g('ef-lm'), locationIds: $$('[data-loc]:checked', el).map(c => c.dataset.loc).join(',') });
+          const r = await call('adminSaveEmployee', { id: isNew ? g('ef-id') : e.id, name: g('ef-name'), email: g('ef-email'), joinDate: g('ef-join'), position: g('ef-pos'), department: g('ef-dept'), branch: g('ef-branch'), profileLock: $('#ef-plock', el).checked, phone: g('ef-phone'), birthDate: g('ef-dob'), managerLock: $('#ef-lock', el).checked, managerId: g('ef-mgr'), patternId: g('ef-pat'), patternFrom: isNew ? '' : g('ef-pfrom'), patternNote: isNew ? '' : g('ef-pnote'), role: g('ef-role'), status: g('ef-status'), locationMode: g('ef-lm'), locationIds: $$('[data-loc]:checked', el).map(c => c.dataset.loc).join(',') });
           m.close(); toast(t('saved'), 'ok');
           await adminEmps(true);
           if (r.tempPin) showTempPin(g('ef-name'), r.tempPin);
@@ -1876,6 +2273,7 @@ async function adminSettings() {
       '<div class="frow"><div class="field"><label for="st-mn">' + esc(t('mail_name')) + '</label><input class="inp" id="st-mn" data-k="mail_sender_name" value="' + esc(s.mail_sender_name || '') + '" placeholder="' + esc(s.company_name || 'HR') + '"></div>' +
       '<div class="field"><label for="st-mr">' + esc(t('mail_reply')) + '</label><input class="inp" id="st-mr" type="email" data-k="mail_reply_to" value="' + esc(s.mail_reply_to || '') + '" placeholder="hr@perusahaan.com"></div></div>' +
       (s.mailQuota !== null && s.mailQuota !== undefined ? '<p class="help">' + esc(t('mail_quota', s.mailQuota)) + '</p>' : '') + '</section>' +
+      '<section class="card"><h3>' + esc(t('set_dir')) + '</h3>' + tog('dir_show_phone', 'set_dir_phone') + tog('dir_show_birthday', 'set_dir_bday') + '<p class="help" style="margin-bottom:0">' + esc(t('set_dir_hint')) + '</p></section>' +
       '<section class="card" id="st-store"><h3>' + esc(t('set_store')) + '</h3>' +
       sel('st-pk', 'photo_retention_months', [['3', t('photo_keep_n', 3)], ['6', t('photo_keep_n', 6)], ['12', t('photo_keep_n', 12)], ['0', t('photo_keep_0')]], 'photo_keep') +
       '<p class="help" style="margin-top:-6px">' + esc(t('photo_keep_hint')) + (s.lastPurge ? ' ' + esc(t('photo_last', fDate(String(s.lastPurge.at).slice(0, 10)))) : '') + '</p>' +
